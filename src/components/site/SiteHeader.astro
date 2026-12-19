@@ -10,7 +10,7 @@ const NAV = [['Work', '/work'], ['How I work', '/how-i-work'], ['Your data', '/y
 		{NAV.map(([name, href]) => <a href={href} aria-current={current === name ? 'page' : undefined}>{name}</a>)}
 	</nav>
 	<div class="tools">
-		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon name="lucide:menu" />Menu</button>
+		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon name="lucide:menu" class="i-menu" /><Icon name="lucide:x" class="i-x" />Menu</button>
 		<button class="tool-btn theme-btn" type="button" aria-label="Switch between light and dark theme"><Icon name="lucide:moon" class="i-moon" /><Icon name="lucide:sun" class="i-sun" /></button>
 	</div>
 </header>
@@ -24,4 +24,8 @@ const NAV = [['Work', '/work'], ['How I work', '/how-i-work'], ['Your data', '/y
 	const menu = document.querySelector<HTMLButtonElement>('.menu-btn');
 	const nav = document.getElementById('site-nav');
 	menu?.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav!.classList.toggle('open'))));
+	// Escape closes the phone menu and hands focus back to its button
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && nav?.classList.contains('open')) { nav.classList.remove('open'); menu?.setAttribute('aria-expanded', 'false'); menu?.focus(); }
+	});
 </script>

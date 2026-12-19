@@ -6,29 +6,36 @@ Built with [Astro](https://astro.build), deployed on Cloudflare Pages.
 
 ## Redesign in progress (branch `redesign`)
 
-The site is being rebuilt on a new design. On this branch:
+The site is being rebuilt on a new design. On this branch every page uses the new layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
 
-- `/`, `/work`, the four project pages under `/work/`, `/how-i-work` and `/your-data` use the new layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
-- Every other page still uses the old layout and styles until it is rebuilt.
-- The copy is placeholder text. `<Ph>` marks a sentence that still has to be rewritten (dotted underline), `<Todo>` marks a slot only Itziar can fill (shown in brackets). Do not merge to `main` while any are left: search for `<Ph>` and `<Todo>`.
-- The new layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
-- The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`.
+- **The copy is placeholder text.** `<Ph>` marks a sentence that still has to be rewritten (dotted underline), `<Todo>` marks a slot only Itziar can fill (shown in brackets). Do not merge to `main` while any are left: search `src/` for `<Ph>` and `<Todo>`.
+- Text that was already Itziar's is not marked: the write-ups under `/notes`, the `/uses` and `/tinyski` pages (carried over from the old site), and the experience, education and skills on `/cv` (copied from the PDF CV into `src/data/cv.ts`).
+- The layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
+- The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`. The GitHub cell on the home page does the same with `src/data/github-snapshot.json`.
+- Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
+- `public/og.png` is still the picture of the previous design.
 
-The previous design is kept on the branch `archive/terminal-design-2026-12`.
+The previous design is kept on the branch `archive/terminal-design-2026-12`, including the pages this branch retires: `/now`, `/projects`, `/stack` and `/log` now redirect (see `astro.config.mjs`).
 
 ## Pages
 
-- `/` — Home with featured projects
-- `/about` — Background, stack overview, and contact
-- `/projects` — Full project grid
-- `/stack` — Self-rated skills by category
+- `/` — home: who, the live panel, experience strip, work, how I work, your data, about
+- `/work` and `/work/*` — four projects, each told as the same five stops
+- `/how-i-work` — six rules, each with the place it was applied
+- `/your-data` — what this site collects, and how data that belongs to someone else is handled
+- `/about` — short history, now, languages, outside work, contact
+- `/cv` — web CV, with the two PDFs
+- `/ai-use` — what AI did on this site and what Itziar did
+- `/colophon` — how the site is built, its colours, and credits
+- `/notes` and `/notes/*` — write-ups (Markdown in `src/content/blog`)
+- `/uses`, `/tinyski` — setup, and the browser game
 
 ## Tech
 
-- **Framework:** Astro 6
-- **Styling:** Plain CSS with CSS variables (no Tailwind in use)
-- **Icons:** astro-icon + Simple Icons + Lucide
-- **Fonts:** JetBrains Mono
+- **Framework:** Astro 6, static output
+- **Styling:** one plain CSS file with CSS variables; light and dark from the same tokens
+- **Icons:** astro-icon + Lucide
+- **Fonts:** Inter and IBM Plex Mono, self-hosted through Fontsource
 - **Deployment:** Cloudflare Pages
 - **CV PDFs:** `public/itziar-morales-cv*.pdf` are built and pushed by the `cv` repo's CI. Those sync commits must not contain `[skip ci]`, or Cloudflare Pages skips the deploy and the site keeps the old PDF.
 
