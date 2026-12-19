@@ -1,0 +1,89 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import Languages from '../components/site/Languages.astro';
+import Ph from '../components/site/Ph.astro';
+import Todo from '../components/site/Todo.astro';
+import { EXPERIENCE, EDUCATION, SKILLS } from '../data/cv';
+import { WORK } from '../data/work';
+import { EMAIL } from '../consts';
+// The experience, education and skills text is copied from the PDF CV, so it is hers and carries no placeholder mark.
+---
+<SiteLayout title="CV" description="CV of Itziar Morales Rodríguez: experience, education, projects, skills and languages." current="CV">
+	<PageTop label="CV" title="Itziar Morales Rodríguez" own>
+		<div class="facts">
+			<span><Icon name="lucide:briefcase" /><Todo>your role in 2 to 4 words</Todo></span>
+			<span><Icon name="lucide:map-pin" />Madrid, Spain</span>
+		</div>
+		<div class="cta">
+			<a class="btn primary" href="/itziar-morales-cv.pdf"><Icon name="lucide:download" />PDF, English</a>
+			<a class="btn" href="/itziar-morales-cv-es.pdf"><Icon name="lucide:download" />PDF, español</a>
+			<a class="btn" href={`mailto:${EMAIL}`}><Icon name="lucide:mail" />Email me</a>
+		</div>
+	</PageTop>
+
+	<section class="band" id="experience">
+		<div class="rail"><span><b>01</b>Experience</span></div>
+		<div>
+			{EXPERIENCE.map((e) => (
+				<article class="cvi">
+					<div class="when">{e.when}{e.where && <span>{e.where}</span>}</div>
+					<div>
+						<h2>{e.role}</h2>
+						<div class="org">{e.org} {e.client && <Todo>your PDF names the client: decide which it is</Todo>}</div>
+						<p>{e.intro}</p>
+						{e.points.length > 0 && <ul>{e.points.map((p) => <li>{p}</li>)}</ul>}
+						{e.stack && <p class="stack">{e.stack}</p>}
+						{e.href && <a class="more" href={e.href}><Ph>The project</Ph> <Icon name="lucide:arrow-right" /></a>}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="band" id="education">
+		<div class="rail"><span><b>02</b>Education</span></div>
+		<div>
+			{EDUCATION.map((e) => (
+				<article class="cvi">
+					<div class="when">{e.when}</div>
+					<div>
+						<h2>{e.role}</h2>
+						<div class="org">{e.org}</div>
+						<p>{e.intro}</p>
+						{e.points.length > 0 && <ul>{e.points.map((p) => <li>{p}</li>)}</ul>}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="band" id="projects">
+		<div class="rail"><span><b>03</b>Projects</span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
+		<div class="cvp">
+			{WORK.map((w) => (
+				<a class="cvp-row" href={`/work/${w.slug}`}>
+					<span class="val">{w.value}</span>
+					<span><span class="ti"><Ph>{w.name}</Ph> {w.pending && <Todo>pending client OK</Todo>}</span><span class="de"><Ph>{w.fact}</Ph></span></span>
+					<span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span>
+				</a>
+			))}
+			<p class="note"><Todo>your PDF lists four other projects: decide which set the CV shows</Todo></p>
+		</div>
+	</section>
+
+	<section class="band" id="skills">
+		<div class="rail"><span><b>04</b>Skills</span></div>
+		<div class="rows" style="--cols: 136px minmax(0, 1fr)">
+			{SKILLS.map((s) => (
+				<div class="row"><div class="k">{s.group}</div><ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul></div>
+			))}
+		</div>
+	</section>
+
+	<section class="band" id="languages">
+		<div class="rail"><span><b>05</b>Languages</span></div>
+		<Languages />
+	</section>
+</SiteLayout>

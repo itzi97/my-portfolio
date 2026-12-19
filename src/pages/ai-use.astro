@@ -1,0 +1,50 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import Ph from '../components/site/Ph.astro';
+import Todo from '../components/site/Todo.astro';
+
+// ai / me: a string is a placeholder sentence; null is a slot only Itziar can fill.
+const ROWS = [
+	{ icon: 'lucide:pen-line', what: 'Words', ai: 'Suggested the page structure and placeholder sentences while the site was being designed. None of them are published.', me: 'I wrote every sentence you can read here.' },
+	{ icon: 'lucide:layers', what: 'Design', ai: 'Research, mock-ups and contrast checks, working from my written brief.', me: 'I chose the direction, the colours and the type, and reviewed every screen.' },
+	{ icon: 'lucide:code', what: 'Code of this site', ai: 'Wrote the layout, the styles and the components of this version.', me: null, slot: 'what you did: reviewed, changed, tested' },
+	{ icon: 'lucide:chart-column', what: 'Project code and numbers', ai: null, aiSlot: 'what AI did in each project, if anything', me: 'The numbers come from my own pipelines and notebooks.' },
+	{ icon: 'lucide:file-text', what: 'Older write-ups', ai: null, aiSlot: 'what AI did, if anything', me: null, slot: 'what you did' },
+	{ icon: 'lucide:image', what: 'Images', ai: 'Nothing. There are no generated images.', me: 'The charts and diagrams are drawn from my own data.' },
+];
+const NEVER = [
+	{ icon: 'lucide:search', title: 'Never publish unread', line: 'Nothing an AI wrote goes out before I’ve checked it.' },
+	{ icon: 'lucide:pencil', title: 'Never fill space', line: 'No generated text to make a page look fuller.' },
+	{ icon: 'lucide:lock', title: 'Never send private data to a cloud AI without agreement', line: 'A model on my own machine first. A cloud service only if the owner of the data agrees in writing.', slot: 'confirm your rule' },
+];
+---
+<SiteLayout title="How I use AI on this site" description="What AI did on this site, what Itziar did, and the exceptions." current="">
+	<PageTop label="How I use AI on this site" title="What AI did here, what I did, and the exceptions" lead="I decide, AI helps. This is where that rule gets specific.">
+		<p class="stamp"><Icon name="lucide:clock" />Last updated <Todo>date</Todo></p>
+	</PageTop>
+
+	<section class="band">
+		<div class="rail"><span><b>01</b>Who did what</span></div>
+		<div class="rows who3" style="--cols: 220px minmax(0, 1fr) minmax(0, 1fr)">
+			<div class="row head"><span>Activity</span><span><Icon name="lucide:bot" />What AI did</span><span><Icon name="lucide:user" />What I did</span></div>
+			{ROWS.map((r) => (
+				<div class="row" data-reveal>
+					<div class="k"><Icon name={r.icon} /><Ph>{r.what}</Ph></div>
+					<div class="m" data-h="AI">{r.ai ? <Ph>{r.ai}</Ph> : <Todo>{r.aiSlot}</Todo>}</div>
+					<div data-h="Me">{r.me ? <Ph>{r.me}</Ph> : <Todo>{r.slot}</Todo>}</div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="rail"><span><b>02</b>Never</span><a href="/your-data#ai">AI and data <Icon name="lucide:arrow-right" /></a></div>
+		<div class="cols3 ai3">
+			{NEVER.map((n, i) => (
+				<div class="reveal" style={`--i:${i}`}><Icon name={n.icon} /><b><Ph>{n.title}</Ph></b><p><Ph>{n.line}</Ph></p>{n.slot && <p><Todo>{n.slot}</Todo></p>}</div>
+			))}
+		</div>
+	</section>
+</SiteLayout>

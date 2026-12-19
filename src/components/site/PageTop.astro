@@ -1,0 +1,14 @@
+---
+// Top of a plain page: label, headline, one line under it. Slots: default (after the lead), `lead` to replace the lead.
+import Ph from './Ph.astro';
+interface Props { label: string; title: string; lead?: string; own?: boolean }
+const { label, title, lead, own = false } = Astro.props;
+---
+<div class="top plain">
+	<div class="reveal">
+		<div class="lbl">{label}</div>
+		<h1>{own ? title : <Ph>{title}</Ph>}</h1>
+		<slot name="lead">{lead && <p class="lead">{own ? lead : <Ph>{lead}</Ph>}</p>}</slot>
+		<slot />
+	</div>
+</div>

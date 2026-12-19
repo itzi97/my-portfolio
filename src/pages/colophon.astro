@@ -1,0 +1,89 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import Ph from '../components/site/Ph.astro';
+import Todo from '../components/site/Todo.astro';
+
+const FLOW = [
+	{ icon: 'lucide:file-text', a: 'Text files', b: 'Pages and write-ups, kept as plain files.' },
+	{ icon: 'lucide:code', a: 'Astro', b: 'Turns them into finished pages once, in advance.' },
+	{ icon: 'lucide:cloud', a: 'Cloudflare Pages', b: 'Serves the finished pages.' },
+	{ icon: 'lucide:monitor', a: 'Your browser', b: 'Gets the page, its fonts and its styles from this site only.' },
+];
+// b: a string is a placeholder sentence, null is a slot.
+const PARTS = [
+	{ icon: 'lucide:code', k: 'Framework', a: 'Astro, static pages', b: 'No client-side framework.' },
+	{ icon: 'lucide:pencil', k: 'Styles', a: 'One plain CSS file', b: 'Light and dark come from the same variables.' },
+	{ icon: 'lucide:type', k: 'Type', a: 'Inter and IBM Plex Mono', b: 'Served from this site, not from a font service.' },
+	{ icon: 'lucide:shapes', k: 'Icons', a: 'Lucide', b: 'One open-source set, one stroke width.' },
+	{ icon: 'lucide:cloud', k: 'Hosting', a: 'Cloudflare Pages', b: null, slot: 'what the host logs: confirm' },
+	{ icon: 'lucide:eye-off', k: 'Analytics', a: 'None', b: 'No cookies, so no banner.' },
+	{ icon: 'lucide:zap', k: 'Scripts', a: 'A few lines, all in the source', b: 'The theme button, the phone menu and the scroll-in effects. The pages read fine without them.' },
+	{ icon: 'lucide:accessibility', k: 'Accessibility', a: null, aSlot: 'target, e.g. WCAG 2.2 AA', b: null, slot: 'how it was checked' },
+	{ icon: 'lucide:scale', k: 'Licences', a: 'Code: MIT', b: 'Text: all rights reserved.' },
+];
+// Hex values are the tokens at the top of src/styles/site.css.
+const COLOURS = [
+	['Background', '--bg', '#faf9f7', '#141112'], ['Surface', '--surface', '#ffffff', '#1c1819'], ['Text', '--text', '#1b1718', '#f2eeee'], ['Muted', '--muted', '#5f585a', '#aba3a4'],
+	['Rule', '--rule', '#e3dedb', '#322c2d'], ['Accent', '--accent', '#7a1f2b', '#e79aa4'], ['Button', '--btn', '#7a1f2b', '#8e2836'], ['Chart neutral', '--neutral', '#9a908c', '#6e6466'],
+];
+// Licences read from each package's own LICENSE or package.json in node_modules.
+const CREDITS = [
+	{ icon: 'lucide:type', what: 'Inter', who: 'The Inter Project Authors', terms: 'SIL Open Font License 1.1', href: 'https://github.com/rsms/inter' },
+	{ icon: 'lucide:type', what: 'IBM Plex Mono', who: 'IBM Corp.', terms: 'SIL Open Font License 1.1', href: 'https://github.com/IBM/plex' },
+	{ icon: 'lucide:shapes', what: 'Icons', who: 'Lucide Contributors', terms: 'ISC licence', href: 'https://github.com/lucide-icons/lucide' },
+	{ icon: 'lucide:code', what: 'Astro', who: 'The Astro contributors', terms: 'MIT licence', href: 'https://github.com/withastro/astro' },
+	{ icon: 'lucide:database', what: 'Electricity data', who: 'Red Eléctrica, REData', terms: null, href: 'https://www.ree.es/en/datos/apidata' },
+	{ icon: 'lucide:database', what: 'Air-traffic data', who: 'OpenFlights', terms: null, href: 'https://openflights.org/data' },
+	{ icon: 'lucide:database', what: 'Passenger data, fictional', who: 'Kaggle, Spaceship Titanic competition', terms: null, href: 'https://www.kaggle.com/competitions/spaceship-titanic' },
+	{ icon: 'lucide:bot', what: 'Design drafts and the code of this version', who: 'An AI assistant, from my written brief', terms: 'See how I use AI', internal: '/ai-use' },
+];
+---
+<SiteLayout title="How this site is built" description="How itziar.dev is made: the tools, the colours, and credit for everything that isn't hers." current="">
+	<PageTop label="How this site is built" title="Plain pages, no tracking, nothing borrowed without credit">
+		<div class="contact"><a class="ext" href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener"><Ph>Read the source</Ph><Icon name="lucide:external-link" /></a></div>
+	</PageTop>
+
+	<section class="band">
+		<div class="rail"><span><b>01</b>The route</span></div>
+		<div class="pipe hist" data-reveal>
+			{FLOW.map((f) => <div class="pp"><div class="node"><Icon name={f.icon} /></div><div class="tx"><b><Ph>{f.a}</Ph></b><span><Ph>{f.b}</Ph></span></div></div>)}
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="rail"><span><b>02</b>The parts</span><a href="/your-data#this-site">What it collects <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rows" style="--cols: 180px minmax(0, 0.8fr) minmax(0, 1.2fr)">
+			{PARTS.map((p) => (
+				<div class="row"><div class="k"><Icon name={p.icon} /><Ph>{p.k}</Ph></div><div>{p.a ? <Ph>{p.a}</Ph> : <Todo>{p.aSlot}</Todo>}</div><div class="m">{p.b ? <Ph>{p.b}</Ph> : <Todo>{p.slot}</Todo>}</div></div>
+			))}
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="rail"><span><b>03</b>Colours</span></div>
+		<div>
+			<div class="sw">
+				{COLOURS.map(([name, token, light, dark]) => (
+					<div><i style={`background: var(${token})`}></i><b>{name}</b><code class="only-light">{light}</code><code class="only-dark">{dark}</code></div>
+				))}
+			</div>
+			<p class="note"><Ph>One accent and warm greys. Switch the theme and this row changes with it.</Ph></p>
+		</div>
+	</section>
+
+	<section class="band">
+		<div class="rail"><span><b>04</b>Credits</span></div>
+		<div class="rows" style="--cols: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr)">
+			<div class="row head"><span>What</span><span>Who made it</span><span>Terms</span></div>
+			{CREDITS.map((c) => (
+				<div class="row">
+					<div class="k"><Icon name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon name="lucide:external-link" /></a> : <Ph>{c.what}</Ph>}</div>
+					<div data-h="By">{c.internal ? <Ph>{c.who}</Ph> : c.who}</div>
+					<div class="m" data-h="Terms">{c.internal ? <a href={c.internal}><Ph>{c.terms}</Ph></a> : c.terms ?? <Todo>terms of reuse: confirm</Todo>}</div>
+				</div>
+			))}
+		</div>
+	</section>
+</SiteLayout>

@@ -1,70 +1,31 @@
 ---
-import PageLayout from '../layouts/PageLayout.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageTop from '../components/site/PageTop.astro';
+import Ph from '../components/site/Ph.astro';
+// The wording on this page is carried over from the old /uses page, so it is Itziar's own. One line was shortened and is marked.
+const GROUPS = [
+	{ icon: 'lucide:monitor', name: 'Desktop', rows: [['CPU', 'Intel Core i9-9900K, a 2018 chip that still refuses to be the bottleneck'], ['GPU', 'NVIDIA GeForce RTX 3060'], ['RAM / board', '32 GB on a Gigabyte Z390 D'], ['OS', 'CachyOS Linux']] },
+	{ icon: 'lucide:laptop', name: 'Laptop', rows: [['Machine', 'ThinkPad P1 Gen 7 (RTX 4070, 32 GB RAM, 2×1 TB NVMe)'], ['OS', 'dual boot Fedora + Windows, one drive each, no arguments']] },
+	{ icon: 'lucide:terminal', name: 'Software', rows: [['Editor', 'Neovim, with dotfiles I tinker with more than I probably should'], ['Terminal', 'kitty, running fish'], ['Desktop', 'KDE Plasma or Hyprland, depending on the mood']] },
+	{ icon: 'lucide:server', name: 'Server', intro: 'A Hetzner box that keeps me honest about deployment, backups, and what "it works on my machine" really means:', rows: [['Nextcloud', 'files and sync'], ['Navidrome', 'music streaming'], ['BookLore', null]] },
+	{ icon: 'lucide:gamepad-2', name: 'Retro Pi', intro: 'A Raspberry Pi turned into a retro gaming box, the other kind of self-hosting.', rows: [] },
+];
 ---
-
-<PageLayout
-	title="Uses | Itziar Morales"
-	description="Hardware, software, and self-hosted services I use daily."
->
-	<p class="eyebrow">~/uses</p>
-	<h1>Uses</h1>
-	<p class="intro">
-		The machines and software I actually use, in the spirit of
-		<a href="https://uses.tech" target="_blank" rel="noopener">uses.tech</a>.
-	</p>
-
-	<h2>Desktop</h2>
-	<ul>
-		<li><strong>CPU:</strong> Intel Core i9-9900K, a 2018 chip that still refuses to be the bottleneck</li>
-		<li><strong>GPU:</strong> NVIDIA GeForce RTX 3060</li>
-		<li><strong>RAM / board:</strong> 32&nbsp;GB on a Gigabyte Z390 D</li>
-		<li><strong>OS:</strong> CachyOS Linux</li>
-	</ul>
-
-	<h2>Laptop</h2>
-	<ul>
-		<li><strong>Machine:</strong> ThinkPad P1 Gen 7 (RTX 4070, 32&nbsp;GB RAM, 2&times;1&nbsp;TB NVMe)</li>
-		<li><strong>OS:</strong> dual boot Fedora + Windows, one drive each, no arguments</li>
-	</ul>
-
-	<h2>Software</h2>
-	<ul>
-		<li><strong>Editor:</strong> Neovim, with dotfiles I tinker with more than I probably should</li>
-		<li><strong>Terminal:</strong> kitty, running fish</li>
-		<li><strong>Desktop:</strong> KDE Plasma or Hyprland, depending on the mood</li>
-	</ul>
-
-	<h2>Server</h2>
-	<p>
-		A Hetzner box that keeps me honest about deployment, backups, and what "it works on my machine"
-		really means:
-	</p>
-	<ul>
-		<li><strong>Nextcloud</strong>: files and sync</li>
-		<li><strong>Navidrome</strong>: music streaming</li>
-		<li><strong>BookLore</strong>: the library behind the <a href="/log">reading log</a></li>
-	</ul>
-
-	<h2>Retro Pi</h2>
-	<p>
-		A Raspberry Pi turned into a retro gaming box, the other kind of self-hosting.
-	</p>
-
-	<style>
-		.intro {
-			color: var(--text-muted);
-		}
-		ul {
-			padding-left: 1.25em;
-			display: flex;
-			flex-direction: column;
-			gap: 0.3em;
-		}
-		li {
-			font-size: 0.92em;
-		}
-		li strong {
-			color: var(--accent);
-		}
-	</style>
-</PageLayout>
+<SiteLayout title="Uses" description="Hardware, software, and self-hosted services I use daily." current="">
+	<PageTop label="Uses" title="Uses" own>
+		<p class="lead" slot="lead">The machines and software I actually use, in the spirit of <a href="https://uses.tech" target="_blank" rel="noopener">uses.tech</a>.</p>
+	</PageTop>
+	{GROUPS.map((g, n) => (
+		<section class="band">
+			<div class="rail"><span><b>{String(n + 1).padStart(2, '0')}</b>{g.name}</span></div>
+			<div>
+				{g.intro && <p class="lead-line intro">{g.intro}</p>}
+				{g.rows.length > 0 && (
+					<div class="rows" style="--cols: 160px minmax(0, 1fr)">
+						{g.rows.map(([k, v]) => <div class="row"><div class="k">{k}</div><div class="m">{v ?? <Ph>the book library</Ph>}</div></div>)}
+					</div>
+				)}
+			</div>
+		</section>
+	))}
+</SiteLayout>
