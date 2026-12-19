@@ -1,0 +1,12 @@
+---
+// Small monogram for a tool, shown where a logo would be decoration.
+interface Props { name: string; label?: boolean }
+const MARKS: Record<string, string> = {
+	Python: 'Py', PostgreSQL: 'Pg', dbt: 'dbt', 'GitHub Actions': 'GA', Spark: 'Sp', Scala: 'Sc', MongoDB: 'Mg',
+	'scikit-learn': 'sk', LightGBM: 'Lg', TabPFN: 'Tp', Astro: 'As', TypeScript: 'TS',
+};
+const { name, label = false } = Astro.props;
+---
+{label
+	? <span class="tool"><span class="mark" aria-hidden="true">{MARKS[name]}</span>{name}</span>
+	: <span class="mark" role="img" aria-label={name} title={name}>{MARKS[name]}</span>}

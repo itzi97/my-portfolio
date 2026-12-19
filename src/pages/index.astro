@@ -1,447 +1,111 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL, CV_URL } from '../consts';
-import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
-import { techIcons } from '../lib/techIcons';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LivePanel from '../components/site/LivePanel.astro';
+import Thumb from '../components/site/Thumb.astro';
+import Mark from '../components/site/Mark.astro';
+import Ph from '../components/site/Ph.astro';
+import Todo from '../components/site/Todo.astro';
+import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL, CV_URL } from '../consts';
 
-const nfArt = String.raw` _ _       _ 
-(_) |_ ___(_)
-| | __|_  / |
-| | |_ / /| |
-|_|\__/___|_|
-`.trimEnd();
-
-const nfRows: [string, string][] = [
-	['focus', 'data engineering'],
-	['host', 'U-tad, Madrid'],
-	['kernel', 'Software Engineering + DS&AI'],
-	['shell', 'fish'],
-	['editor', 'Neovim'],
-	['wm', 'Plasma / Hyprland'],
-	['langs', 'es · en (C2) · fr (B1)'],
+// Every sentence below is wrapped in <Ph> (placeholder) or <Todo> (waiting for Itziar) until she writes the final copy.
+const WORK = [
+	{ href: '/work/spain-electricity', thumb: 'checks', title: 'How much of Spain’s electricity is renewable today?', fact: 'A number I can stand behind, because 27 checks pass first.', kind: 'Data pipeline · personal' },
+	{ href: '/work/predicted-probabilities', thumb: 'error', title: 'Can I trust the probability my model gives?', fact: 'Error down from 0.250 to 0.119. Ties are called ties.', kind: 'Machine learning · coursework' },
+	{ href: '/work/client-website', thumb: 'services', title: 'A small practice’s website, rebuilt to load less and ask for less', fact: '12 outside services down to 0. Still a mock-up.', kind: 'Web and privacy · client', pending: true },
+	{ href: '/work/flight-data', thumb: 'stores', title: 'Three kinds of storage, one place to ask', fact: 'Six questions, each answered two ways.', kind: 'Data engineering · coursework' },
+] as const;
+const PRINCIPLES = [
+	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/ai-use' },
+	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/your-data' },
+	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work' },
 ];
-
-const featuredProjects = (await getCollection('projects'))
-	.filter(p => p.data.featured && !p.data.hidden)
-	.map(p => p.data)
-	.sort((a, b) => a.order - b.order);
-
-const latestPost = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-)[0];
+const SAFEGUARDS = [
+	{ icon: 'lucide:pencil', title: 'Ask for less', line: 'Only what’s needed to reply.' },
+	{ icon: 'lucide:search', title: 'Check for bots', line: 'A hidden trap, and a robot test.' },
+	{ icon: 'lucide:funnel', title: 'Clean and limit', line: 'Odd characters come out, and every answer has a max length.' },
+	{ icon: 'lucide:circle-check', title: 'Confirm consent', line: 'Ticked on the form, checked again on the server.' },
+	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'The message gets sent and that’s it. Nothing is saved.' },
+];
+const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['lucide:book-open', 'Always a course'], ['lucide:languages', 'Three languages']];
 ---
+<SiteLayout title={SITE_TITLE} description="Itziar Morales: data pipelines, data and AI, Madrid.">
+	<div class="hero">
+		<div class="hero-left">
+			<div class="hero-meta reveal" style="--i:0"><Todo>status line, or none</Todo><Todo>how to say your name</Todo></div>
+			<h1 class="reveal" style="--i:1">Itziar Morales</h1>
+			<div class="facts reveal" style="--i:2">
+				<span><Icon name="lucide:briefcase" /><Todo>your role in 2 to 4 words</Todo></span>
+				<span><Icon name="lucide:map-pin" />Madrid, Spain</span>
+			</div>
+			<p class="lead reveal" style="--i:3"><Ph>I connect businesses with data and AI, and I’m <em>careful</em> with both.</Ph></p>
+			<div class="cta reveal" style="--i:4">
+				<a class="btn primary" href="#work">See my work</a>
+				<a class="btn" href={CV_URL}><Icon name="lucide:file-user" />My CV</a>
+				<a class="btn" href="/your-data"><Icon name="lucide:lock" />Your data</a>
+			</div>
+			<div class="contact reveal" style="--i:5">
+				<a class="ext" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon name="lucide:external-link" /></a>
+				<a class="ext" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon name="lucide:external-link" /></a>
+				<a class="ext" href={`mailto:${EMAIL}`}><Icon name="lucide:mail" />{EMAIL}</a>
+			</div>
+		</div>
+		<div class="hero-right reveal" style="--i:2">
+			<div class="fig-title">
+				<a href="/work/spain-electricity"><span class="lbl"><Ph>What I do most</Ph> <Todo>confirm</Todo></span><strong><Ph>Data pipelines</Ph></strong></a>
+				<span class="marks">{['Python', 'PostgreSQL', 'dbt', 'GitHub Actions'].map((n) => <Mark name={n} />)}</span>
+			</div>
+			<LivePanel id="hp" />
+		</div>
+		<section class="cells" aria-label="Experience">
+			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon name="lucide:briefcase" />Now</div><div class="n">MGA</div><div class="d"><Todo>your title · dates</Todo></div></div>
+			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon name="lucide:graduation-cap" />Studying</div><div class="n">U‑tad, Madrid</div><div class="d"><Ph>Software Engineering, 2027</Ph></div></div>
+			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon name="lucide:globe" />Client work</div><div class="n"><Ph>Client website</Ph></div><div class="d"><Todo>pending client OK</Todo></div></div>
+			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon name="lucide:git-branch" />On GitHub</div><div class="n">itzi97</div><div class="d"><Todo>your contribution graph</Todo></div></div>
+		</section>
+	</div>
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="hero">
-				<p class="eyebrow">~</p>
-				<h1>Itziar Morales</h1>
-				<p class="tagline">Data engineering · Software Engineering student, Data Science & AI minor · Madrid</p>
-				<p class="personality">I build the boring, careful part of data: schemas that enforce their own rules, pipelines that load the same way every day, and tests that catch the row nobody expected. At MGA I'm turning years of spreadsheet workflows into a PostgreSQL + Spring Boot platform; at U-tad I'm in my final year. Off the clock I write C++ game engines and run a home server I definitely don't tinker with too much.</p>
-				<p class="availability">Looking for a full-time data role from February 2027.</p>
-				<div class="nf" aria-label="About me, neofetch style">
-					<div class="nf-cols">
-					<pre class="nf-art" aria-hidden="true">{nfArt}</pre>
-					<div class="nf-info">
-						<p class="nf-head">itziar<span class="nf-dim">@</span>itziar.dev</p>
-						<p class="nf-sep" aria-hidden="true">─────────────────</p>
-						<div class="nf-grid">
-							{nfRows.map(([k, v]) => (
-								<p class="nf-row"><span class="nf-key">{k}</span>{v}</p>
-							))}
-							<p class="nf-row"><span class="nf-key">mail</span><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-						</div>
-						<div class="nf-colors" aria-hidden="true">
-							<span style="background: var(--accent-hot)"></span>
-							<span style="background: var(--accent)"></span>
-							<span style="background: var(--c-green)"></span>
-							<span style="background: var(--c-blue)"></span>
-							<span style="background: var(--c-yellow)"></span>
-							<span style="background: var(--text-muted)"></span>
-						</div>
-					</div>
-					</div>
-				</div>
-				<nav class="links">
-					<a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
-					<a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn</a>
-					<a href="/about">About</a>
-					<a href="/projects">Projects</a>
-					<a href={CV_URL} target="_blank" rel="noopener">Download CV</a>
-				</nav>
-			</section>
-
-			<section class="pulse">
-				{latestPost && (
-					<a class="pulse-item" href={`/notes/${latestPost.id}/`}>
-						<span class="pulse-label">latest</span>
-						<span class="pulse-text">{latestPost.data.title}</span>
-					</a>
-				)}
-				<a class="pulse-item" href="/now">
-					<span class="pulse-label">now</span>
-					<span class="pulse-text">Final year, schemas by day, an electricity-data pipeline by night</span>
+	<section class="band" id="work">
+		<div class="rail"><span><b>01</b>Work</span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
+		<div>
+			{WORK.map((w) => (
+				<a class="wk" href={w.href} data-reveal>
+					<Thumb kind={w.thumb} />
+					<span>
+						<span class="ti"><Ph>{w.title}</Ph></span>
+						<span class="fa"><Ph>{w.fact}</Ph></span>
+						<span class="ki">{w.kind} {'pending' in w && <Todo>pending client OK</Todo>}</span>
+					</span>
+					<span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span>
 				</a>
-			</section>
+			))}
+		</div>
+	</section>
 
-			<section class="projects" id="projects">
-				<div class="section-heading">
-					<div>
-						<h2>Featured Projects</h2>
-						<p>Selected projects below. Browse the full collection on the dedicated projects page.</p>
-					</div>
-					<a class="view-all" href="/projects">See all projects →</a>
-				</div>
+	<section class="band">
+		<div class="rail"><span><b>02</b>How I work</span><a href="/how-i-work">In detail <Icon name="lucide:arrow-right" /></a></div>
+		<div class="cols3">
+			{PRINCIPLES.map((p, i) => (
+				<a class="pr reveal" style={`--i:${i}`} href={p.href}><Icon name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
+			))}
+		</div>
+	</section>
 
-				{featuredProjects.map((project) => (
-					<div class="proj-card">
-						<a class="proj-card-inner" href={project.link} target="_blank" rel="noopener">
-							<div class="tags">
-								<span class="featured-badge">Featured</span>
-								<span class={`origin origin-${project.origin.toLowerCase().replace(/[^a-z]/g, '')}`}>{project.origin}</span>
-								{project.tags.map(tag => (
-									<span class="tag">{tag}</span>
-								))}
-								{project.blogSlug && <span class="tag tag-post">Post ✏️</span>}
-							</div>
-							<h3>{project.title}</h3>
-							<p class="summary">{project.summary}</p>
-							<div class="tech-icons" aria-hidden="true">
-								{techIcons(project.tech).map((i) => <Icon name={i} />)}
-							</div>
-							<p class="tech">{project.tech}</p>
-							<span class="card-cta">Open ↗</span>
-						</a>
-						{(project.externalUrl || project.blogSlug) && (
-							<div class="card-footer">
-								{project.externalUrl && (
-									<a class="footer-link" href={project.externalUrl} target="_blank" rel="noopener">{project.externalLabel ?? 'Open ↗'}</a>
-								)}
-								{project.blogSlug && (
-									<a class="footer-link" href={`/notes/${project.blogSlug}`}>Read post →</a>
-								)}
-							</div>
-						)}
-					</div>
+	<section class="band" id="data">
+		<div class="rail"><span><b>03</b>Your data</span><a href="/your-data">The full account <Icon name="lucide:arrow-right" /></a></div>
+		<div>
+			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form passes every message through five, in this order.</Ph></span></p>
+			<ol class="steps" data-reveal>
+				{SAFEGUARDS.map((s) => (
+					<li class="step"><div class="node"><Icon name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
 				))}
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+			</ol>
+			<p class="note"><Ph>Still a mock-up. Nobody else has reviewed it yet.</Ph> <Todo>pending client OK</Todo></p>
+		</div>
+	</section>
 
-<style>
-
-	.availability {
-		color: var(--accent);
-		font-family: var(--font-mono);
-		font-size: 0.82em;
-		margin: 0 0 0.9em;
-	}
-
-	.personality {
-		color: var(--text);
-		font-size: 0.88em;
-		margin-bottom: 0.75em;
-	}
-
-	.nf {
-		border: 1px solid var(--border);
-		border-left: 3px solid var(--accent-hot);
-		border-radius: 6px;
-		background: var(--surface);
-		padding: 1em 1.6em 1.15em;
-		margin: 1.25rem 0;
-	}
-	.nf-cols {
-		display: flex;
-		gap: 2rem;
-		align-items: center;
-	}
-	.nf-art {
-		margin: 0;
-		padding: 0;
-		background-color: transparent !important;
-		border: none;
-		border-radius: 0;
-		overflow: visible;
-		font-size: 1em;
-		line-height: 1.25;
-		color: var(--accent-hot);
-		font-weight: 700;
-		flex-shrink: 0;
-	}
-	.nf-info {
-		min-width: 0;
-		flex: 1;
-	}
-	.nf-grid {
-		display: grid;
-		grid-template-columns: minmax(0, max-content) minmax(0, max-content);
-		justify-content: start;
-		column-gap: 2.5rem;
-	}
-	.nf-head {
-		margin: 0;
-		font-size: 0.9em;
-		font-weight: 600;
-		color: var(--accent-hot);
-	}
-	.nf-dim {
-		color: var(--text-muted);
-		font-weight: 400;
-	}
-	.nf-sep {
-		margin: 0 0 0.2em;
-		color: var(--text-muted);
-		font-size: 0.8em;
-		line-height: 1.2;
-	}
-	.nf-row {
-		margin: 0;
-		font-size: 0.82em;
-		line-height: 1.65;
-		color: var(--text);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.nf-key {
-		display: inline-block;
-		min-width: 3.9em;
-		color: var(--accent);
-		font-weight: 600;
-	}
-	.nf-colors {
-		display: flex;
-		gap: 0.3em;
-		margin-top: 0.55em;
-	}
-	.nf-colors span {
-		width: 1em;
-		height: 0.65em;
-		border-radius: 2px;
-		display: inline-block;
-	}
-	@media (max-width: 560px) {
-		.nf-grid {
-			grid-template-columns: 1fr;
-		}
-		.nf-cols {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.9rem;
-		}
-		.nf-art {
-			display: none;
-		}
-	}
-	.tech-icons {
-		display: flex;
-		gap: 0.55em;
-		align-items: center;
-		margin-top: 0.4rem;
-	}
-	.tech-icons :global(svg) {
-		width: 1.05em;
-		height: 1.05em;
-		color: var(--text-muted);
-	}
-	.pulse {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-		margin-bottom: 2.5rem;
-	}
-	.pulse-item {
-		display: flex;
-		align-items: center;
-		gap: 0.8em;
-		text-decoration: none;
-		font-size: 0.88rem;
-		min-width: 0;
-	}
-	.pulse-label {
-		font-family: var(--font-mono);
-		flex-shrink: 0;
-		font-size: 0.68em;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--accent);
-		background: color-mix(in srgb, var(--accent) 10%, transparent);
-		border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-		border-radius: 3px;
-		padding: 0.15em 0.55em;
-		min-width: 4.6em;
-		text-align: center;
-	}
-	.pulse-text {
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-	.pulse-text {
-		color: var(--text-muted);
-		transition: color 0.15s ease;
-	}
-	.pulse-item:hover .pulse-text {
-		color: var(--accent);
-	}
-	.section-heading {
-		display: flex;
-		justify-content: space-between;
-		align-items: end;
-		gap: 1.5rem;
-		margin-bottom: 1.5rem;
-		flex-wrap: wrap;
-	}
-	.section-heading h2 {
-		margin-bottom: 0.4rem;
-	}
-	.section-heading p {
-		margin: 0;
-		color: var(--text-muted);
-		max-width: 40rem;
-	}
-	.view-all {
-		color: var(--accent);
-		text-decoration: none;
-		font-weight: 600;
-		white-space: nowrap;
-	}
-	.view-all:hover {
-		text-decoration: underline;
-	}
-
-	.proj-card {
-		display: flex;
-		flex-direction: column;
-		border: 1px solid var(--border);
-		border-left: 3px solid var(--accent);
-		border-radius: 6px;
-		background: var(--surface);
-		margin-bottom: 1rem;
-		transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-	}
-	.proj-card:hover {
-		border-color: var(--accent);
-		box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 10%, transparent);
-		transform: translateY(-2px);
-	}
-	.proj-card-inner {
-		display: flex;
-		flex-direction: column;
-		padding: 1.25rem 1.25rem 0.75rem;
-		text-decoration: none;
-		gap: 0.4rem;
-		flex: 1;
-	}
-	.proj-card h3 {
-		font-size: 1rem;
-		margin: 0;
-		color: var(--accent);
-	}
-	.proj-card p {
-		margin: 0;
-		font-size: 0.88rem;
-	}
-	.proj-card .summary {
-		color: var(--text);
-	}
-	.proj-card .tech {
-		color: var(--text-muted);
-		font-size: 0.78rem;
-		margin-top: auto;
-		padding-top: 0.5rem;
-	}
-	.card-cta {
-		color: var(--accent);
-		font-size: 0.82rem;
-		font-weight: 600;
-		margin-top: 0.5rem;
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		align-items: center;
-	}
-	.featured-badge {
-		display: inline-block;
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		padding: 0.1em 0.45em;
-		border-radius: 3px;
-		background: color-mix(in srgb, var(--accent) 15%, transparent);
-		color: var(--accent);
-		border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-	}
-	.origin {
-		display: inline-block;
-		font-size: 0.7rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		padding: 0.1em 0.45em;
-		border-radius: 3px;
-	}
-	.origin-personal {
-		background: color-mix(in srgb, var(--c-green) 10%, transparent);
-		color: var(--c-green);
-		border: 1px solid color-mix(in srgb, var(--c-green) 25%, transparent);
-	}
-	.origin-utad {
-		background: color-mix(in srgb, var(--c-blue) 10%, transparent);
-		color: var(--c-blue);
-		border: 1px solid color-mix(in srgb, var(--c-blue) 25%, transparent);
-	}
-	.origin-digipen {
-		background: color-mix(in srgb, var(--c-yellow) 10%, transparent);
-		color: var(--c-yellow);
-		border: 1px solid color-mix(in srgb, var(--c-yellow) 25%, transparent);
-	}
-	.tag {
-		font-size: 0.72rem;
-		padding: 0.15em 0.55em;
-		border-radius: 3px;
-		background: color-mix(in srgb, var(--accent) 10%, transparent);
-		color: var(--accent);
-		border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-		letter-spacing: 0.02em;
-		font-weight: 500;
-	}
-	.tag-post {
-		background: color-mix(in srgb, var(--c-green) 8%, transparent);
-		color: var(--c-green);
-		border-color: color-mix(in srgb, var(--c-green) 25%, transparent);
-	}
-	.card-footer {
-		display: flex;
-		border-top: 1px solid var(--border);
-	}
-	.footer-link {
-		flex: 1;
-		padding: 0.5rem 1.25rem;
-		color: var(--text-muted);
-		font-size: 0.78rem;
-		text-decoration: none;
-		transition: color 0.15s ease;
-		text-align: center;
-	}
-	.footer-link:hover {
-		color: var(--accent);
-	}
-
-</style>
+	<section class="band" id="about">
+		<div class="rail"><span><b>04</b>About</span><a href="/about">More about me <Icon name="lucide:arrow-right" /></a></div>
+		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
+	</section>
+</SiteLayout>

@@ -1,0 +1,51 @@
+---
+// A small dashboard on the electricity pipeline's own published file. No script: the range tabs are radio inputs
+// and the hover read-outs are CSS, so it works with JavaScript off.
+import { Icon } from 'astro-icon/components';
+import Ph from './Ph.astro';
+import { loadElectricity, chartGeometry, rangeStats, RANGES, PROJECT_URL, dayLong, pct } from '../../lib/electricity';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const { series, generatedAt, tests } = await loadElectricity();
+const last = series[series.length - 1];
+const run = new Date(generatedAt);
+const runLabel = `${run.getUTCDate()} ${run.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}, ${String(run.getUTCHours()).padStart(2, '0')}:${String(run.getUTCMinutes()).padStart(2, '0')} UTC`;
+const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: rangeStats(series, r.days) }));
+---
+<div class="panel">
+	<div class="ld" data-reveal>
+		{RANGES.map((r) => <input class={`r${r.key}`} type="radio" name={id} id={`${id}${r.key}`} checked={r.key === '90'} aria-label={`Show the last ${r.days} days`} />)}
+		<div class="ld-head">
+			<span class="live"><span class="dot" aria-hidden="true"></span><span>Live</span><span><Ph>Spain’s electricity</Ph></span></span>
+			<span class="tabs">{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{r.label}</label>)}</span>
+		</div>
+		<div class="kpis">
+			<span class="kpi"><span class="kpi-big">{pct(last.share)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day)}</small></span>
+			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{pct(c.s.mean)}%</span>)}</b><small><Ph>average in this range</Ph></small></span>
+			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{c.s.above} of {c.s.n}</span>)}</b><small><Ph>days above half</Ph></small></span>
+		</div>
+		{charts.map((c) => (
+			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={`Daily renewable share of Spain's electricity, last ${c.days} days, with a seven-day average line and a line at 50%`}>
+				<text class="def" x="0" y="12">bars: each day · line: 7-day average</text>
+				<line x1="0" x2={c.g.W} y1={c.g.BASE} y2={c.g.BASE} stroke="var(--rule)" />
+				{c.g.bars.map((b) => (
+					<g class="dy">
+						<rect x={b.x.toFixed(2)} y={c.g.TOP} width={c.g.step.toFixed(2)} height={c.g.BASE - c.g.TOP} fill="transparent" />
+						<rect class:list={['b', { now: b.last }]} x={b.bx.toFixed(2)} y={b.y.toFixed(1)} width={b.bw.toFixed(2)} height={b.h.toFixed(1)} />
+						<text class="tt" x="0" y="12">{b.label}</text>
+					</g>
+				))}
+				<line x1="0" x2={c.g.W} y1={c.g.half.toFixed(1)} y2={c.g.half.toFixed(1)} stroke="var(--muted)" stroke-dasharray="3 4" pointer-events="none" />
+				<text x={c.g.W} y={(c.g.half - 5).toFixed(1)} text-anchor="end">50%</text>
+				<polyline class="ln" pathLength="1" points={c.g.line} />
+				<text x="0" y={c.g.H - 4}>{c.g.first}</text>
+				<text x={c.g.W} y={c.g.H - 4} text-anchor="end">{c.g.last}</text>
+			</svg>
+		))}
+		<div class="ld-foot">
+			<span><span class="ok"><Icon name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run {runLabel}</span></span>
+			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon name="lucide:external-link" /></a>
+		</div>
+	</div>
+</div>

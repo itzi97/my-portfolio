@@ -1,0 +1,27 @@
+---
+import { Icon } from 'astro-icon/components';
+interface Props { current?: string }
+const { current } = Astro.props;
+const NAV = [['Work', '/work'], ['How I work', '/how-i-work'], ['Your data', '/your-data'], ['About', '/about'], ['CV', '/cv']];
+---
+<header class="hdr">
+	<a class="brand" href="/">Itziar Morales</a>
+	<nav id="site-nav" aria-label="Main">
+		{NAV.map(([name, href]) => <a href={href} aria-current={current === name ? 'page' : undefined}>{name}</a>)}
+	</nav>
+	<div class="tools">
+		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon name="lucide:menu" />Menu</button>
+		<button class="tool-btn theme-btn" type="button" aria-label="Switch between light and dark theme"><Icon name="lucide:moon" class="i-moon" /><Icon name="lucide:sun" class="i-sun" /></button>
+	</div>
+</header>
+<script>
+	const root = document.documentElement;
+	document.querySelector('.theme-btn')?.addEventListener('click', () => {
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = next;
+		localStorage.setItem('theme', next);
+	});
+	const menu = document.querySelector<HTMLButtonElement>('.menu-btn');
+	const nav = document.getElementById('site-nav');
+	menu?.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav!.classList.toggle('open'))));
+</script>

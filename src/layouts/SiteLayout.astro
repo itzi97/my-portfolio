@@ -1,0 +1,45 @@
+---
+// Layout for the redesigned pages. Pages not yet rebuilt still use PageLayout and the old styles.
+import '../styles/site.css';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { SITE_TITLE } from '../consts';
+
+interface Props { title: string; description: string; current?: string }
+const { title, description, current } = Astro.props;
+---
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<script is:inline>
+			// Before first paint: remember the reader's theme, else follow their system setting.
+			(function () {
+				var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+				document.documentElement.dataset.theme = t;
+				document.documentElement.classList.add('js');
+			})();
+		</script>
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
+		<link rel="icon" href="/favicon.ico?v=6" />
+		<!-- Draft: the copy is placeholder text. Remove this line when the words are final. -->
+		<meta name="robots" content="noindex" />
+		<title>{title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`}</title>
+		<meta name="description" content={description} />
+	</head>
+	<body>
+		<div class="draft">Draft · dotted underlines are placeholder text, [brackets] are waiting for Itziar</div>
+		<div class="wrap">
+			<SiteHeader current={current} />
+			<main><slot /></main>
+			<SiteFooter />
+		</div>
+		<script>
+			// Add .in when an element scrolls into view, once. Everything is visible without this script.
+			const io = new IntersectionObserver((entries) => {
+				for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+			}, { rootMargin: '0px 0px -12% 0px' });
+			document.querySelectorAll('[data-reveal], .reveal').forEach((el) => io.observe(el));
+		</script>
+	</body>
+</html>
