@@ -87,8 +87,9 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .cell .n { font-weight: 600; font-size: 18px; margin-top: 4px; }
 .cell .d { font-size: 15px; color: var(--muted); }
 
-.contrib { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; text-decoration: none; font-size: 13.5px; color: var(--muted); }
-.contrib svg { display: block; max-width: 100%; height: auto; }
+.contrib { display: flex; align-items: flex-end; gap: 12px; margin-top: 6px; text-decoration: none; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.contrib svg { flex: none; height: 46px; width: auto; } .contrib b { display: block; font-size: 18px; font-weight: 600; color: var(--text); }
+.contrib svg { display: block; }
 .contrib rect { fill: var(--rule); } .contrib .l1 { fill: var(--accent); opacity: 0.35; } .contrib .l2 { fill: var(--accent); opacity: 0.55; } .contrib .l3 { fill: var(--accent); opacity: 0.78; } .contrib .l4 { fill: var(--accent); }
 .contrib:hover span { color: var(--text); text-decoration: underline; }
 
