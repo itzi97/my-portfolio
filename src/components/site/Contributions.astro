@@ -1,0 +1,15 @@
+---
+// The last 26 weeks of the public GitHub contribution calendar, drawn small. Each square is a day.
+import { loadCalendar, GITHUB_USER } from '../../lib/github';
+const cal = await loadCalendar();
+const WEEKS = 26;
+// the calendar starts on a Sunday; keep whole weeks, counted back from the newest day
+const start = cal.levels.length - (cal.levels.length % 7 || 7) - (WEEKS - 1) * 7;
+const days = cal.levels.slice(Math.max(start, 0));
+---
+<a class="contrib" href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener" aria-label={`${cal.total} contributions on GitHub in the last year`}>
+	<svg viewBox={`0 0 ${WEEKS * 8 - 2} 54`} width={WEEKS * 8 - 2} height="54" aria-hidden="true">
+		{days.map((lv, i) => <rect class={`l${lv}`} x={Math.floor(i / 7) * 8} y={(i % 7) * 8} width="6" height="6" />)}
+	</svg>
+	<span>{cal.total} in the last year</span>
+</a>

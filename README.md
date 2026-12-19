@@ -8,7 +8,7 @@ Built with [Astro](https://astro.build), deployed on Cloudflare Pages.
 
 The site is being rebuilt on a new design. On this branch:
 
-- `/`, `/work` and the four project pages under `/work/` use the new layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
+- `/`, `/work`, the four project pages under `/work/`, `/how-i-work` and `/your-data` use the new layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
 - Every other page still uses the old layout and styles until it is rebuilt.
 - The copy is placeholder text. `<Ph>` marks a sentence that still has to be rewritten (dotted underline), `<Todo>` marks a slot only Itziar can fill (shown in brackets). Do not merge to `main` while any are left: search for `<Ph>` and `<Todo>`.
 - The new layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
