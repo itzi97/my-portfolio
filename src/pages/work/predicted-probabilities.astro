@@ -1,0 +1,60 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectTop from '../../components/site/ProjectTop.astro';
+import Stop from '../../components/site/Stop.astro';
+import OtherWork from '../../components/site/OtherWork.astro';
+import Ph from '../../components/site/Ph.astro';
+import Todo from '../../components/site/Todo.astro';
+
+// Cross-validated Brier scores as saved in the notebook's results table (mean of 5 folds; lower is better).
+const MODELS = [
+	{ label: 'Same probability for everyone', v: 0.2501, cls: 'base' },
+	{ label: 'One rule: asleep or spent nothing', v: 0.1922, cls: 'base' },
+	{ label: 'Logistic regression, first version', v: 0.1414 },
+	{ label: 'Logistic regression, final version', v: 0.125 },
+	{ label: 'CatBoost, untuned', v: 0.122 },
+	{ label: 'LightGBM, tuned', v: 0.1219 },
+	{ label: 'LightGBM + logistic regression', v: 0.1212 },
+	{ label: 'TabPFN, 8 members', v: 0.1194 },
+	{ label: 'TabPFN + CatBoost + logistic regression', v: 0.119, cls: 'final' },
+];
+// Every change was compared fold by fold before it was kept: 20 comparisons in the saved outputs.
+const VERDICTS = [...Array(8).fill('better'), ...Array(7).fill('tie'), ...Array(5).fill('worse')];
+---
+<SiteLayout title="Can I trust the probability my model gives?" description="A probabilistic classification project, and the checks behind its score." current="Work">
+	<ProjectTop kind="machine learning · coursework" title="Can I trust the probability my model gives?" lead="A model that says 80% should be right about 80% of the time." tools={['scikit-learn', 'LightGBM', 'CatBoost', 'TabPFN']} links={[{ label: 'The notebook', href: 'https://github.com/itzi97/ml1-spaceship' }]} figLabel="Error, lower is better" figure="0.119" caption="against 0.250 for giving everyone the same probability." />
+
+	<div class="trail" id="trail" data-reveal>
+		<Stop n={1} title="The number" sub="Nine attempts, on one scale.">
+			<div class="frame" data-reveal>
+				<div class="hbars">
+					{MODELS.map((m, i) => (
+						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{m.v.toFixed(4)}</span></div>
+					))}
+				</div>
+				<div class="axis-note">Brier score, mean of 5 folds · outlined bars are baselines</div>
+			</div>
+		</Stop>
+		<Stop n={2} title="Where it comes from" sub="A course competition, fictional passengers.">
+			<div class="stats">
+				<div class="stat"><b>8,693</b><span><Ph>rows to learn from</Ph></span></div>
+				<div class="stat"><b>4,277</b><span><Ph>rows to predict</Ph></span></div>
+				<div class="stat"><b>24.0%</b><span><Ph>of rows had a gap</Ph></span></div>
+			</div>
+		</Stop>
+		<Stop n={3} title="What checks it" sub="No change kept on a hunch.">
+			<div class="ticks" role="img" aria-label="20 comparisons: 8 better, 7 tie, 5 worse" data-reveal>{VERDICTS.map((v, i) => <span class:list={['tick', v]} style={`--k:${i}`}></span>)}</div>
+			<div class="key"><span><span class="tick"></span>8 <Ph>better, kept</Ph></span><span><span class="tick tie"></span>7 <Ph>a tie</Ph></span><span><span class="tick worse"></span>5 <Ph>worse, dropped</Ph></span></div>
+			<p class="body"><Ph>Each change was compared fold by fold before I kept it. People travelling together always stay on the same side of a split.</Ph></p>
+		</Stop>
+		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
+			<p class="body" style="margin-top: 0"><Ph>This is a score on the data I trained with, split five ways. It is not a leaderboard score.</Ph></p>
+			<p style="margin-top: 10px"><Todo>anything else this number can’t tell you</Todo></p>
+		</Stop>
+		<Stop n={5} title="Who decided" sub="A person signs it off.">
+			<div class="who"><Icon name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon name="lucide:arrow-right" /></a></div></div>
+		</Stop>
+	</div>
+	<OtherWork current="predicted-probabilities" />
+</SiteLayout>

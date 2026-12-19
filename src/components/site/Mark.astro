@@ -3,7 +3,8 @@
 interface Props { name: string; label?: boolean }
 const MARKS: Record<string, string> = {
 	Python: 'Py', PostgreSQL: 'Pg', dbt: 'dbt', 'GitHub Actions': 'GA', Spark: 'Sp', Scala: 'Sc', MongoDB: 'Mg',
-	'scikit-learn': 'sk', LightGBM: 'Lg', TabPFN: 'Tp', Astro: 'As', TypeScript: 'TS',
+	'scikit-learn': 'sk', LightGBM: 'Lg', TabPFN: 'Tp', CatBoost: 'Cb', Astro: 'As', TypeScript: 'TS',
+	HDFS: 'Hd', Docker: 'Dk', 'Cloudflare Pages': 'Cf',
 };
 const { name, label = false } = Astro.props;
 ---

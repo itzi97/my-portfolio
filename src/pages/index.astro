@@ -2,19 +2,14 @@
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LivePanel from '../components/site/LivePanel.astro';
-import Thumb from '../components/site/Thumb.astro';
+import WorkRow from '../components/site/WorkRow.astro';
+import { WORK } from '../data/work';
 import Mark from '../components/site/Mark.astro';
 import Ph from '../components/site/Ph.astro';
 import Todo from '../components/site/Todo.astro';
 import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL, CV_URL } from '../consts';
 
 // Every sentence below is wrapped in <Ph> (placeholder) or <Todo> (waiting for Itziar) until she writes the final copy.
-const WORK = [
-	{ href: '/work/spain-electricity', thumb: 'checks', title: 'How much of Spain’s electricity is renewable today?', fact: 'A number I can stand behind, because 27 checks pass first.', kind: 'Data pipeline · personal' },
-	{ href: '/work/predicted-probabilities', thumb: 'error', title: 'Can I trust the probability my model gives?', fact: 'Error down from 0.250 to 0.119. Ties are called ties.', kind: 'Machine learning · coursework' },
-	{ href: '/work/client-website', thumb: 'services', title: 'A small practice’s website, rebuilt to load less and ask for less', fact: '12 outside services down to 0. Still a mock-up.', kind: 'Web and privacy · client', pending: true },
-	{ href: '/work/flight-data', thumb: 'stores', title: 'Three kinds of storage, one place to ask', fact: 'Six questions, each answered two ways.', kind: 'Data engineering · coursework' },
-] as const;
 const PRINCIPLES = [
 	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/ai-use' },
 	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/your-data' },
@@ -68,17 +63,7 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 	<section class="band" id="work">
 		<div class="rail"><span><b>01</b>Work</span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
 		<div>
-			{WORK.map((w) => (
-				<a class="wk" href={w.href} data-reveal>
-					<Thumb kind={w.thumb} />
-					<span>
-						<span class="ti"><Ph>{w.title}</Ph></span>
-						<span class="fa"><Ph>{w.fact}</Ph></span>
-						<span class="ki">{w.kind} {'pending' in w && <Todo>pending client OK</Todo>}</span>
-					</span>
-					<span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span>
-				</a>
-			))}
+			{WORK.map((w) => <WorkRow work={w} />)}
 		</div>
 	</section>
 

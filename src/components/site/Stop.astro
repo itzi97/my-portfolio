@@ -1,0 +1,11 @@
+---
+// One numbered stop on a project's trail.
+import Ph from './Ph.astro';
+interface Props { n: number; title: string; sub: string }
+const { n, title, sub } = Astro.props;
+---
+<section class="stop">
+	<div class="num" style={`--i:${n - 1}`}>{String(n).padStart(2, '0')}</div>
+	<div><h2><Ph>{title}</Ph></h2><div class="sub"><Ph>{sub}</Ph></div></div>
+	<div><slot /></div>
+</section>

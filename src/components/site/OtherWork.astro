@@ -1,0 +1,27 @@
+---
+// The closing block of a project page: the other projects, each with its source, check and limit.
+import { Icon } from 'astro-icon/components';
+import Thumb from './Thumb.astro';
+import Ph from './Ph.astro';
+import Todo from './Todo.astro';
+import { WORK } from '../../data/work';
+interface Props { current: string }
+const others = WORK.filter((w) => w.slug !== Astro.props.current);
+---
+<section class="band">
+	<div class="rail"><span><Ph>Same trail, other work</Ph></span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
+	<div class="same">
+		{others.map((w) => (
+			<a class="sm" href={`/work/${w.slug}`}>
+				<Thumb kind={w.thumb} />
+				<span class="ti"><Ph>{w.name}</Ph></span>
+				<span class="val">{w.value}</span>
+				<dl>
+					<dt>source</dt><dd>{w.source ?? <Todo>pending client OK</Todo>}</dd>
+					<dt>check</dt><dd><Ph>{w.check}</Ph></dd>
+					<dt>limit</dt><dd>{w.limit ? <Ph>{w.limit}</Ph> : <Todo>limit</Todo>}</dd>
+				</dl>
+			</a>
+		))}
+	</div>
+</section>

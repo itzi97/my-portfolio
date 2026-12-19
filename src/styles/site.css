@@ -209,6 +209,30 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .sm dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
 .sm dd { margin: 0; color: var(--muted); }
 
+.big.small { font-size: clamp(44px, 5.4vw, 68px); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+.pending-bar { margin-top: 18px; padding: 10px 14px; background: var(--slot-bg); box-shadow: inset 0 0 0 1px var(--rule); font-size: 15px; }
+/* Figures inside a trail stop */
+.frame { background: var(--surface); border: 1px solid var(--rule); padding: 20px 22px; max-width: 640px; box-shadow: var(--shadow); }
+.hbars { display: grid; gap: 9px; }
+.hb-row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 4em; gap: 0 14px; align-items: center; font-size: 14.5px; }
+.hb-row .v { font-family: var(--mono); font-size: 13.5px; text-align: right; }
+.hb-row .bar { height: 12px; background: var(--neutral); transform-origin: 0 50%; }
+.hb-row.base .bar { background: none; box-shadow: inset 0 0 0 1.5px var(--neutral); }
+.hb-row.final .bar { background: var(--accent); } .hb-row.final { font-weight: 600; } .hb-row.final .v { color: var(--accent); }
+.axis-note { margin-top: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+.stat { padding: 0 20px; border-left: 1px solid var(--rule); } .stat:first-child { padding-left: 0; border-left: 0; }
+.stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 26px; line-height: 1.1; } .stat span { display: block; font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+.tick.tie { background: none; } .tick.worse { background: var(--neutral); border-color: var(--neutral); }
+.key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 14.5px; color: var(--muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key .tick { width: 12px; height: 12px; animation: none !important; }
+.two { display: grid; max-width: 640px; } .two > div { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em 7.5em 24px; gap: 0 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--rule); }
+.two > div:first-child { border-top: 0; padding-top: 0; } .two .h { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+.two .m { font-family: var(--mono); font-size: 15px; text-align: right; } .two svg { color: var(--accent); }
+.ba { display: grid; gap: 16px; } .ba-row { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 18px; align-items: center; font-size: 15px; }
+.ba-row .pair { display: grid; gap: 5px; } .ba-row .ln2 { display: grid; grid-template-columns: minmax(0, 1fr) 10.5em; gap: 0 12px; align-items: center; font-family: var(--mono); font-size: 13px; }
+.ba-row .bar { height: 10px; background: var(--neutral); min-width: 2px; transform-origin: 0 50%; } .ba-row .after .bar { background: var(--accent); } .ba-row .after { color: var(--accent); }
+.pairs { display: flex; flex-wrap: wrap; gap: 8px 18px; } .pairs span { display: inline-flex; gap: 4px; }
+
 /* Motion. Sections animate when they come into view (.in is added by a few lines of script in SiteLayout). */
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -235,10 +259,11 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 	.steps.in .step:last-child .node svg { animation: node-icon 11s linear 4s infinite; }
 	.steps .step { --s: 0; } .steps .step:nth-child(2) { --s: 1; } .steps .step:nth-child(3) { --s: 2; } .steps .step:nth-child(4) { --s: 3; } .steps .step:nth-child(5) { --s: 4; }
 	.steps.in .step::before, .steps.in .node { animation-delay: calc(var(--s) * 1s); }
+	.frame.in .bar { animation: growx 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--k, 0) * 60ms); }
 	.trail.in::before { animation: growy 2.6s cubic-bezier(0.3, 0, 0.2, 1) both; }
 	.trail.in .num { animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(0.3s + var(--i, 0) * 0.5s); }
-	.ticks.in .tick:not(.unit) { animation: tickin 0.01s linear both; animation-delay: calc(var(--k) * 50ms); }
-	.js .ticks:not(.in) .tick:not(.unit) { background: none; }
+	.ticks.in .tick { animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(var(--k, 0) * 45ms); }
+	.js .ticks:not(.in) .tick { opacity: 0; }
 }
 /* One segment takes 1s of an 11s loop; each later step starts 1s after the one before (see --s). */
 @keyframes segx { 0% { transform: scaleX(0); opacity: 1; } 9%, 60% { transform: scaleX(1); opacity: 1; } 70%, 100% { transform: scaleX(1); opacity: 0; } }
@@ -284,5 +309,7 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 	.fig { grid-template-columns: 1fr; gap: 8px; } .big { font-size: 76px; }
 	.trail::before { left: 15px; } .stop { grid-template-columns: 32px minmax(0, 1fr); gap: 0 14px; } .stop .num { width: 32px; height: 32px; font-size: 12px; } .stop h2 { margin-top: 4px; }
 	.pipe { grid-template-columns: 1fr; gap: 12px; } .pp { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 0; } .pp:not(:last-child)::after { top: 40px; left: 19px; right: auto; width: 1.5px; height: 12px; } .pp .tx { margin-top: 0; }
+	.hb-row { grid-template-columns: minmax(0, 1fr) 4em; gap: 4px 12px; } .hb-row .l { grid-column: 1 / -1; } .stats { grid-template-columns: 1fr; gap: 14px; } .stat { padding: 0; border-left: 0; }
+	.two > div { grid-template-columns: minmax(0, 1fr) 5.5em 5.5em 20px; gap: 0 8px; font-size: 15px; } .ba-row { grid-template-columns: 1fr; gap: 6px; } .frame { padding: 16px; }
 	.ticks { grid-template-columns: repeat(10, 18px); } .sm { grid-template-columns: 1fr; } .sm > :first-child { grid-row: auto; margin-bottom: 12px; } .sm .thumb { height: 150px; aspect-ratio: auto; }
 }

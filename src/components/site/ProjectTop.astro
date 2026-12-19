@@ -1,0 +1,28 @@
+---
+// Top of a project page: the question on the left, the project's one figure on the right.
+import { Icon } from 'astro-icon/components';
+import Mark from './Mark.astro';
+import Ph from './Ph.astro';
+import Todo from './Todo.astro';
+interface Props { kind: string; title: string; lead: string; tools: string[]; links?: { label: string; href: string }[]; figLabel: string; figure: string; unit?: string; caption: string; pending?: boolean; live?: boolean; small?: boolean }
+const { kind, title, lead, tools, links = [], figLabel, figure, unit, caption, pending, live, small } = Astro.props;
+---
+<div class="top">
+	<div class="reveal">
+		<div class="lbl"><a href="/work">Work</a> / <Ph>{kind}</Ph> {pending && <Todo>pending client OK</Todo>}</div>
+		<h1><Ph>{title}</Ph></h1>
+		<p class="lead"><Ph>{lead}</Ph></p>
+		<div class="tools-row">{tools.map((n) => <Mark name={n} label />)}</div>
+		{links.length > 0 && <div class="contact">{links.map((l) => <a class="ext" href={l.href} target="_blank" rel="noopener"><Ph>{l.label}</Ph><Icon name="lucide:external-link" /></a>)}</div>}
+	</div>
+	<div class="fig reveal" style="--i:2">
+		<div>
+			<div class="lbl">{live && <span class="dot" aria-hidden="true"></span>}<Ph>{figLabel}</Ph></div>
+			<div class:list={['big', { small }]}>{figure}{unit && <small>{unit}</small>}</div>
+		</div>
+		<div>
+			<p><slot name="caption"><Ph>{caption}</Ph></slot></p>
+			<a class="how" href="#trail"><Ph>how do I know?</Ph> <span aria-hidden="true">↓</span></a>
+		</div>
+	</div>
+</div>

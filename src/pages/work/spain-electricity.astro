@@ -2,66 +2,36 @@
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import LivePanel from '../../components/site/LivePanel.astro';
-import Thumb from '../../components/site/Thumb.astro';
-import Mark from '../../components/site/Mark.astro';
+import ProjectTop from '../../components/site/ProjectTop.astro';
+import Stop from '../../components/site/Stop.astro';
+import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
 import Todo from '../../components/site/Todo.astro';
 import { loadElectricity, PROJECT_URL, REPO_URL, dayLong, pct } from '../../lib/electricity';
 
 const { series, tests } = await loadElectricity();
 const last = series[series.length - 1];
-const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:database', 'Stored', 'PostgreSQL'], ['lucide:funnel', 'Shaped', 'dbt models'], ['lucide:circle-check', 'Tested', '27 data tests'], ['lucide:file-text', 'Published', 'one JSON file']];
+const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:database', 'Stored', 'PostgreSQL'], ['lucide:funnel', 'Shaped', 'dbt models'], ['lucide:circle-check', 'Tested', `${tests.total} data tests`], ['lucide:file-text', 'Published', 'one JSON file']];
 ---
 <SiteLayout title="How much of Spain’s electricity is renewable today?" description="A daily data pipeline on Spain's electricity, and everything behind its number." current="Work">
-	<div class="top">
-		<div class="reveal">
-			<div class="lbl"><a href="/work">Work</a> / <Ph>data pipeline · personal</Ph></div>
-			<h1><Ph>How much of Spain’s electricity is renewable today?</Ph></h1>
-			<p class="lead"><Ph>One number, and everything behind it.</Ph></p>
-			<div class="tools-row">{['Python', 'PostgreSQL', 'dbt', 'GitHub Actions'].map((n) => <Mark name={n} label />)}</div>
-			<div class="contact">
-				<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener"><Ph>The live page</Ph><Icon name="lucide:external-link" /></a>
-				<a class="ext" href={REPO_URL} target="_blank" rel="noopener"><Ph>The code</Ph><Icon name="lucide:external-link" /></a>
-			</div>
-		</div>
-		<div class="fig reveal" style="--i:2">
-			<div>
-				<div class="lbl"><span class="dot" aria-hidden="true"></span><Ph>The number, latest day</Ph></div>
-				<div class="big">{pct(last.share)}<small>%</small></div>
-			</div>
-			<div>
-				<p><Ph>of Spain’s electricity was renewable on</Ph> {dayLong(last.day)}.</p>
-				<a class="how" href="#trail"><Ph>how do I know?</Ph> <span aria-hidden="true">↓</span></a>
-			</div>
-		</div>
-	</div>
+	<ProjectTop kind="data pipeline · personal" title="How much of Spain’s electricity is renewable today?" lead="One number, and everything behind it." tools={['Python', 'PostgreSQL', 'dbt', 'GitHub Actions']} links={[{ label: 'The live page', href: PROJECT_URL }, { label: 'The code', href: REPO_URL }]} figLabel="The number, latest day" figure={pct(last.share)} unit="%" caption="" live>
+		<Fragment slot="caption"><Ph>of Spain’s electricity was renewable on</Ph> {dayLong(last.day)}.</Fragment>
+	</ProjectTop>
 
 	<div class="trail" id="trail" data-reveal>
-		<section class="stop"><div class="num" style="--i:0">01</div><div><h2><Ph>The number</Ph></h2><div class="sub"><Ph>Hover a day. Change the range.</Ph></div></div><div><LivePanel id="tp" /></div></section>
-		<section class="stop"><div class="num" style="--i:1">02</div><div><h2><Ph>Where it comes from</Ph></h2><div class="sub"><Ph>Public data, fetched fresh.</Ph></div></div>
-			<div>
-				<div class="pipe">{PIPE.map(([icon, a, b]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></div>)}</div>
-				<div class="mono-note"><Ph>runs every day at 07:17 UTC, on GitHub Actions</Ph></div>
-			</div>
-		</section>
-		<section class="stop"><div class="num" style="--i:2">03</div><div><h2><Ph>What checks it</Ph></h2><div class="sub"><Ph>Before anyone sees it.</Ph></div></div>
-			<div>
-				<div class="ticks" role="img" aria-label="27 data tests and 1 unit test" data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
-				<p class="body"><Ph>27 data tests and 1 unit test. If one fails, the run stops before anything is published.</Ph> <span class="lbl">{tests.passed} of {tests.total} passed on the last run</span></p>
-			</div>
-		</section>
-		<section class="stop"><div class="num" style="--i:3">04</div><div><h2><Ph>What it can’t tell you</Ph></h2><div class="sub"><Ph>Every number has an edge.</Ph></div></div><div><p style="font-size: 18px"><Todo>what this number can’t tell you, in one or two plain sentences</Todo></p></div></section>
-		<section class="stop"><div class="num" style="--i:4">05</div><div><h2><Ph>Who decided</Ph></h2><div class="sub"><Ph>A person signs it off.</Ph></div></div>
+		<Stop n={1} title="The number" sub="Hover a day. Change the range."><LivePanel id="tp" /></Stop>
+		<Stop n={2} title="Where it comes from" sub="Public data, fetched fresh.">
+			<div class="pipe">{PIPE.map(([icon, a, b]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></div>)}</div>
+			<div class="mono-note"><Ph>runs every day at 07:17 UTC, on GitHub Actions</Ph></div>
+		</Stop>
+		<Stop n={3} title="What checks it" sub="Before anyone sees it.">
+			<div class="ticks" role="img" aria-label={`${tests.total} data tests and 1 unit test`} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
+			<p class="body"><Ph>{tests.total} data tests and 1 unit test. If one fails, the run stops before anything is published.</Ph> <span class="lbl">{tests.passed} of {tests.total} passed on the last run</span></p>
+		</Stop>
+		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><p style="font-size: 18px"><Todo>what this number can’t tell you, in one or two plain sentences</Todo></p></Stop>
+		<Stop n={5} title="Who decided" sub="A person signs it off.">
 			<div class="who"><Icon name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon name="lucide:arrow-right" /></a></div></div>
-		</section>
+		</Stop>
 	</div>
-
-	<section class="band">
-		<div class="rail"><span><Ph>Same trail, other work</Ph></span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
-		<div class="same">
-			<a class="sm" href="/work/predicted-probabilities"><Thumb kind="error" /><span class="ti"><Ph>Predicted probabilities</Ph></span><span class="val">0.250 → 0.119</span><dl><dt>source</dt><dd>Spaceship Titanic data set</dd><dt>check</dt><dd>5-fold cross-validation, against two baselines</dd><dt>limit</dt><dd><Ph>a tie is called a tie</Ph></dd></dl></a>
-			<a class="sm" href="/work/flight-data"><Thumb kind="stores" /><span class="ti"><Ph>Flight data</Ph></span><span class="val">1,304 = 1,304</span><dl><dt>source</dt><dd>OpenFlights files</dd><dt>check</dt><dd><Ph>each question answered two ways</Ph></dd><dt>limit</dt><dd><Todo>limit</Todo></dd></dl></a>
-			<a class="sm" href="/work/client-website"><Thumb kind="services" /><span class="ti"><Ph>Client website</Ph></span><span class="val">12 → 0</span><dl><dt>source</dt><dd><Todo>pending client OK</Todo></dd><dt>check</dt><dd><Ph>counted in the built pages</Ph></dd><dt>limit</dt><dd><Ph>still a mock-up</Ph></dd></dl></a>
-		</div>
-	</section>
+	<OtherWork current="spain-electricity" />
 </SiteLayout>
