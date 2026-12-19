@@ -13,7 +13,7 @@ The site is being rebuilt on a new design. On this branch every page uses the ne
 - The layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
 - The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`. The GitHub cell on the home page does the same with `src/data/github-snapshot.json`.
 - Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
-- `public/og.png` is still the picture of the previous design.
+- `public/og.png` (the link preview picture) shows the name, the place and the last 90 days of the electricity chart as of 19 Dec 2026. It is a still image, not rebuilt with the site.
 
 The previous design is kept on the branch `archive/terminal-design-2026-12`, including the pages this branch retires: `/now`, `/projects`, `/stack` and `/log` now redirect (see `astro.config.mjs`).
 

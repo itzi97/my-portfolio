@@ -4,45 +4,59 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Ph from '../components/site/Ph.astro';
 import Todo from '../components/site/Todo.astro';
 
-// Each rule is only here because there is a place where it was applied. The evidence lines are facts from the repos.
-const RULES = [
-	{ icon: 'lucide:user', title: 'I decide, AI helps', proof: 'There’s a page that says what AI did, what I did, and where I made exceptions.', to: 'How I use AI', href: '/ai-use' },
-	{ icon: 'lucide:lock', title: 'Your data stays yours', proof: 'The old site set 4 tracking cookies before anyone agreed to them. My rebuild (still a mock-up) is made to set none.', to: 'Client website', href: '/work/client-website', pending: true },
-	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', proof: 'The parts have to add up to the publisher’s own total, give or take 0.1%. If they don’t, nothing is published.', to: 'Spain’s electricity', href: '/work/spain-electricity' },
-	{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and no copy is kept. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
-	{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, and again with the final mix.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
-	{ icon: 'lucide:git-branch', title: 'Open source, and I credit what isn’t mine', proof: 'The code is MIT. Every font, icon set and data source is credited in one table.', to: 'How this site is built', href: '/colophon' },
+// Four things to look after, each with its rules. A rule is only here because there is a place where it was applied.
+// The evidence lines are facts: from the project pages, from the CV (the two MGA lines) and from this site's own source.
+const GROUPS = [
+	{ id: 'data', name: 'Data', rules: [
+		{ icon: 'lucide:lock', title: 'Your data stays yours', proof: 'The old site set 4 tracking cookies before anyone agreed to them. My rebuild (still a mock-up) is made to set none.', to: 'Client website', href: '/work/client-website', pending: true },
+		{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and no copy is kept. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
+	] },
+	{ id: 'business', name: 'The business', rules: [
+		{ icon: 'lucide:building-2', title: 'The business’s rules go into the software', proof: 'At MGA I put the business rules in the database itself: constraints, triggers and a double-entry balance ledger, so the data stays consistent.', to: 'My CV', href: '/cv#experience' },
+		{ icon: 'lucide:users', title: 'The people who use it say when it’s ready', proof: 'I led a go/no-go session with the team who would use it, and wrote the workflows as diagrams for the non-technical users.', to: 'My CV', href: '/cv#experience' },
+	] },
+	{ id: 'ai', name: 'AI', rules: [
+		{ icon: 'lucide:user', title: 'I decide, AI helps', proof: 'There’s a page that says what AI did, what I did, and where I made exceptions.', to: 'How I use AI', href: '/ai-use' },
+		{ icon: 'lucide:git-branch', title: 'Nothing borrowed without credit', proof: 'The code is MIT. Every font, icon set and data source is credited in one table, and so is the AI.', to: 'How this site is built', href: '/colophon#credits' },
+	] },
+	{ id: 'analysis', name: 'Analysis', rules: [
+		{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', proof: 'The parts have to add up to the publisher’s own total, give or take 0.1%. If they don’t, nothing is published.', to: 'Spain’s electricity', href: '/work/spain-electricity' },
+		{ icon: 'lucide:map', title: 'A number is read in its context', proof: 'Every project here has a stop called “What it can’t tell you”. On the model one: it’s a score on the data I trained with, not a leaderboard score.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
+		{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, and again with the final mix.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
+	] },
 ];
 const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes from'], ['lucide:circle-check', 'What checks it'], ['lucide:triangle-alert', 'What it can’t tell you'], ['lucide:user', 'Who decided']];
 ---
-<SiteLayout title="How I work" description="Six rules I work by, each with the place where I applied it." current="How I work">
+<SiteLayout title="How I work" description="How Itziar Morales treats data, the business, AI and analysis, each with the place where she did it." current="How I work">
 	<div class="top plain">
 		<div class="reveal">
 			<div class="lbl">How I work</div>
-			<h1><Ph>Six rules I work by, and where I’ve actually used them</Ph></h1>
+			<h1><Ph>How I treat data, the business, AI and analysis</Ph></h1>
 			<p class="lead"><Ph>If I can’t point to a place where I did it, it doesn’t go on this page.</Ph></p>
 		</div>
 	</div>
 
-	<section class="band">
-		<div class="rail"><span><b>01</b>Rules</span></div>
-		<div class="rules">
-			{RULES.map((r) => (
-				<div class="rule" data-reveal>
-					<Icon name={r.icon} />
-					<div><h2><Ph>{r.title}</Ph></h2><p class="mine"><Todo>one line in your words</Todo></p></div>
-					<a class="proof" href={r.href}>
-						<span class="lbl"><Icon name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
-						<p><Ph>{r.proof}</Ph> {r.pending && <Todo>pending client OK</Todo>}</p>
-						<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span></span>
-					</a>
-				</div>
-			))}
-		</div>
-	</section>
+	{GROUPS.map((g, n) => (
+		<section class="band" id={g.id}>
+			<div class="rail"><span><b>{String(n + 1).padStart(2, '0')}</b>{g.name}</span></div>
+			<div class="rules">
+				{g.rules.map((r) => (
+					<div class="rule" data-reveal>
+						<Icon name={r.icon} />
+						<div><h2><Ph>{r.title}</Ph></h2><p class="mine"><Todo>one line in your words</Todo></p></div>
+						<a class="proof" href={r.href}>
+							<span class="lbl"><Icon name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
+							<p><Ph>{r.proof}</Ph> {r.pending && <Todo>pending client OK</Todo>}</p>
+							<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span></span>
+						</a>
+					</div>
+				))}
+			</div>
+		</section>
+	))}
 
 	<section class="band">
-		<div class="rail"><span><b>02</b>Stops</span><a href="/work">See the work <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><span><b>05</b>The trail</span><a href="/work">See the work <Icon name="lucide:arrow-right" /></a></div>
 		<div>
 			<p class="lead-line"><strong><Ph>Every project is told the same way.</Ph></strong> <span><Ph>Five stops, in this order, so nothing gets skipped.</Ph></span></p>
 			<div class="pipe" style="margin-top: 26px">{TRAIL.map(([icon, a]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></div>)}</div>

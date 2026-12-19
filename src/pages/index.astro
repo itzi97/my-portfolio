@@ -12,9 +12,10 @@ import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
 // Every sentence below is wrapped in <Ph> (placeholder) or <Todo> (waiting for Itziar) until she writes the final copy.
 const PRINCIPLES = [
-	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/ai-use' },
-	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/your-data' },
-	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work' },
+	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/how-i-work#data' },
+	{ icon: 'lucide:building-2', title: 'Built around the business', line: 'Its rules go into the software.', href: '/how-i-work#business' },
+	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/how-i-work#ai' },
+	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work#analysis' },
 ];
 const SAFEGUARDS = [
 	{ icon: 'lucide:pencil', title: 'Ask for less', line: 'Only what’s needed to reply.' },
@@ -70,7 +71,7 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 
 	<section class="band">
 		<div class="rail"><span><b>02</b>How I work</span><a href="/how-i-work">In detail <Icon name="lucide:arrow-right" /></a></div>
-		<div class="cols3">
+		<div class="cols4x">
 			{PRINCIPLES.map((p, i) => (
 				<a class="pr reveal" style={`--i:${i}`} href={p.href}><Icon name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
 			))}
