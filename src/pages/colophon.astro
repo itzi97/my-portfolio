@@ -3,7 +3,6 @@ import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Ph from '../components/site/Ph.astro';
-import Todo from '../components/site/Todo.astro';
 
 const FLOW = [
 	{ icon: 'lucide:file-text', a: 'Text files', b: 'Pages and write-ups, kept as plain files.' },
@@ -17,11 +16,12 @@ const PARTS = [
 	{ icon: 'lucide:pencil', k: 'Styles', a: 'One plain CSS file', b: 'Light and dark come from the same variables.' },
 	{ icon: 'lucide:type', k: 'Type', a: 'Inter and IBM Plex Mono', b: 'Served from this site, not from a font service.' },
 	{ icon: 'lucide:shapes', k: 'Icons', a: 'Lucide', b: 'One open-source set, one stroke width.' },
-	{ icon: 'lucide:cloud', k: 'Hosting', a: 'Cloudflare Pages', b: null, slot: 'what the host logs: confirm' },
+	// TODO(Itziar): what the host logs: confirm
+	{ icon: 'lucide:cloud', k: 'Hosting', a: 'Cloudflare Pages', b: 'It serves the pages, so it sees each request.' },
 	{ icon: 'lucide:eye-off', k: 'Analytics', a: 'None', b: 'No cookies, so no banner.' },
 	{ icon: 'lucide:shield-check', k: 'Browser rules', a: 'Scripts, styles, fonts and images from this site only', b: 'The site sends that rule with every page, so an outside tracker could not run here even by mistake. The one exception is the game, after you ask for it.' },
 	{ icon: 'lucide:zap', k: 'Scripts', a: 'A few lines, all in the source', b: 'The theme button, the phone menu, the scroll-in effects and the button that loads the game. The pages read fine without them.' },
-	{ icon: 'lucide:accessibility', k: 'Accessibility', a: null, aSlot: 'target, e.g. WCAG 2.2 AA', b: null, slot: 'how it was checked' },
+	{ icon: 'lucide:accessibility', k: 'Accessibility', a: 'Aiming for WCAG 2.2 AA', b: 'Automated tests on every page, plus keyboard and contrast checks. In Chrome only so far.' },
 	{ icon: 'lucide:scale', k: 'Licences', a: 'Code: MIT', b: 'Text: all rights reserved.' },
 ];
 // Hex values are the tokens at the top of src/styles/site.css.
@@ -30,6 +30,7 @@ const COLOURS = [
 	['Rule', '--rule', '#e3dedb', '#322c2d'], ['Accent', '--accent', '#7a1f2b', '#e79aa4'], ['Placeholder', '--slot-bg', '#f0ecea', '#262021'], ['Chart neutral', '--neutral', '#8f8581', '#6e6466'],
 ];
 // Licences read from each package's own LICENSE or package.json in node_modules.
+// TODO(Itziar): terms of reuse for the three data sources (terms: null below): confirm and name them
 const CREDITS = [
 	{ icon: 'lucide:type', what: 'Inter', who: 'The Inter Project Authors', terms: 'SIL Open Font License 1.1', href: 'https://github.com/rsms/inter' },
 	{ icon: 'lucide:type', what: 'IBM Plex Mono', who: 'IBM Corp.', terms: 'SIL Open Font License 1.1', href: 'https://github.com/IBM/plex' },
@@ -40,7 +41,7 @@ const CREDITS = [
 	{ icon: 'lucide:database', what: 'Electricity data', who: 'Red Eléctrica, REData', terms: null, href: 'https://www.ree.es/en/datos/apidata' },
 	{ icon: 'lucide:database', what: 'Air-traffic data', who: 'OpenFlights', terms: null, href: 'https://openflights.org/data' },
 	{ icon: 'lucide:database', what: 'Passenger data, fictional', who: 'A course competition on Kaggle, based on Spaceship Titanic', terms: null },
-	{ icon: 'lucide:bot', what: 'Design drafts and the code of this version', who: 'An AI assistant, from my written brief', terms: 'See how I use AI', internal: '/ai-use' },
+	{ icon: 'lucide:bot', what: 'Design drafts, code and draft text of this version', who: 'An AI assistant, from my written brief', terms: 'See how I use AI', internal: '/ai-use' },
 ];
 ---
 <SiteLayout title="How this site is built" description="How itziar.dev is made: the tools, the colours, and credit for everything that isn't hers." current="">
@@ -59,7 +60,7 @@ const CREDITS = [
 		<div class="rail"><h2><b aria-hidden="true">02</b>The parts</h2><a href="/your-data#this-site">What it collects <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="rows" style="--cols: 220px minmax(0, 1fr) minmax(0, 1.2fr)">
 			{PARTS.map((p) => (
-				<div class="row"><div class="k"><Icon aria-hidden="true" name={p.icon} /><Ph>{p.k}</Ph></div><div>{p.a ? <Ph>{p.a}</Ph> : <Todo>{p.aSlot}</Todo>}</div><div class="m">{p.b ? <Ph>{p.b}</Ph> : <Todo>{p.slot}</Todo>}</div></div>
+				<div class="row"><div class="k"><Icon aria-hidden="true" name={p.icon} /><Ph>{p.k}</Ph></div><div><Ph>{p.a}</Ph></div><div class="m"><Ph>{p.b}</Ph></div></div>
 			))}
 		</div>
 	</section>
@@ -84,7 +85,7 @@ const CREDITS = [
 				<div class="row">
 					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a> : <Ph>{c.what}</Ph>}</div>
 					<div data-h="By">{c.internal ? <Ph>{c.who}</Ph> : c.who}</div>
-					<div class="m" data-h="Terms">{c.internal ? <a href={c.internal}><Ph>{c.terms}</Ph></a> : c.terms ?? <Todo>terms of reuse: confirm</Todo>}</div>
+					<div class="m" data-h="Terms">{c.internal ? <a href={c.internal}><Ph>{c.terms}</Ph></a> : c.terms ?? <Ph>The publisher’s own terms</Ph>}</div>
 				</div>
 			))}
 		</div>

@@ -3,7 +3,6 @@
 import { Icon } from 'astro-icon/components';
 import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
-import Todo from './Todo.astro';
 import { WORK } from '../../data/work';
 interface Props { current: string }
 const others = WORK.filter((w) => w.slug !== Astro.props.current);
@@ -17,9 +16,9 @@ const others = WORK.filter((w) => w.slug !== Astro.props.current);
 				<span class="ti"><Ph>{w.name}</Ph></span>
 				<span class="val">{w.value}</span>
 				<dl>
-					<dt>source</dt><dd>{w.source ?? <Todo>pending client OK</Todo>}</dd>
+					<dt>source</dt><dd>{w.source}</dd>
 					<dt>check</dt><dd><Ph>{w.check}</Ph></dd>
-					<dt>limit</dt><dd>{w.limit ? <Ph>{w.limit}</Ph> : <Todo>limit</Todo>}</dd>
+					<dt>limit</dt><dd><Ph>{w.limit}</Ph></dd>
 				</dl>
 			</a>
 		))}

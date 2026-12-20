@@ -2,7 +2,6 @@
 import { Icon } from 'astro-icon/components';
 import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
-import Todo from './Todo.astro';
 import type { Work } from '../../data/work';
 interface Props { work: Work }
 const { work: w } = Astro.props;
@@ -12,7 +11,7 @@ const { work: w } = Astro.props;
 	<span>
 		<span class="ti"><Ph>{w.title}</Ph></span>
 		<span class="fa"><Ph>{w.fact}</Ph></span>
-		<span class="ki">{w.kind} {w.pending && <Todo>pending client OK</Todo>}</span>
+		<span class="ki">{w.kind}</span>
 	</span>
 	<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 </a>

@@ -3,27 +3,24 @@ import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Ph from '../components/site/Ph.astro';
-import Todo from '../components/site/Todo.astro';
 
 // ai / me: a string is a placeholder sentence; null is a slot only Itziar can fill.
+// TODO(Itziar): every "me" line is a statement about you: check each one, and reword it.
 const ROWS = [
-	{ icon: 'lucide:pen-line', what: 'Words', ai: 'Suggested the page structure and placeholder sentences while the site was being designed. None of them are published.', me: 'I wrote every sentence you can read here.' },
-	{ icon: 'lucide:layers', what: 'Design', ai: 'Research, mock-ups and contrast checks, working from my written brief.', me: 'I chose the direction, the colours and the type, and reviewed every screen.' },
-	{ icon: 'lucide:code', what: 'Code of this site', ai: 'Wrote the layout, the styles and the components of this version.', me: null, slot: 'what you did: reviewed, changed, tested' },
-	{ icon: 'lucide:chart-column', what: 'Project code and numbers', ai: null, aiSlot: 'what AI did in each project, if anything', me: 'The numbers come from my own pipelines and notebooks.' },
-	{ icon: 'lucide:file-text', what: 'Older write-ups', ai: null, aiSlot: 'what AI did, if anything', me: null, slot: 'what you did' },
-	{ icon: 'lucide:image', what: 'Images', ai: 'Nothing. There are no generated images.', me: 'The charts and diagrams are drawn from my own data.' },
+	{ icon: 'lucide:pen-line', what: 'Words', ai: 'Drafted most of the text on this version of the site, from my brief, my CV and my project repositories.', me: 'I set what each page had to say, and I’m replacing the drafts with my own words, page by page.' },
+	{ icon: 'lucide:layers', what: 'Design', ai: 'Research, mock-ups and contrast checks, working from my written brief.', me: 'I chose the direction, the colours and the type, and sent back what I didn’t like.' },
+	{ icon: 'lucide:code', what: 'Code of this site', ai: 'Wrote the layout, the styles and the components of this version.', me: 'I set the brief, chose between the options and reviewed the result.' },
+	{ icon: 'lucide:file-text', what: 'Older write-ups', ai: 'Checked four of them against their repositories in December 2026: corrected three, held one back.', me: 'I wrote the originals.' },
+	{ icon: 'lucide:search', what: 'Facts and numbers', ai: 'Traced every figure on the site to a file and listed the ones it couldn’t trace.', me: 'The numbers come from my own pipelines, notebooks and CV.' },
+	{ icon: 'lucide:image', what: 'Images', ai: 'No generated pictures. It wrote the code that draws the charts, the diagrams and the link preview.', me: 'The data behind them comes from my own pipelines and notebooks.' },
+	// TODO(Itziar): a row "Project code and numbers": what AI did in each project, if anything
 ];
-const NEVER = [
-	{ icon: 'lucide:search', title: 'Never publish unread', line: 'Nothing an AI wrote goes out before I’ve checked it.' },
-	{ icon: 'lucide:pencil', title: 'Never fill space', line: 'No generated text to make a page look fuller.' },
-	{ icon: 'lucide:lock', title: 'Never send private data to a cloud AI without agreement', line: 'A model on my own machine first. A cloud service only if the owner of the data agrees in writing.', slot: 'confirm your rule' },
-];
+// TODO(Itziar): a second section "Never", with your own rules. Candidates: never publish unread; never fill space
+// with generated text; never send private data to a cloud AI without agreement. Left out until they are yours and true.
 ---
 <SiteLayout title="How I use AI on this site" description="What AI did on this site, what Itziar did, and the exceptions." current="">
-	<PageTop label="How I use AI on this site" title="What AI did here, what I did, and the exceptions" lead="I decide, AI helps. This is where that rule gets specific.">
-		<p class="stamp"><Icon aria-hidden="true" name="lucide:clock" />Last updated <Todo>date</Todo></p>
-		<p class="note"><Todo>every “What I did” line below is a promise about you: check each one is true on launch day</Todo></p>
+	<PageTop label="How I use AI on this site" title="What AI did here, and what I did" lead="I decide, AI helps. This is where that rule gets specific, including the parts that aren’t finished.">
+		<p class="stamp"><Icon aria-hidden="true" name="lucide:clock" />Last updated 20 Dec 2026</p>
 	</PageTop>
 
 	<section class="band">
@@ -33,18 +30,9 @@ const NEVER = [
 			{ROWS.map((r) => (
 				<div class="row" data-reveal>
 					<div class="k"><Icon aria-hidden="true" name={r.icon} /><Ph>{r.what}</Ph></div>
-					<div class="m" data-h="AI">{r.ai ? <Ph>{r.ai}</Ph> : <Todo>{r.aiSlot}</Todo>}</div>
-					<div data-h="Me">{r.me ? <Ph>{r.me}</Ph> : <Todo>{r.slot}</Todo>}</div>
+					<div class="m" data-h="AI"><Ph>{r.ai}</Ph></div>
+					<div data-h="Me"><Ph>{r.me}</Ph></div>
 				</div>
-			))}
-		</div>
-	</section>
-
-	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">02</b>Never</h2><a href="/your-data#ai">AI and data <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
-		<div class="cols3 ai3">
-			{NEVER.map((n, i) => (
-				<div class="reveal" style={`--i:${i}`}><Icon aria-hidden="true" name={n.icon} /><b><Ph>{n.title}</Ph></b><p><Ph>{n.line}</Ph></p>{n.slot && <p><Todo>{n.slot}</Todo></p>}</div>
 			))}
 		</div>
 	</section>

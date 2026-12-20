@@ -3,13 +3,12 @@
 import { Icon } from 'astro-icon/components';
 import Mark from './Mark.astro';
 import Ph from './Ph.astro';
-import Todo from './Todo.astro';
 interface Props { kind: string; title: string; lead: string; tools: string[]; links?: { label: string; href: string }[]; figLabel: string; figure: string; unit?: string; caption: string; pending?: boolean; live?: boolean; small?: boolean }
 const { kind, title, lead, tools, links = [], figLabel, figure, unit, caption, pending, live, small } = Astro.props;
 ---
 <div class="top">
 	<div class="reveal">
-		<div class="lbl"><a href="/work">Work</a> / <Ph>{kind}</Ph> {pending && <Todo>pending client OK</Todo>}</div>
+		<div class="lbl"><a href="/work">Work</a> / <Ph>{kind}</Ph></div>
 		<h1><Ph>{title}</Ph></h1>
 		<p class="lead"><Ph>{lead}</Ph></p>
 		<div class="tools-row">{tools.map((n) => <Mark name={n} label />)}</div>

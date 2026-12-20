@@ -30,11 +30,6 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 3.2vw, 40px); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Draft markers. Remove nothing here: delete the <Ph>/<Todo> wrappers in the pages once the words are yours. */
-.ph { text-decoration: underline dotted var(--neutral); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.slot { font-family: var(--mono); font-size: 0.8em; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); background: var(--slot-bg); padding: 2px 6px; box-shadow: inset 0 0 0 1px var(--rule); display: inline-block; max-width: 100%; vertical-align: baseline; }
-:root:has(.draft) { --chrome: 120px; }
-.draft { background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 12.5px; text-align: center; padding: 6px 12px; }
 
 .lbl { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 .mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid var(--rule); background: var(--surface); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: -0.02em; color: var(--muted); }
@@ -209,7 +204,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .tick { width: 18px; height: 18px; border: 1.5px solid var(--accent); background: var(--accent); }
 .tick.unit { border-style: dashed; background: none; } .tick.failed { background: none; border-color: var(--text); }
 .stop p.body { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 520px; }
-.who { display: flex; gap: 16px; align-items: flex-start; } .who svg { width: 30px; height: 30px; } .who b { font-size: 18px; } .who p { margin-top: 4px; color: var(--muted); max-width: 520px; } .who a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15.5px; } .who a svg { width: 1.15em; height: 1.15em; }
+.who { display: flex; gap: 16px; align-items: flex-start; } .who svg { width: 30px; height: 30px; } .who b { display: block; font-size: 18px; } .who p { margin-top: 4px; color: var(--muted); max-width: 520px; } .who a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15.5px; } .who a svg { width: 1.15em; height: 1.15em; }
 .same { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
 .sm { display: block; text-decoration: none; } .sm:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .sm .thumb { width: 100%; height: auto; aspect-ratio: 5 / 3; }
@@ -236,6 +231,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .proof { display: block; padding-left: 20px; border-left: 2px solid var(--accent); text-decoration: none; }
 .proof .lbl { display: flex; align-items: center; gap: 8px; color: var(--accent); } .proof p { margin-top: 6px; } .proof .to { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--muted); }
 .proof:hover .to { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .proof:hover .go { color: var(--accent); }
+.ai3.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 .ai3 > div { display: block; padding: 0 24px; border-left: 1px solid var(--rule); } .ai3 > div:first-child { padding-left: 0; border-left: 0; } .ai3 > div:last-child { padding-right: 0; }
 .ai3 svg { width: 28px; height: 28px; } .ai3 b { display: block; margin-top: 12px; font-size: 18px; line-height: 1.3; } .ai3 p { margin-top: 6px; color: var(--muted); font-size: 15.5px; }
 
@@ -432,7 +428,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.pipe { grid-template-columns: 1fr; gap: 12px; } .pp { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 14px; align-items: start; padding: 0; } .pp .tx { padding-top: 2px; } .pp:not(:last-child)::after { top: 40px; left: 19px; right: auto; width: 1.5px; bottom: -12px; height: auto; } .pp .tx { margin-top: 0; }
 	.hb-row { grid-template-columns: minmax(0, 1fr) 4em; gap: 4px 12px; } .hb-row .l { grid-column: 1 / -1; } .stats { grid-template-columns: 1fr; gap: 14px; } .stat { padding: 0; border-left: 0; }
 	.two > div { grid-template-columns: 1fr 1fr 20px; gap: 4px 8px; font-size: 15px; } .two > div > :first-child { grid-column: 1 / -1; } .two .m { text-align: left; } .two .h > :first-child { display: none; } .ba-row { grid-template-columns: 1fr; gap: 6px; } .frame { padding: 16px; }
-	.num-cell b { font-size: 36px; } .num-cell { padding: 0 12px; } .ai3 > div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--rule); } .ai3 > div:first-child { border-top: 0; padding-top: 0; }
+	.num-cell b { font-size: 36px; } .num-cell { padding: 0 12px; } .ai3.pair { grid-template-columns: 1fr; } .ai3 > div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--rule); } .ai3 > div:first-child { border-top: 0; padding-top: 0; }
 	.rule { grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; }
 	.row, .rows > .row { grid-template-columns: 1fr; gap: 6px 0; } .row.head { display: none; } .row [data-h] { position: relative; padding-left: 72px; } .row.head + .row { border-top-color: var(--rule); } .row [data-h]::before { content: attr(data-h); position: absolute; left: 0; top: 0.35em; font: 11.5px var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
 	.cols4x { grid-template-columns: 1fr; gap: 0; } .cols4x .pr { padding: 16px 0; } .cols4x .pr .more { grid-column: 2; margin-top: 8px; }

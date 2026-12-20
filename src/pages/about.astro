@@ -4,7 +4,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Languages from '../components/site/Languages.astro';
 import Ph from '../components/site/Ph.astro';
-import Todo from '../components/site/Todo.astro';
 import { HISTORY } from '../data/cv';
 import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
@@ -24,7 +23,7 @@ const OUTSIDE = [
 ---
 <SiteLayout title="About" description="Who Itziar Morales is: a short history, what she is doing now, languages, and life outside work." current="About">
 	<PageTop label="About" title="I’m Itziar. I help businesses move old workflows onto modern data systems.">
-		<p class="lead" slot="lead"><Todo>two or three sentences in your own voice: what you do, for whom, and what you care about</Todo></p>
+		<p class="lead" slot="lead"><Ph>I’m a final-year software engineering student in Madrid. The work I like most is taking a process that lives in spreadsheets and email and turning it into a system people can rely on, with the rules written down and the data looked after.</Ph></p>
 		<div class="cta">
 			<a class="btn primary" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
 			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />Email me</a>
@@ -52,7 +51,7 @@ const OUTSIDE = [
 					</div>
 				))}
 			</div>
-			<p class="note"><Todo>bring this up to date before launch, and change the date</Todo></p>
+			{/* TODO(Itziar): bring this up to date, and change the date in the rail */}
 		</div>
 	</section>
 
@@ -73,7 +72,7 @@ const OUTSIDE = [
 	<section class="band" id="contact">
 		<div class="rail"><h2><b aria-hidden="true">05</b>Say hello</h2></div>
 		<div>
-			<p class="lead-line"><Todo>one line: what you’re glad to hear about, and how fast you usually answer</Todo></p>
+			<p class="lead-line"><Ph>Email is the best way to reach me.</Ph></p>{/* TODO(Itziar): what you’re glad to hear about, and how fast you usually answer */}
 			<div class="cta">
 				<a class="btn primary" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
 				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>

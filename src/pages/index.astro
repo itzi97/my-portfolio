@@ -7,14 +7,13 @@ import { WORK } from '../data/work';
 import Mark from '../components/site/Mark.astro';
 import Contributions from '../components/site/Contributions.astro';
 import Ph from '../components/site/Ph.astro';
-import Todo from '../components/site/Todo.astro';
 import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
-// Every sentence below is wrapped in <Ph> (placeholder) or <Todo> (waiting for Itziar) until she writes the final copy.
+// Every sentence wrapped in <Ph> was drafted for Itziar and is waiting for her own words; open slots are TODO(Itziar) comments.
 const PRINCIPLES = [
 	{ icon: 'lucide:building-2', title: 'Built around the business', line: 'Its rules go into the software.', href: '/how-i-work#business' },
 	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/how-i-work#data' },
-	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/how-i-work#ai' },
+	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'It drafts and checks. I choose.', href: '/how-i-work#ai' },
 	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work#analysis' },
 ];
 const SAFEGUARDS = [
@@ -29,7 +28,8 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 <SiteLayout title={SITE_TITLE} description="Itziar Morales: moving businesses from old workflows to modern data systems. Madrid.">
 	<div class="hero">
 		<div class="hero-left">
-			<div class="hero-meta reveal" style="--i:0"><span class="say"><Icon aria-hidden="true" name="lucide:volume-2" /><Ph>say “eet-see-AR”</Ph></span><Todo>status line, or none</Todo></div>
+			{/* TODO(Itziar): how to say your name, e.g. <div class="hero-meta"><span class="say"><Icon name="lucide:volume-2" />say “…”</span></div> */}
+			{/* TODO(Itziar): status line, or none */}
 			<h1 class="reveal" style="--i:1">Itziar Morales</h1>
 			<div class="facts reveal" style="--i:2">
 				<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Workflow and data modernisation</Ph></span>
@@ -81,13 +81,13 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 	<section class="band" id="data">
 		<div class="rail"><h2><b aria-hidden="true">03</b>Your data</h2><a href="/your-data">The full account <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
-			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form has five, in this order.</Ph></span></p>
+			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A contact form I’m building has five, in this order.</Ph></span></p>
 			<ol class="steps" data-reveal>
 				{SAFEGUARDS.map((s) => (
 					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
 				))}
 			</ol>
-			<p class="note"><Ph>Still a mock-up. Nobody else has reviewed it yet.</Ph> <Todo>pending client OK</Todo></p>
+			<p class="note"><Ph>Still a mock-up. Nobody else has reviewed it yet.</Ph></p>
 		</div>
 	</section>
 

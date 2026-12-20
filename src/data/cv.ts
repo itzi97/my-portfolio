@@ -31,7 +31,8 @@ export const EXPERIENCE = [
 	{
 		role: 'Freelance Web Developer', org: 'a psychology practice', when: 'Nov 2026–present', where: 'Remote', client: true,
 		intro: 'In progress: redesigning the practice’s website and migrating it from WordPress to a static site hosted on Cloudflare, including its existing content and a rebuilt, secure contact form.',
-		points: [], stack: '', href: '/work/client-website',
+		points: [], stack: '', // TODO(Itziar): href: '/work/client-website' once the client agrees
+
 	},
 	{
 		role: 'Calculus Catch-up Instructor', org: 'U‑tad, Excellence Programme', when: 'Oct 2026–present', where: 'Madrid',

@@ -5,7 +5,6 @@ import ProjectTop from '../../components/site/ProjectTop.astro';
 import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
-import Todo from '../../components/site/Todo.astro';
 
 // Saved measurements of the old site and of the rebuild (the rebuild measured as a mock-up on a local machine).
 // The client is not named anywhere on this page, and the page stays a draft until the client agrees to it.
@@ -46,10 +45,10 @@ const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check 
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
 			<p class="body" style="margin-top: 0"><Ph>It is still a mock-up. The “after” figures were measured on my own machine, not on the live site.</Ph></p>
-			<p style="margin-top: 10px"><Todo>anything else these numbers can’t tell you</Todo></p>
+			{/* TODO(Itziar): anything else these numbers can’t tell you */}
 		</Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="client-website" />

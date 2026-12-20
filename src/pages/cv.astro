@@ -4,7 +4,6 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Languages from '../components/site/Languages.astro';
 import Ph from '../components/site/Ph.astro';
-import Todo from '../components/site/Todo.astro';
 import { EXPERIENCE, EDUCATION, SKILLS } from '../data/cv';
 import { WORK } from '../data/work';
 import { EMAIL } from '../consts';
@@ -65,11 +64,11 @@ import { EMAIL } from '../consts';
 			{WORK.map((w) => (
 				<a class="cvp-row" href={`/work/${w.slug}`}>
 					<span class="val">{w.value}</span>
-					<span><span class="ti"><Ph>{w.name}</Ph> {w.pending && <Todo>pending client OK</Todo>}</span><span class="de"><Ph>{w.fact}</Ph></span></span>
+					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span></span>
 					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>
 			))}
-			<p class="note"><Todo>your PDF lists four other projects: decide which set the CV shows</Todo></p>
+			{/* TODO(Itziar): your PDF lists four other projects: decide which set the CV shows */}
 		</div>
 	</section>
 

@@ -4,13 +4,13 @@ Personal portfolio and blog of Itziar Morales Rodríguez — Software Engineerin
 
 Built with [Astro](https://astro.build), deployed on Cloudflare Pages.
 
-## Redesign in progress (branch `redesign`)
+## The current design (live since 20 Dec 2026)
 
-The site is being rebuilt on a new design. On this branch every page uses the new layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
+Every page uses one layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css`, `src/components/site/`).
 
-- **The copy is placeholder text.** `<Ph>` marks a sentence that still has to be rewritten (dotted underline), `<Todo>` marks a slot only Itziar can fill (shown in brackets). Do not merge to `main` while any are left: search `src/` for `<Ph>` and `<Todo>`.
-- Text that was already Itziar's is not marked: the write-ups under `/notes`, the `/uses` and `/tinyski` pages (carried over from the old site), and the experience, education and skills on `/cv` (copied from the PDF CV into `src/data/cv.ts`).
-- The layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
+- **Most of the text is a draft.** A sentence wrapped in `<Ph>` was drafted for Itziar and is waiting for her own words; it renders as normal text. Slots with nothing to say yet are code comments: search `src/` for `TODO(Itziar)`. `/ai-use` says the same thing to readers.
+- Text that was already Itziar's is not marked: the write-ups under `/notes`, the `/uses` and `/tinyski` pages, and the experience, education and skills on `/cv` (copied from the PDF CV into `src/data/cv.ts`).
+- The client project is parked until the client agrees: its page is `src/pages/work/_client-website.astro` (the underscore keeps it out of the build) and its entry in `src/data/work.ts` is marked `pending`. To show it, rename the file without the underscore and remove `pending`.
 - The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`. The GitHub cell on the home page does the same with `src/data/github-snapshot.json`.
 - `public/_headers` sends a Content-Security-Policy that allows scripts, styles, fonts and images from this site only (plus the game frame on `/tinyski`). Scripts are built as files, never inline, so the policy needs no exceptions. If you ever add something from another host, it will be blocked until the policy names it. `public/_redirects` holds the old-page redirects for Cloudflare Pages.
 - The live panel shows the data as of the last build. To keep it a day fresh, have the pipeline's daily workflow call a Cloudflare Pages deploy hook when it finishes.
@@ -30,7 +30,7 @@ The previous design is kept on the branch `archive/terminal-design-2026-12`, inc
 ## Pages
 
 - `/` — home: who, the live panel, experience strip, work, how I work, your data, about
-- `/work` and `/work/*` — four projects, each told as the same five stops
+- `/work` and `/work/*` — three projects (a fourth is parked, see above), each told as the same five stops
 - `/how-i-work` — six rules, each with the place it was applied
 - `/your-data` — what this site collects, and how data that belongs to someone else is handled
 - `/about` — short history, now, languages, outside work, contact
