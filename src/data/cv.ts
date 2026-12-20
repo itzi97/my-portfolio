@@ -9,7 +9,7 @@ export const LANGS = [
 export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 export const HISTORY = [
-	{ icon: 'lucide:gamepad-2', when: '2015–2017', what: 'DigiPen Institute of Technology', line: 'B.S. Computer Science, Real-Time Interactive Simulation. Taught in English.' },
+	{ icon: 'lucide:gamepad-2', when: '2015–2017', what: 'DigiPen Institute of Technology', line: 'B.S. Computer Science, Real‑Time Interactive Simulation. Taught in English.' },
 	{ icon: 'lucide:sigma', when: '2019–2022', what: 'U‑tad, Madrid', line: 'Dual degree in Mathematics and Software Engineering. Not completed; transferred.' },
 	{ icon: 'lucide:briefcase', when: 'Jul–Dec 2026', what: 'MGA Games', line: 'Software Engineering Intern. Remote.' },
 	{ icon: 'lucide:graduation-cap', when: 'to June 2027', what: 'U‑tad, Madrid', line: 'B.S. Software Engineering, minor in Data Science and AI. Final year.' },
@@ -56,7 +56,7 @@ export const EDUCATION = [
 		],
 	},
 	{ role: 'Dual Degree in Mathematics & Software Engineering', org: 'U‑tad', when: '2019–2022', intro: 'Not completed; transferred to the degree above.', points: [] },
-	{ role: 'B.S. Computer Science, Real-Time Interactive Simulation', org: 'DigiPen Institute of Technology', when: '2015–2017', intro: 'Taught in English. Some courses were recognised towards my U‑tad degree.', points: [] },
+	{ role: 'B.S. Computer Science, Real‑Time Interactive Simulation', org: 'DigiPen Institute of Technology', when: '2015–2017', intro: 'Taught in English. Some courses were recognised towards my U‑tad degree.', points: [] },
 ];
 
 // A list of what she has used, grouped as on the CV. No ratings.

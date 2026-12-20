@@ -68,6 +68,7 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 0 56px; align-items: center; min-height: min(calc(100svh - var(--chrome, 89px)), 780px); }
 .hero-left { padding: 20px 0; }
 .hero-right { padding: 20px 0; grid-row: 1; grid-column: 2; }
+.hero-meta .say { display: inline-flex; align-items: center; gap: 7px; } .hero-meta .say svg { width: 15px; height: 15px; }
 .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .hero h1 { margin-top: 10px; font-size: clamp(40px, 5vw, 62px); line-height: 1.04; letter-spacing: -0.035em; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 16px; font-size: 20px; font-weight: 600; }
@@ -182,7 +183,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 /* Project page: the trail */
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 64px; align-items: center; padding: 44px 0 48px; }
 .top h1 { margin-top: 14px; font-size: clamp(32px, 4.2vw, 46px); line-height: 1.08; }
-.top .tools-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; font-size: 15px; color: var(--muted); }
+.top .tools-row { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; font-size: 15px; color: var(--muted); } .top .tools-row:has(> :nth-child(6)) { max-width: 21em; }
 .fig { border-left: 2px solid var(--text); padding: 4px 0 4px 34px; }
 .fig .lbl { display: flex; align-items: center; gap: 9px; }
 .big { margin-top: 14px; font-weight: 600; font-size: clamp(76px, 10.5vw, 132px); line-height: 0.9; letter-spacing: -0.045em; color: var(--accent); }

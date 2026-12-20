@@ -14,6 +14,7 @@ function externalLinks() {
     if (node.tagName === 'a' && /^https?:\/\//.test(node.properties?.href ?? '')) {
       node.properties.target = '_blank';
       node.properties.rel = 'noopener';
+      node.children.push({ type: 'element', tagName: 'span', properties: { className: ['sr'] }, children: [{ type: 'text', value: ' (opens in a new tab)' }] });
     }
     // a wide table scrolls sideways inside the text column: make it reachable by keyboard
     if (node.tagName === 'table') {

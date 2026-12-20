@@ -45,7 +45,7 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 		))}
 		<div class="ld-foot">
 			<span><span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run {runLabel}</span></span>
-			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon aria-hidden="true" name="lucide:external-link" /></a>
+			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
 		</div>
 	</div>
 </div>

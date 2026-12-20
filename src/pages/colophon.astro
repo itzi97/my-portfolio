@@ -45,7 +45,7 @@ const CREDITS = [
 ---
 <SiteLayout title="How this site is built" description="How itziar.dev is made: the tools, the colours, and credit for everything that isn't hers." current="">
 	<PageTop label="How this site is built" title="Plain pages, no tracking, nothing borrowed without credit">
-		<div class="contact"><a class="ext" href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener"><Ph>Read the source</Ph><Icon aria-hidden="true" name="lucide:external-link" /></a></div>
+		<div class="contact"><a class="ext" href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener"><Ph>Read the source</Ph><Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a></div>
 	</PageTop>
 
 	<section class="band">
@@ -82,7 +82,7 @@ const CREDITS = [
 			<div class="row head"><span>What</span><span>Who made it</span><span>Terms</span></div>
 			{CREDITS.map((c) => (
 				<div class="row">
-					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon aria-hidden="true" name="lucide:external-link" /></a> : <Ph>{c.what}</Ph>}</div>
+					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a> : <Ph>{c.what}</Ph>}</div>
 					<div data-h="By">{c.internal ? <Ph>{c.who}</Ph> : c.who}</div>
 					<div class="m" data-h="Terms">{c.internal ? <a href={c.internal}><Ph>{c.terms}</Ph></a> : c.terms ?? <Todo>terms of reuse: confirm</Todo>}</div>
 				</div>

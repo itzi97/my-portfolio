@@ -21,16 +21,16 @@ We settled on three layers:
 **1. A base `Model` class** that every model inherits from. It keeps the document in an internal dictionary, tracks which fields changed, and exposes `save()`, `delete()`, `find()`, `aggregate()` and `find_by_id()`, which delegate to `pymongo`. `save()` only sends the fields that changed.
 
 ```python
-# abridged from ODM/model.py
+# abridged and simplified from ODM/model.py
 class Model:
     def save(self) -> None:
-        filter_key = "_id" if "_id" in self._data else "name" if "name" in self._data else None
-        existing_doc = self._db.find_one({filter_key: self._data.get(filter_key)}) if filter_key else None
+        # find the stored document by _id, or by name
+        existing_doc = self._db.find_one({filter_key: filter_val})
 
         if existing_doc:
-            data_to_update = {k: self._data[k] for k in self._modified_vars}
-            if data_to_update:
-                self._db.update_one({filter_key: self._data[filter_key]}, {"$set": data_to_update})
+            changed = {k: self._data[k] for k in self._modified_vars}
+            if changed:
+                self._db.update_one({filter_key: filter_val}, {"$set": changed})
             self._data["_id"] = existing_doc["_id"]
         else:
             res = self._db.insert_one(self._data)
@@ -44,7 +44,7 @@ class Model:
 **3. A Redis cache inside the read methods.** `find_by_id()`, `find()` and `aggregate()` look in Redis first and fall back to MongoDB, storing the result for 24 hours. Writes refresh the document's own entry and clear the cached query results.
 
 ```python
-# abridged from ODM/model.py
+# abridged and simplified from ODM/model.py
 @classmethod
 def find_by_id(cls, id: str):
     cache_key = f"{cls.__name__}:byid:{id}"
@@ -54,7 +54,9 @@ def find_by_id(cls, id: str):
 
     doc = cls._db.find_one({"_id": ObjectId(id)})
     if doc:
-        cls._redis_client.set(cache_key, json.dumps(doc, cls=MongoJSONEncoder), ex=86400)
+        cls._redis_client.set(
+            cache_key, json.dumps(doc, cls=MongoJSONEncoder), ex=86400
+        )
         return cls(**doc)
     return None
 ```

@@ -13,7 +13,7 @@ import { EMAIL } from '../consts';
 <SiteLayout title="CV" description="CV of Itziar Morales Rodríguez: experience, education, projects, skills and languages." current="CV">
 	<PageTop label="CV" title="Itziar Morales Rodríguez" own>
 		<div class="facts">
-			<span><Icon aria-hidden="true" name="lucide:briefcase" /><Todo>your role in 2 to 4 words</Todo></span>
+			<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Software engineer, data pipelines</Ph></span>
 			<span><Icon aria-hidden="true" name="lucide:map-pin" />Madrid, Spain</span>
 		</div>
 		<div class="cta">
@@ -31,7 +31,7 @@ import { EMAIL } from '../consts';
 					<div class="when">{e.when}{e.where && <span>{e.where}</span>}</div>
 					<div>
 						<h3>{e.role}</h3>
-						<div class="org">{e.org} {e.client && <Todo>your PDF names the client: decide which it is</Todo>}</div>
+						<div class="org">{e.org}</div>
 						<p>{e.intro}</p>
 						{e.points.length > 0 && <ul>{e.points.map((p) => <li>{p}</li>)}</ul>}
 						{e.stack && <p class="stack">{e.stack}</p>}

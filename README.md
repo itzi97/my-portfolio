@@ -17,6 +17,13 @@ The site is being rebuilt on a new design. On this branch every page uses the ne
 - Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
 - `public/og.png` (the link preview picture) shows the name, the place and the last 90 days of the electricity chart as of 19 Dec 2026. It is a still image, not rebuilt with the site.
 
+Decisions recorded on 20 Dec 2026:
+
+- The MGA internship ended on 23 Dec 2026, so it is a past role on every page.
+- The freelance client is not named anywhere on the site. The two CV PDFs still name it: that line lives in the `cv` repo.
+- A write-up with `draft: true` in its front matter is kept in the repo but not built. One is held back that way until it is corrected.
+- The role line and the pronunciation hint on the home page are suggestions, marked as placeholders like any other sentence.
+
 The previous design is kept on the branch `archive/terminal-design-2026-12`, including the pages this branch retires: `/now`, `/projects`, `/stack` and `/log` now redirect (see `astro.config.mjs`).
 
 ## Pages
