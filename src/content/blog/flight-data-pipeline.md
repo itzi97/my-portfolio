@@ -1,12 +1,12 @@
 ---
 title: "Spark, HDFS, and Two Databases: A Flight-Data Pipeline in Docker Compose"
-description: "Building a containerised Spark cluster that ingests OpenFlights data into four different stores, unifies them as permanent SQL tables, and survives three instructive bugs."
+description: "Building a containerised Spark cluster that ingests OpenFlights data into three different stores, unifies them as permanent SQL tables, and survives three instructive bugs."
 pubDate: 2026-07-24
 tags: ["Data Engineering", "Spark", "Docker"]
 kind: post
 ---
 
-For the Data Processing course at U-tad, the assignment was to build a small but complete distributed data environment and run real ETL through it: flight-network data (countries, airlines, airports, routes) ingested with Spark and landed, deliberately, in four *different* stores, then read back and analysed as one. [Code and report are in the repo](https://github.com/itzi97/DP_practice).
+For the Data Processing course at U-tad, the assignment was to build a small but complete distributed data environment and run real ETL through it: flight-network data (countries, airlines, airports, routes) ingested with Spark and landed, deliberately, in three *different* stores (four destinations, since HDFS is used twice), then read back and analysed as one. [Code and report are in the repo](https://github.com/itzi97/DP_practice).
 
 The whole pipeline, on one screen:
 
@@ -43,9 +43,9 @@ spark-worker-1:
     - ./spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
 ```
 
-That `jars` mount carries the JDBC driver and the MongoDB Spark connector, and every jar in it must agree with the image tag's `3.5.8-scala2.12-java11` triplet. Nothing tells you loudly when one doesn't. The web UIs (master on 8080, application on 4040, HDFS NameNode on 9870) turned "why is this job stuck" from guesswork into reading; exposing them should have been a first-line decision, not the late addition it was.
+That `jars` mount carries the PostgreSQL JDBC driver (the MongoDB Spark connector is pulled with `--packages` when the shell starts), and both must agree with the image tag's `3.5.8-scala2.12-java11` triplet. Nothing tells you loudly when one doesn't. The web UIs (master on 8080, application on 4040, HDFS NameNode on 9870) turned "why is this job stuck" from guesswork into reading; exposing them should have been a first-line decision, not the late addition it was.
 
-## Ingestion: four datasets, four stores
+## Ingestion: four datasets, three stores
 
 Each dataset gets its own Scala job and its own destination. The airports job also derives a column with a UDF: which hemisphere quadrant each airport sits in.
 
@@ -69,7 +69,7 @@ airportsWithQuadrant.write
 
 ## Analysis: one API over four sources
 
-The payoff of scattering the data on purpose is this block. Four completely different storage systems, one uniform read API:
+The payoff of scattering the data on purpose is this block. Three different storage systems, four sources, one uniform read API:
 
 ```scala
 val countriesDf = spark.read
@@ -126,4 +126,4 @@ OpenFlights' `airports.dat` has two fields that both smell like "timezone": a nu
 
 ## What transfers
 
-The same pattern, scattered sources in and one queryable system out, is what I spend my days on at work, at a very different scale. The container versions change; the lesson doesn't: the data is only as good as the plumbing that carries it, and the bugs that matter most are the ones that don't throw.
+The same pattern, scattered sources in and one queryable system out, is what I spent my internship on, at a very different scale. The container versions change; the lesson doesn't: the data is only as good as the plumbing that carries it, and the bugs that matter most are the ones that don't throw.

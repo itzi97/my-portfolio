@@ -8,9 +8,9 @@ import Todo from '../components/site/Todo.astro';
 import { HISTORY } from '../data/cv';
 import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
-// "Now" facts are the ones on the old /now page (last updated 17 Nov 2026), shortened.
+// "Now" facts are the ones on the old /now page (17 Nov 2026), shortened, minus the internship, which ended on 23 Dec 2026.
 const NOW = [
-	{ icon: 'lucide:briefcase', title: 'Working', lines: ['Interning at MGA, on data engineering.', 'Rebuilding a psychology practice’s website.', 'Teaching a weekly Calculus catch-up class at U‑tad.'] },
+	{ icon: 'lucide:briefcase', title: 'Working', lines: ['Rebuilding a psychology practice’s website.', 'Teaching a weekly Calculus catch-up class at U‑tad.'] },
 	{ icon: 'lucide:graduation-cap', title: 'Studying', lines: ['Final year of Software Engineering at U‑tad.', 'Courses on the side: Spring & Hibernate, SQL & PostgreSQL.', 'French, for the DELF B1 in 2027.'] },
 	{ icon: 'lucide:hammer', title: 'Building', lines: ['A daily pipeline of Spain’s electricity mix.', 'A slow rewrite of my 2D game engine.'], href: '/work/spain-electricity', to: 'The pipeline' },
 ];
@@ -41,7 +41,7 @@ const OUTSIDE = [
 	</section>
 
 	<section class="band" id="now">
-		<div class="rail"><h2><b aria-hidden="true">02</b>Now</h2><small><Icon aria-hidden="true" name="lucide:clock" />17 Nov 2026</small></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>Now</h2><small><Icon aria-hidden="true" name="lucide:clock" />Dec 2026</small></div>
 		<div>
 			<div class="cols3 ai3">
 				{NOW.map((c, i) => (

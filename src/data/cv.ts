@@ -11,8 +11,8 @@ export const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const HISTORY = [
 	{ icon: 'lucide:gamepad-2', when: '2015–2017', what: 'DigiPen Institute of Technology', line: 'B.S. Computer Science, Real-Time Interactive Simulation. Taught in English.' },
 	{ icon: 'lucide:sigma', when: '2019–2022', what: 'U‑tad, Madrid', line: 'Dual degree in Mathematics and Software Engineering. Not completed; transferred.' },
-	{ icon: 'lucide:graduation-cap', when: 'to June 2027', what: 'U‑tad, Madrid', line: 'B.S. Software Engineering, minor in Data Science and AI.' },
-	{ icon: 'lucide:briefcase', when: 'since July 2026', what: 'MGA Games', line: 'Software Engineering Intern. Remote.' },
+	{ icon: 'lucide:briefcase', when: 'Jul–Dec 2026', what: 'MGA Games', line: 'Software Engineering Intern. Remote.' },
+	{ icon: 'lucide:graduation-cap', when: 'to June 2027', what: 'U‑tad, Madrid', line: 'B.S. Software Engineering, minor in Data Science and AI. Final year.' },
 ];
 
 // Text is copied from the CV word for word. Two differences: the client is left unnamed here, and the CV's opening summary is not shown.

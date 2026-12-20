@@ -2,6 +2,8 @@
 title: "Firearm Homicides vs Legislation"
 description: "A Tableau data visualization project exploring the relationship between firearm laws and homicide rates across U.S. states from 1976 to 2023."
 pubDate: 2026-06-02
+# Not built for now: this write-up is waiting for a correction.
+draft: true
 tags: ["Data Visualization", "Tableau", "Data Analysis"]
 ---
 

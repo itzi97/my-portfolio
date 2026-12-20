@@ -36,6 +36,8 @@ export default defineConfig({
     '/projects': '/work',
     '/stack': '/cv#skills',
     '/log': '/about#outside',
+    // a write-up held back for a correction
+    '/notes/firearm-homicides': '/notes',
   },
 
   integrations: [mdx(), sitemap(), icon()],

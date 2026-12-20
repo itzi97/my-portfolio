@@ -93,9 +93,9 @@ The model misclassifies within these groups more than anywhere else. Most other 
 
 ### 90.65% is a floor, not a ceiling
 
-> Almost all of the remaining errors cluster in four well-known confusable pairs. The model is effectively near-perfect on 32 of the 36 characters.
+> About 60% of the remaining errors (roughly 811 of 1,347, counted from the confusion matrix) fall in four well-known confusable groups. Eight of the 36 characters are below 90% correct.
 
-Here is the part that the headline number doesn't show. The vast majority of the remaining 9.35% of errors are not random. They cluster almost entirely within those four confusable groups above, which means the model is only genuinely uncertain on a small, well-defined set of pairs.
+Here is the part that the headline number doesn't show. More than half of the remaining 9.35% of errors are not random. About 60% of them sit within those four confusable groups above, which means a large share of the model's uncertainty is on a small, well-defined set of pairs.
 
 In practice this is much better than 90.65% sounds. If you know in advance which characters the model will confuse, you can handle them explicitly in code rather than treating them as unpredictable failures. The error is predictable, which makes it manageable.
 

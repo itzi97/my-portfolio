@@ -11,6 +11,8 @@ const blog = defineCollection({
 		tags: z.array(z.string()).default([]),
 		// 'post' = long-form write-up, 'note' = short TIL/thought
 		kind: z.enum(['post', 'note']).default('post'),
+		// true = kept in the repo but not built: the write-up is waiting for a correction
+		draft: z.boolean().default(false),
 	}),
 });
 
