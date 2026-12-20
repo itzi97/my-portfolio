@@ -27,7 +27,7 @@ const PARTS = [
 // Hex values are the tokens at the top of src/styles/site.css.
 const COLOURS = [
 	['Background', '--bg', '#faf9f7', '#141112'], ['Surface', '--surface', '#ffffff', '#1c1819'], ['Text', '--text', '#1b1718', '#f2eeee'], ['Muted', '--muted', '#5f585a', '#aba3a4'],
-	['Rule', '--rule', '#e3dedb', '#322c2d'], ['Accent', '--accent', '#7a1f2b', '#e79aa4'], ['Frame', '--frame', '#e3dedb', '#4a4244'], ['Chart neutral', '--neutral', '#9a908c', '#6e6466'],
+	['Rule', '--rule', '#e3dedb', '#322c2d'], ['Accent', '--accent', '#7a1f2b', '#e79aa4'], ['Placeholder', '--slot-bg', '#f0ecea', '#262021'], ['Chart neutral', '--neutral', '#8f8581', '#6e6466'],
 ];
 // Licences read from each package's own LICENSE or package.json in node_modules.
 const CREDITS = [
@@ -79,7 +79,7 @@ const CREDITS = [
 	<section class="band" id="credits">
 		<div class="rail"><h2><b aria-hidden="true">04</b>Credits</h2></div>
 		<div class="rows" style="--cols: 220px minmax(0, 1fr) minmax(0, 1.2fr)">
-			<div class="row head" role="row"><span>What</span><span>Who made it</span><span>Terms</span></div>
+			<div class="row head"><span>What</span><span>Who made it</span><span>Terms</span></div>
 			{CREDITS.map((c) => (
 				<div class="row">
 					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon aria-hidden="true" name="lucide:external-link" /></a> : <Ph>{c.what}</Ph>}</div>

@@ -6,13 +6,18 @@ import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
 import rehypeSlug from 'rehype-slug';
 
-// Links in the write-ups that leave the site open in a new tab, like every other outside link here.
+// Two small touches to the write-ups' HTML: outside links open in a new tab like every other outside
+// link here, and tables can be scrolled by keyboard.
 function externalLinks() {
   /** @param {any} node */
   const walk = (node) => {
     if (node.tagName === 'a' && /^https?:\/\//.test(node.properties?.href ?? '')) {
       node.properties.target = '_blank';
       node.properties.rel = 'noopener';
+    }
+    // a wide table scrolls sideways inside the text column: make it reachable by keyboard
+    if (node.tagName === 'table') {
+      node.properties = { ...node.properties, tabIndex: 0, role: 'region', ariaLabel: 'Table' };
     }
     node.children?.forEach(walk);
   };

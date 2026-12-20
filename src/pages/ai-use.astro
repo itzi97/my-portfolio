@@ -29,7 +29,7 @@ const NEVER = [
 	<section class="band">
 		<div class="rail"><h2><b aria-hidden="true">01</b>Who did what</h2></div>
 		<div class="rows who3" style="--cols: 220px minmax(0, 1fr) minmax(0, 1fr)">
-			<div class="row head" role="row"><span>Activity</span><span><Icon aria-hidden="true" name="lucide:bot" />What AI did</span><span><Icon aria-hidden="true" name="lucide:user" />What I did</span></div>
+			<div class="row head"><span>Activity</span><span><Icon aria-hidden="true" name="lucide:bot" />What AI did</span><span><Icon aria-hidden="true" name="lucide:user" />What I did</span></div>
 			{ROWS.map((r) => (
 				<div class="row" data-reveal>
 					<div class="k"><Icon aria-hidden="true" name={r.icon} /><Ph>{r.what}</Ph></div>
