@@ -5,8 +5,8 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { SITE_TITLE, SITE_AUTHOR, GITHUB_URL, LINKEDIN_URL } from '../consts';
 
-interface Props { title: string; description: string; current?: string }
-const { title, description, current } = Astro.props;
+interface Props { title: string; description: string; current?: string; image?: string }
+const { title, description, current, image = '/og.png' } = Astro.props;
 const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Structured data so search engines can tie the site, GitHub and LinkedIn to one person
@@ -19,14 +19,14 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 		<!-- Before first paint: the reader's saved theme, else their system setting. A file, not inline, so the CSP can stay strict. -->
 		<script is:inline src="/theme.js"></script>
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
-		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
-		<link rel="icon" href="/favicon.ico?v=6" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=7" />
+		<link rel="icon" href="/favicon.ico?v=7" />
 		<!-- Draft: the copy is placeholder text. Remove this line when the words are final. -->
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={SITE_AUTHOR} />
 		<link rel="canonical" href={canonical} />
-		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7" />
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
@@ -34,7 +34,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 		<meta property="og:url" content={canonical} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL('/og.png', Astro.site)} />
+		<meta property="og:image" content={new URL(image, Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>

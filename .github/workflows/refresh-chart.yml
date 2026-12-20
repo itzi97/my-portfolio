@@ -1,0 +1,30 @@
+# Keeps the chart on the site at most a day old.
+# The electricity pipeline publishes every morning (scheduled for 07:17 UTC). An hour and a half later this
+# copies its figures into the snapshot file and commits it; that commit makes the host rebuild the site.
+# No secrets are used: it only needs to write to this repository.
+name: Refresh chart
+on:
+  schedule:
+    - cron: '47 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/refresh-electricity-snapshot.mjs
+      - name: Commit the snapshot if it changed
+        run: |
+          if git diff --quiet -- src/data/electricity-snapshot.json; then
+            echo "Nothing new."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "data: refresh the electricity snapshot" -- src/data/electricity-snapshot.json
+            git push
+          fi

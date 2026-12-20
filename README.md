@@ -13,9 +13,10 @@ Every page uses one layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css
 - The client project is parked until the client agrees: its page is `src/pages/work/_client-website.astro` (the underscore keeps it out of the build) and its entry in `src/data/work.ts` is marked `pending`. To show it, rename the file without the underscore and remove `pending`.
 - The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`. The GitHub cell on the home page does the same with `src/data/github-snapshot.json`.
 - `public/_headers` sends a Content-Security-Policy that allows scripts, styles, fonts and images from this site only (plus the game frame on `/tinyski`). Scripts are built as files, never inline, so the policy needs no exceptions. If you ever add something from another host, it will be blocked until the policy names it. `public/_redirects` holds the old-page redirects for Cloudflare Pages.
-- The live panel shows the data as of the last build. To keep it a day fresh, have the pipeline's daily workflow call a Cloudflare Pages deploy hook when it finishes.
+- The live panel shows the data as of the last build. `.github/workflows/refresh-chart.yml` keeps that under a day: every morning it copies the pipeline's latest figures into the snapshot file and commits it, and the commit makes the host rebuild the site. It uses no secrets. To stop it, disable the workflow under Actions.
 - Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
-- `public/og.png` (the link preview picture) shows the name, the place and the last 90 days of the electricity chart as of 19 Dec 2026. It is a still image, not rebuilt with the site.
+- `public/og.png` (the link preview picture) shows the name, the role line, the place and the last 90 days of the electricity chart as of 19 Dec 2026. The three project pages have their own (`public/og-*.png`). They are still images, not rebuilt with the site: if the role line or a project's figure changes, redraw them.
+- The icon is the initials on the accent colour (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`). When it changes, raise the `?v=` number on the icon links in `SiteLayout.astro` so browsers drop the old one.
 
 Decisions recorded on 20 Dec 2026:
 

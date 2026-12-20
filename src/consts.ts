@@ -2,7 +2,8 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = 'Itziar Morales';
-export const SITE_DESCRIPTION = 'Software Engineering student in Madrid (minor in Data Science & AI) working on data engineering: PostgreSQL schema design, Spark and dbt pipelines, Python.';
+// Shown under links to the site and in the feed. Drafted for Itziar: hers to reword.
+export const SITE_DESCRIPTION = 'Software Engineering student in Madrid (minor in Data Science & AI). I help businesses move old workflows onto modern data systems, and I’m careful with their data.';
 export const SITE_AUTHOR = 'Itziar Morales';
 export const GITHUB_URL = 'https://github.com/itzi97';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/itzi97';
