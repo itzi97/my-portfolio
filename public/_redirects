@@ -1,0 +1,7 @@
+# Pages of the previous design, folded into the new ones. (astro.config.mjs holds the same list for other hosts.)
+/now /about#now 301
+/projects /work 301
+/stack /cv#skills 301
+/log /about#outside 301
+/blog /notes 301
+/blog/* /notes/:splat 301

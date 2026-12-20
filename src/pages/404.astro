@@ -15,6 +15,6 @@ const LINKS = [['lucide:house', 'Home', '/'], ['lucide:chart-column', 'Work', '/
 		<div class="fig"><div><div class="lbl">Status</div><div class="big">404</div></div><div><p class="path mono-note"></p></div></div>
 	</div>
 </SiteLayout>
-<script is:inline>
-	document.querySelector('.path').textContent = location.pathname;
+<script>
+	document.querySelector('.path')!.textContent = location.pathname;
 </script>

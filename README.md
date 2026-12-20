@@ -12,6 +12,8 @@ The site is being rebuilt on a new design. On this branch every page uses the ne
 - Text that was already Itziar's is not marked: the write-ups under `/notes`, the `/uses` and `/tinyski` pages (carried over from the old site), and the experience, education and skills on `/cv` (copied from the PDF CV into `src/data/cv.ts`).
 - The layout sends `noindex` and shows a draft ribbon. Both come out when the copy is final.
 - The live panel reads `daily.json` and `meta.json` from the electricity pipeline at build time; if they can't be reached it falls back to `src/data/electricity-snapshot.json`. The GitHub cell on the home page does the same with `src/data/github-snapshot.json`.
+- `public/_headers` sends a Content-Security-Policy that allows scripts, styles, fonts and images from this site only (plus the game frame on `/tinyski`). Scripts are built as files, never inline, so the policy needs no exceptions. If you ever add something from another host, it will be blocked until the policy names it. `public/_redirects` holds the old-page redirects for Cloudflare Pages.
+- The live panel shows the data as of the last build. To keep it a day fresh, have the pipeline's daily workflow call a Cloudflare Pages deploy hook when it finishes.
 - Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
 - `public/og.png` (the link preview picture) shows the name, the place and the last 90 days of the electricity chart as of 19 Dec 2026. It is a still image, not rebuilt with the site.
 

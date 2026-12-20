@@ -1,0 +1,10 @@
+# Sent by Cloudflare Pages with every page.
+# The policy tells the browser to load scripts, styles, fonts and images from this site only,
+# so a tracker or an outside script cannot run here even if one were added by mistake.
+# The one exception is the game on /tinyski, framed from GitHub Pages after the reader asks for it.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; frame-src https://itzi97.github.io; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()

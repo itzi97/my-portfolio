@@ -177,7 +177,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .node { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--text); background: var(--bg); }
 .node svg { width: 20px; height: 20px; }
 .step .ti { font-weight: 600; line-height: 1.3; margin-top: 14px; } .step .de { color: var(--muted); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
-.note { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
+.note { margin-top: 24px; font-size: 14.5px; color: var(--muted); } .note + .note { margin-top: 10px; } .note > svg { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; color: var(--accent); }
 
 /* Project page: the trail */
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 64px; align-items: center; padding: 44px 0 48px; }
@@ -317,7 +317,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .path { overflow-wrap: anywhere; }
 
 .big.small { font-size: clamp(44px, 5.4vw, 68px); line-height: 1; letter-spacing: -0.035em; }
-.pending-bar { margin-top: 18px; padding: 10px 14px; background: var(--slot-bg); box-shadow: inset 0 0 0 1px var(--rule); font-size: 15px; }
 /* Figures inside a trail stop */
 .frame { background: var(--surface); border: 1px solid var(--frame); padding: 20px 22px; max-width: 640px; box-shadow: var(--shadow); }
 .hbars { display: grid; gap: 9px; }
@@ -379,7 +378,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 @keyframes node { to { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); } }
 @keyframes node-last { to { border-color: var(--btn); background: var(--btn); box-shadow: 0 0 0 4px var(--accent-soft); } }
 @keyframes node-icon { to { color: var(--on-btn); } }
-@keyframes tickin { from { background: transparent; } to { background: var(--accent); } }
 
 @media (max-width: 899px) {
 	.hdr nav { gap: 18px; }
@@ -415,6 +413,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.cta .btn.primary { flex: 1 1 100%; } .cta .btn:not(.primary) { flex: 1 1 auto; padding: 0 12px; font-size: 15.5px; }
 	.cells { grid-template-columns: 1fr; }
 	.cell { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 11px 0; border-left: 0; border-top: 1px solid var(--rule); } .cell:first-child { border-top: 0; } .cell .lbl { white-space: nowrap; } .cell .n { margin-top: 0; font-size: 17px; } .cell .d { grid-column: 2; }
+	.pairs { gap: 8px 10px; }
 	.fig-title { flex-wrap: wrap; } .contrib { flex-wrap: wrap; } .contrib svg { max-width: 100%; } .cell:has(.contrib) { align-items: start; } .cell .contrib { margin-top: 0; }
 	.kpis { grid-template-columns: auto auto; } .kpis > :first-child { grid-column: 1 / -1; }
 	.ftr .lk { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; } .ftr a { min-height: 32px; } .tally > div { grid-template-columns: 1fr; gap: 6px; }

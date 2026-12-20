@@ -8,6 +8,7 @@ import rehypeSlug from 'rehype-slug';
 
 // Links in the write-ups that leave the site open in a new tab, like every other outside link here.
 function externalLinks() {
+  /** @param {any} node */
   const walk = (node) => {
     if (node.tagName === 'a' && /^https?:\/\//.test(node.properties?.href ?? '')) {
       node.properties.target = '_blank';
@@ -33,6 +34,10 @@ export default defineConfig({
   },
 
   integrations: [mdx(), sitemap(), icon()],
+
+  // Scripts are emitted as files, never inlined, so the Content-Security-Policy in public/_headers
+  // can allow scripts from this site only.
+  vite: { build: { assetsInlineLimit: 0 } },
 
   markdown: {
     rehypePlugins: [rehypeSlug, externalLinks],
