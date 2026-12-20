@@ -382,6 +382,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 @keyframes node-icon { to { color: var(--on-btn); } }
 
 @media (max-width: 1099px) {
+	.cell { padding-left: 14px; padding-right: 14px; } .cell:first-child { padding-left: 0; } .cell .n { font-size: 15.5px; } .cell .d { font-size: 14px; }
 	.kpis { grid-template-columns: auto auto; } .kpis > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 899px) {

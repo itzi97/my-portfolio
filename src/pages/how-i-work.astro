@@ -7,13 +7,13 @@ import Todo from '../components/site/Todo.astro';
 // Four things to look after, each with its rules. A rule is only here because there is a place where it was applied.
 // The evidence lines are facts: from the project pages, from the CV (the two MGA lines) and from this site's own source.
 const GROUPS = [
-	{ id: 'data', name: 'Data', rules: [
-		{ icon: 'lucide:lock', title: 'Your data stays yours', proof: 'The old site set 4 tracking cookies before anyone agreed to them. My rebuild (still a mock-up) is made to set none.', to: 'Client website', href: '/work/client-website', pending: true },
-		{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and the website keeps no copy. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
-	] },
 	{ id: 'business', name: 'The business', rules: [
 		{ icon: 'lucide:building-2', title: 'The business’s rules go into the software', proof: 'At MGA, as an intern, I put the business rules in the database itself: constraints, triggers and a double-entry balance ledger, so the data stays consistent.', to: 'My CV', href: '/cv#experience' },
 		{ icon: 'lucide:users', title: 'The people who use it say when it’s ready', proof: 'I led a go/no-go session with the team who would use it, and wrote the workflows as diagrams for the non-technical users.', to: 'My CV', href: '/cv#experience' },
+	] },
+	{ id: 'data', name: 'Data', rules: [
+		{ icon: 'lucide:lock', title: 'Your data stays yours', proof: 'The old site set 4 tracking cookies before anyone agreed to them. My rebuild (still a mock-up) is made to set none.', to: 'Client website', href: '/work/client-website', pending: true },
+		{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and the website keeps no copy. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
 	] },
 	{ id: 'ai', name: 'AI', rules: [
 		{ icon: 'lucide:user', title: 'I decide, AI helps', proof: 'There’s a page that says what AI did, what I did, and where I made exceptions.', to: 'How I use AI', href: '/ai-use' },
@@ -31,7 +31,7 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 	<div class="top plain">
 		<div class="reveal">
 			<div class="lbl">How I work</div>
-			<h1><Ph>How I treat data, the business, AI and analysis</Ph></h1>
+			<h1><Ph>How I treat the business, its data, AI and analysis</Ph></h1>
 			<p class="lead"><Ph>If I can’t point to a place where I did it, it doesn’t go on this page.</Ph></p>
 		</div>
 	</div>

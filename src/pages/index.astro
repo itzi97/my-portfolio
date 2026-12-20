@@ -12,8 +12,8 @@ import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
 // Every sentence below is wrapped in <Ph> (placeholder) or <Todo> (waiting for Itziar) until she writes the final copy.
 const PRINCIPLES = [
-	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/how-i-work#data' },
 	{ icon: 'lucide:building-2', title: 'Built around the business', line: 'Its rules go into the software.', href: '/how-i-work#business' },
+	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/how-i-work#data' },
 	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'I read it all before it goes out.', href: '/how-i-work#ai' },
 	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work#analysis' },
 ];
@@ -26,16 +26,16 @@ const SAFEGUARDS = [
 ];
 const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['lucide:book-open', 'Always a course'], ['lucide:languages', 'Three languages']];
 ---
-<SiteLayout title={SITE_TITLE} description="Itziar Morales: data pipelines, data and AI, Madrid.">
+<SiteLayout title={SITE_TITLE} description="Itziar Morales: moving businesses from old workflows to modern data systems. Madrid.">
 	<div class="hero">
 		<div class="hero-left">
 			<div class="hero-meta reveal" style="--i:0"><span class="say"><Icon aria-hidden="true" name="lucide:volume-2" /><Ph>say “eet-see-AR”</Ph></span><Todo>status line, or none</Todo></div>
 			<h1 class="reveal" style="--i:1">Itziar Morales</h1>
 			<div class="facts reveal" style="--i:2">
-				<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Software engineer, data pipelines</Ph></span>
+				<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Workflow and data modernisation</Ph></span>
 				<span><Icon aria-hidden="true" name="lucide:map-pin" />Madrid, Spain</span>
 			</div>
-			<p class="lead reveal" style="--i:3"><Ph>I connect businesses with data and AI, and I’m <em>careful</em> with both.</Ph></p>
+			<p class="lead reveal" style="--i:3"><Ph>I help businesses move old workflows onto modern data systems, and I’m <em>careful</em> with their data.</Ph></p>
 			<div class="cta reveal" style="--i:4">
 				<a class="btn primary" href="#work">See my work</a>
 				<a class="btn" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
@@ -48,14 +48,14 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 			</div>
 		</div>
 		<section class="cells" aria-label="Experience">
-			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Experience</div><div class="n">Software Engineering Intern</div><div class="d">MGA, Jul–Dec 2026</div></div>
+			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Experience</div><div class="n">20+ spreadsheets replaced</div><div class="d">Intern at MGA, Jul–Dec 2026</div></div>
 			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />Studying</div><div class="n">Software Engineering</div><div class="d">U‑tad, Madrid, to June 2027</div></div>
 			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />Client work</div><div class="n">Freelance Web Developer</div><div class="d">since Nov 2026</div></div>
 			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />On GitHub</div><Contributions /></div>
 		</section>
 		<div class="hero-right reveal" style="--i:2">
 			<div class="fig-title">
-				<a href="/work/spain-electricity"><span class="lbl"><Ph>What I do most</Ph></span><strong><Ph>Data pipelines</Ph></strong></a>
+				<a href="/work/spain-electricity"><span class="lbl"><Ph>Running every day</Ph></span><strong><Ph>A data system I built</Ph></strong></a>
 				<span class="marks">{['Python', 'PostgreSQL', 'dbt', 'GitHub Actions'].map((n) => <Mark name={n} />)}</span>
 			</div>
 			<LivePanel id="hp" />
