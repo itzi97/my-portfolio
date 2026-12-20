@@ -23,32 +23,32 @@ const OUTSIDE = [
 ];
 ---
 <SiteLayout title="About" description="Who Itziar Morales is: a short history, what she is doing now, languages, and life outside work." current="About">
-	<PageTop label="About" title="I’m Itziar. I connect business with data and AI.">
+	<PageTop label="About" title="I’m Itziar. I connect businesses with data and AI.">
 		<p class="lead" slot="lead"><Todo>two or three sentences in your own voice: what you do, for whom, and what you care about</Todo></p>
 		<div class="cta">
-			<a class="btn primary" href="/cv"><Icon name="lucide:file-user" />My CV</a>
-			<a class="btn" href={`mailto:${EMAIL}`}><Icon name="lucide:mail" />Email me</a>
+			<a class="btn primary" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
+			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />Email me</a>
 		</div>
 	</PageTop>
 
 	<section class="band" id="history">
-		<div class="rail"><span><b>01</b>Short history</span></div>
-		<div class="pipe hist" data-reveal>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Short history</h2></div>
+		<ol class="pipe hist" style="--title-h: 2.6em" data-reveal>
 			{HISTORY.map((h) => (
-				<div class="pp"><div class="node"><Icon name={h.icon} /></div><div class="tx"><span class="yr">{h.when}</span><b>{h.what}</b><span><Ph>{h.line}</Ph></span></div></div>
+				<li class="pp"><div class="node"><Icon aria-hidden="true" name={h.icon} /></div><div class="tx"><span class="yr">{h.when}</span><b>{h.what}</b><span><Ph>{h.line}</Ph></span></div></li>
 			))}
-		</div>
+		</ol>
 	</section>
 
 	<section class="band" id="now">
-		<div class="rail"><span><b>02</b>Now</span><small><Icon name="lucide:clock" />17 Nov 2026</small></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>Now</h2><small><Icon aria-hidden="true" name="lucide:clock" />17 Nov 2026</small></div>
 		<div>
 			<div class="cols3 ai3">
 				{NOW.map((c, i) => (
 					<div class="reveal" style={`--i:${i}`}>
-						<Icon name={c.icon} /><b><Ph>{c.title}</Ph></b>
+						<Icon aria-hidden="true" name={c.icon} /><b><Ph>{c.title}</Ph></b>
 						<ul class="plain">{c.lines.map((l) => <li><Ph>{l}</Ph></li>)}</ul>
-						{c.href && <a class="more" href={c.href}><Ph>{c.to}</Ph> <Icon name="lucide:arrow-right" /></a>}
+						{c.href && <a class="more" href={c.href}><Ph>{c.to}</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
 					</div>
 				))}
 			</div>
@@ -57,27 +57,27 @@ const OUTSIDE = [
 	</section>
 
 	<section class="band" id="languages">
-		<div class="rail"><span><b>03</b>Languages</span></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>Languages</h2></div>
 		<Languages />
 	</section>
 
 	<section class="band" id="outside">
-		<div class="rail"><span><b>04</b>Outside work</span></div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>Outside work</h2></div>
 		<div class="cols4x">
 			{OUTSIDE.map((o, i) => o.href
-				? <a class="pr reveal" style={`--i:${i}`} href={o.href}><Icon name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span><span class="more"><Ph>See it</Ph> <Icon name="lucide:arrow-right" /></span></a>
-				: <div class="pr reveal" style={`--i:${i}`}><Icon name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span></div>)}
+				? <a class="pr reveal" style={`--i:${i}`} href={o.href}><Icon aria-hidden="true" name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span><span class="more"><Ph>See it</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></span></a>
+				: <div class="pr reveal" style={`--i:${i}`}><Icon aria-hidden="true" name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span></div>)}
 		</div>
 	</section>
 
 	<section class="band" id="contact">
-		<div class="rail"><span><b>05</b>Say hello</span></div>
+		<div class="rail"><h2><b aria-hidden="true">05</b>Say hello</h2></div>
 		<div>
 			<p class="lead-line"><Todo>one line: what you’re glad to hear about, and how fast you usually answer</Todo></p>
 			<div class="cta">
-				<a class="btn primary" href={`mailto:${EMAIL}`}><Icon name="lucide:mail" />{EMAIL}</a>
-				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon name="lucide:external-link" /></a>
-				<a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon name="lucide:external-link" /></a>
+				<a class="btn primary" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
+				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /></a>
+				<a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /></a>
 			</div>
 		</div>
 	</section>

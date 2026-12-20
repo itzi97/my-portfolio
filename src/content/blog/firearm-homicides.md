@@ -38,35 +38,35 @@ This way the same charts can answer both questions, and you can see whether the 
 
 The first chart is a choropleth map showing firearm homicide rate by state for a chosen year. Darker orange means higher rate. State abbreviations are shown on each mark via a calculated field (all 50 CASE clauses, which I generated with AI since it's pure typing with no analytical value).
 
-![Choropleth map of firearm homicide rate by state](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Q1Chart1.png)
+![Choropleth map of firearm homicide rate by state](/notes-img/DV_Tableau-Q1Chart1.png)
 
 The second is a scatter plot with law count on one axis and estimated ownership (FSS) on the other, colored by law profile. The same categorization parameter from the map applies here too.
 
-![Scatter plot of law count vs estimated gun ownership, colored by law profile](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Q1Chart2.png)
+![Scatter plot of law count vs estimated gun ownership, colored by law profile](/notes-img/DV_Tableau-Q1Chart2.png)
 
 ### Q2: Adding time
 
 A line chart running from 1976 to 2023, one line per group of states. A vertical reference line marks whatever year is selected on the map, linking the two charts. The gap between the high-law and low-law groups is probably the most visually striking thing in the whole project.
 
-![Line chart of firearm homicide rate over time by law profile](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Q2Chart.png)
+![Line chart of firearm homicide rate over time by law profile](/notes-img/DV_Tableau-Q2Chart.png)
 
 ### Q3: Single-state deep dive
 
 A line chart showing how a selected state's law count has grown over time, alongside a bar chart that ranks all states by homicide rate for a chosen year with the selected state highlighted. Both are linked by a shared state parameter, so you can pick any state and the two charts update together.
 
-![Line chart of firearm laws in effect over time for a selected state](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Q3Chart1.png)
+![Line chart of firearm laws in effect over time for a selected state](/notes-img/DV_Tableau-Q3Chart1.png)
 
-![Bar chart of firearm homicide rate by state with selected state highlighted](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Q3Chart2.png)
+![Bar chart of firearm homicide rate by state with selected state highlighted](/notes-img/DV_Tableau-Q3Chart2.png)
 
 ### Dashboards
 
 Dashboard 1 puts the map, scatter, and Q2 line chart together. Clicking a state on the map highlights it in the scatter, and the year parameter drops a reference line in the trend chart at the same time.
 
-![Dashboard 1: geographic overview, law-homicide scatter, and law profile trends](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Dashboard1.png)
+![Dashboard 1: geographic overview, law-homicide scatter, and law profile trends](/notes-img/DV_Tableau-Dashboard1.png)
 
 Dashboard 2 is the Q3 view with the map kept as a geographic anchor. Clicking any state on the map updates both the ranking bar chart and the law history line simultaneously.
 
-![Dashboard 2: geographic map, state homicide ranking, and selected state law history](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/Dashboard2.png)
+![Dashboard 2: geographic map, state homicide ranking, and selected state law history](/notes-img/DV_Tableau-Dashboard2.png)
 
 ## Supplementary event study
 
@@ -74,7 +74,7 @@ On top of the Tableau work I ran an event-study style chart in Python to compare
 
 All five laws are followed by a decline, but evidence-based ones drop faster and hold lower for longer. Universal Background Checks shows the sharpest improvement. Popular laws do improve things, just more gradually.
 
-![Event study: average firearm homicide rate from 5 years before to 10 years after law adoption](https://raw.githubusercontent.com/itzi97/DV_Tableau/main/figures/LawAdoptionChart.png)
+![Event study: average firearm homicide rate from 5 years before to 10 years after law adoption](/notes-img/DV_Tableau-LawAdoptionChart.png)
 
 ## What I took away from it
 

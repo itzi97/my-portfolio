@@ -15,10 +15,10 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 ---
 <div class="panel">
 	<div class="ld" data-reveal>
-		{RANGES.map((r) => <input class={`r${r.key}`} type="radio" name={id} id={`${id}${r.key}`} checked={r.key === '90'} aria-label={`Show the last ${r.days} days`} />)}
+		{RANGES.map((r) => <input class={`r${r.key}`} type="radio" name={id} id={`${id}${r.key}`} checked={r.key === '90'} />)}
 		<div class="ld-head">
-			<span class="live"><span class="dot" aria-hidden="true"></span><span>Live</span><span><Ph>Spain’s electricity</Ph></span></span>
-			<span class="tabs">{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{r.label}</label>)}</span>
+			<span class="live"><span class="dot" aria-hidden="true"></span><span>Daily</span><span><Ph>Spain’s electricity</Ph></span></span>
+			<span class="tabs" role="group" aria-label="Chart range">{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{r.label}<span class="sr"> ({r.days} days)</span></label>)}</span>
 		</div>
 		<div class="kpis">
 			<span class="kpi"><span class="kpi-big">{pct(last.share)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day)}</small></span>
@@ -26,8 +26,8 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{c.s.above} of {c.s.n}</span>)}</b><small><Ph>days above half</Ph></small></span>
 		</div>
 		{charts.map((c) => (
-			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={`Daily renewable share of Spain's electricity, last ${c.days} days, with a seven-day average line and a line at 50%`}>
-				<text class="def" x="0" y="12">bars: each day · line: 7-day average</text>
+			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={`Renewable share of Spain's electricity, each of the last ${c.days} days: average ${pct(c.s.mean)}%, above half on ${c.s.above} of ${c.s.n} days, latest ${pct(last.share)}%. Bars are days, the line is the seven-day share, the dashed line is 50%.`}>
+				<text class="def" x="0" y="12">bars: each day · line: 7-day share</text>
 				<line x1="0" x2={c.g.W} y1={c.g.BASE} y2={c.g.BASE} stroke="var(--rule)" />
 				{c.g.bars.map((b) => (
 					<g class="dy">
@@ -44,8 +44,8 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 			</svg>
 		))}
 		<div class="ld-foot">
-			<span><span class="ok"><Icon name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run {runLabel}</span></span>
-			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon name="lucide:external-link" /></a>
+			<span><span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run {runLabel}</span></span>
+			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon aria-hidden="true" name="lucide:external-link" /></a>
 		</div>
 	</div>
 </div>

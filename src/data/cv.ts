@@ -15,7 +15,7 @@ export const HISTORY = [
 	{ icon: 'lucide:briefcase', when: 'since July 2026', what: 'MGA Games', line: 'Software Engineering Intern. Remote.' },
 ];
 
-// Bullets are copied from the CV. The client is left unnamed here (see README: open decisions).
+// Text is copied from the CV word for word. Two differences: the client is left unnamed here, and the CV's opening summary is not shown.
 export const EXPERIENCE = [
 	{
 		role: 'Software Engineering Intern', org: 'MGA Games', when: 'Jul–Dec 2026', where: 'Remote',
@@ -23,6 +23,7 @@ export const EXPERIENCE = [
 		points: [
 			'Designed a normalised PostgreSQL schema over ten iterations that replaced more than 20 legacy spreadsheets and one external database with a single source of truth for accounts, agreements and campaigns.',
 			'Put the business rules in the database (constraints, triggers and a double-entry balance ledger) so the data stays consistent, and wrote a safe procedure for loading historical data.',
+			'The cleaned data feeds a client-facing forecast with a predicted trend line; the platform is currently being deployed.',
 			'Led a go/no-go validation session with the account-management team and wrote diagram-based workflow documentation for non-technical users.',
 		],
 		stack: 'Java 21/Spring Boot, Python, PostgreSQL, Power BI, Docker, Testcontainers, GitLab',
@@ -49,6 +50,7 @@ export const EDUCATION = [
 		role: 'B.S. Software Engineering, minor in Data Science & AI', org: 'U‑tad, Madrid', when: 'expected June 2027',
 		intro: 'GPA 8.62/10 across the 42 ECTS completed of the final two years; 8.07/10 cumulative over 189 of 240 ECTS. Four Matrículas de Honor (awarded to at most 5% of a class). Selected for U‑tad’s Excellence Programme 2026–27.',
 		points: [
+			'Thesis: Design Science Research study of migrating spreadsheet workflows to a database, using MGA as the case; evaluated on time per process, data-quality issues found, manual steps removed and department feedback.',
 			'Completed: Advanced Databases, Distributed Systems, Data Processing, Information Retrieval & Analysis, Data Visualisation, AI.',
 			'In progress: Machine Learning I & II, Computer Vision, Data Engineering Projects.',
 		],

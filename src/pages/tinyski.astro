@@ -11,30 +11,31 @@ const KEYS = [[['←', '→', '↑', '↓'], 'steer / shift gear'], [['Enter'], 
 	<PageTop label="Tiny Ski" title="Tiny Ski" lead="A little ski game running on my own engine, compiled to WebAssembly and playable right here." own />
 
 	<section class="band">
-		<div class="rail"><span><b>01</b>Play</span></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Play</h2></div>
 		<div>
 			<div class="game game-wide" data-src={GAME_URL}>
-				<button class="btn primary" type="button"><Icon name="lucide:play" /><Ph>Load the game</Ph></button>
+				<button class="btn primary" type="button"><Icon aria-hidden="true" name="lucide:play" /><Ph>Load the game</Ph></button>
 				<p><Ph>The game is served from GitHub Pages, so GitHub sees your visit once you press the button, and not before.</Ph></p>
 			</div>
+			<noscript><p class="note"><a class="ext" href="https://itzi97.github.io/engine2d/" target="_blank" rel="noopener">Open the game in a new tab</a></p></noscript>
 			<p class="note game-wide">Click the game once to hand it your keyboard. If the game fails to load, the engine's latest build is still deploying; try again in a minute.</p>
 			<div class="game-narrow">
-				<a class="btn primary" href="https://itzi97.github.io/engine2d/" target="_blank" rel="noopener"><Icon name="lucide:play" />Play Tiny Ski<Icon name="lucide:external-link" /></a>
+				<a class="btn primary" href="https://itzi97.github.io/engine2d/" target="_blank" rel="noopener"><Icon aria-hidden="true" name="lucide:play" />Play Tiny Ski<Icon aria-hidden="true" name="lucide:external-link" /></a>
 				<p class="note">Opens in a new tab, portrait mode. Use your browser's "Add to Home Screen" to install it as a fullscreen offline app.</p>
 			</div>
 		</div>
 	</section>
 
 	<section class="band">
-		<div class="rail"><span><b>02</b>Controls</span></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>Controls</h2></div>
 		<div class="rows" style="--cols: 160px minmax(0, 1fr)">
 			{KEYS.map(([keys, what]) => <div class="row"><div class="k">{keys.map((k) => <kbd>{k}</kbd>)}</div><div class="m">{what}</div></div>)}
 		</div>
 	</section>
 
 	<section class="band">
-		<div class="rail"><span><b>03</b>How it's made</span></div>
-		<div class="prose flush">
+		<div class="rail"><h2><b aria-hidden="true">03</b>How it’s made</h2></div>
+		<div class="prose">
 			<p>Tiny Ski runs on <a href="https://github.com/itzi97/engine2d" target="_blank" rel="noopener">engine2d</a>, the 2D engine I've been building from scratch: C++20 on SDL3 with a flat ECS, all gameplay scripted in Lua through sol2. The engine compiles to WebAssembly, and a GitHub Actions workflow rebuilds and republishes the game on every push, so what you're playing above is always the latest build.</p>
 			<p>Courses are procedurally generated in Tiled's map format, with three difficulties and synthesized sound effects. There is also a yeti, in the SkiFree tradition. Skiers who dawdle will meet it.</p>
 			<p class="m">Art: <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a>'s Tiny Ski pack (CC0). Source on <a href="https://github.com/itzi97/engine2d" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -50,7 +51,9 @@ const KEYS = [[['←', '→', '↑', '↓'], 'steer / shift gear'], [['Enter'], 
 		f.title = 'Tiny Ski, running in the browser';
 		f.allow = 'autoplay; fullscreen; gamepad';
 		f.allowFullscreen = true;
+		f.tabIndex = 0;
 		box.replaceChildren(f);
+		f.focus();
 		box.classList.add('on');
 	});
 </script>

@@ -2,20 +2,20 @@
 // Small pictures for the work rows. Each one draws the project's own figure; nothing here is decoration.
 interface Props { kind: 'checks' | 'error' | 'services' | 'stores' }
 const { kind } = Astro.props;
-const error = [{ l: '0.250 error, coin flip', v: 0.2501, c: 'n' }, { l: '0.192 one simple rule', v: 0.1922, c: 'n' }, { l: '0.119 my model', v: 0.119, c: 'a' }];
-const services = [{ l: '12 services before', v: 12, c: 'n' }, { l: '0 after', v: 0, c: 'a' }];
+const error = [{ l: '0.250 same for everyone', v: 0.2501, c: 'n' }, { l: '0.192 one simple rule', v: 0.1922, c: 'n' }, { l: '0.119 my model', v: 0.119, c: 'a' }];
+const services = [{ l: '12 servers before', v: 12, c: 'n' }, { l: '0 after', v: 0, c: 'a' }];
 const rows = kind === 'error' ? error : services;
 const max = Math.max(...rows.map((r) => r.v));
 const rh = 100 / rows.length;
 ---
 {kind === 'checks' && (
-	<svg class="thumb checks" viewBox="0 0 200 120" role="img" aria-label="27 small squares, one for each data test">
+	<svg class="thumb checks" viewBox="0 0 200 120" aria-hidden="true">
 		{Array.from({ length: 27 }, (_, i) => <rect class="a" style={`--k:${i}`} x={17 + (i % 9) * 19} y={24 + Math.floor(i / 9) * 19} width="14" height="14" />)}
 		<text x="17" y="102">27 data tests, every morning</text>
 	</svg>
 )}
 {(kind === 'error' || kind === 'services') && (
-	<svg class="thumb bars" viewBox="0 0 200 120" role="img" aria-label={kind === 'error' ? 'Small chart: error falls from 0.250 to 0.119' : 'Small chart: outside services loaded by the home page fall from 12 to 0'}>
+	<svg class="thumb bars" viewBox="0 0 200 120" aria-hidden="true">
 		{rows.map((r, i) => (
 			<Fragment>
 				<text x="12" y={10 + i * rh + 12}>{r.l}</text>
@@ -25,7 +25,7 @@ const rh = 100 / rows.length;
 	</svg>
 )}
 {kind === 'stores' && (
-	<svg class="thumb flow" viewBox="0 0 200 120" role="img" aria-label="Small diagram: three kinds of storage feeding one place to ask questions">
+	<svg class="thumb flow" viewBox="0 0 200 120" aria-hidden="true">
 		<g class="sn"><rect x="8" y="12" width="84" height="26" /><rect x="8" y="47" width="84" height="26" /><rect x="8" y="82" width="84" height="26" /></g>
 		<g text-anchor="middle" style="font-size: 11.5px"><text x="50" y="29">files</text><text x="50" y="64">tables</text><text x="50" y="99">documents</text></g>
 		<path class="sa" d="M95 25 C 112 25, 112 60, 128 60" /><path class="sa" d="M95 60 H 128" /><path class="sa" d="M95 95 C 112 95, 112 60, 128 60" /><path class="sa head" d="M122 54l6 6-6 6" />

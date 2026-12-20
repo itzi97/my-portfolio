@@ -10,16 +10,16 @@ const mins = (body = '') => Math.max(1, Math.round(body.trim().split(/\s+/).leng
 ---
 <SiteLayout title="Notes" description="Writing on software engineering, data science, ML, and systems programming." current="">
 	<PageTop label="Notes" title="Notes" lead="Long write-ups and short notes: software engineering, data, systems, and whatever else earns a line." own>
-		<div class="contact"><a class="ext" href="/rss.xml"><Icon name="lucide:rss" />RSS</a></div>
+		<div class="contact"><a class="ext" href="/rss.xml"><Icon aria-hidden="true" name="lucide:rss" />RSS</a></div>
 	</PageTop>
 	<section class="band">
-		<div class="rail"><span><b>01</b>Write-ups</span><a href="/work">The work <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Write-ups</h2><a href="/work">The work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
 			{posts.map((p) => (
 				<a class="post" href={`/notes/${p.id}/`}>
 					<span class="when"><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fmt(p.data.pubDate)}</time><span>{mins(p.body)} min</span></span>
 					<span><span class="ti">{p.data.title}</span><span class="de">{p.data.description}</span></span>
-					<span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span>
+					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>
 			))}
 		</div>

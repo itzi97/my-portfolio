@@ -9,7 +9,7 @@ const SAFEGUARDS = [
 	{ icon: 'lucide:search', title: 'Check for bots', line: 'A hidden trap, and a robot test.' },
 	{ icon: 'lucide:funnel', title: 'Clean and limit', line: 'Odd characters come out, and every answer has a max length.' },
 	{ icon: 'lucide:circle-check', title: 'Confirm consent', line: 'Ticked on the form, checked again on the server.' },
-	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'The message gets sent and that’s it. Nothing is saved.' },
+	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'The message is emailed on. The website saves nothing.' },
 ];
 ---
 <SiteLayout title="Your data" description="What this site collects about you, and how I handle data someone trusts me with." current="Your data">
@@ -22,7 +22,7 @@ const SAFEGUARDS = [
 	</div>
 
 	<section class="band" id="this-site">
-		<div class="rail"><span><b>01</b>This site</span></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>This site</h2></div>
 		<div>
 			<div class="nums">
 				<div class="num-cell reveal" style="--i:0"><b>0</b><span><Ph>cookies</Ph></span></div>
@@ -35,43 +35,43 @@ const SAFEGUARDS = [
 	</section>
 
 	<section class="band" id="client-data">
-		<div class="rail"><span><b>02</b>A client’s data</span></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>A client’s data</h2></div>
 		<div>
 			<p class="lead-line"><strong><Ph>The order matters.</Ph></strong> <span><Ph>Each step limits what the next one can get wrong.</Ph></span></p>
 			<ol class="vsteps" style="margin-top: 24px">
-				<li class="vstep"><div class="node">1</div><div class="tx"><b><Ph>Every account is opened in the client’s name</Ph></b></div></li>
-				<li class="vstep"><div class="node">2</div><div class="tx"><b><Ph>A written agreement on the data before any access</Ph></b></div></li>
-				<li class="vstep"><div class="node">3</div><div class="tx"><Todo>your third step, in one line</Todo></div></li>
-				<li class="vstep"><div class="node">4</div><div class="tx"><Todo>what you delete, and when</Todo></div></li>
+				<li class="vstep"><div class="node">01</div><div class="tx"><b><Ph>Every account is opened in the client’s name</Ph></b></div></li>
+				<li class="vstep"><div class="node">02</div><div class="tx"><b><Ph>A written agreement on the data before any access</Ph></b></div></li>
+				<li class="vstep"><div class="node">03</div><div class="tx"><Todo>your third step, in one line</Todo></div></li>
+				<li class="vstep"><div class="node">04</div><div class="tx"><Todo>what you delete, and when</Todo></div></li>
 			</ol>
 			<p class="note"><Todo>confirm where you have done steps 1 and 2 before you claim them</Todo></p>
 		</div>
 	</section>
 
 	<section class="band" id="form">
-		<div class="rail"><span><b>03</b>One form</span><a href="/work/client-website">The project <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>One form</h2><a href="/work/client-website">The project <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
-			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form passes every message through five, in this order.</Ph></span></p>
+			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form has five, in this order.</Ph></span></p>
 			<ol class="steps" data-reveal>
 				{SAFEGUARDS.map((s) => (
-					<li class="step"><div class="node"><Icon name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
+					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
 				))}
 			</ol>
 			<div class="stats" style="margin-top: 32px">
 				<div class="stat"><b>600</b><span><Ph>characters at most in a message</Ph></span></div>
 				<div class="stat"><b>10,000</b><span><Ph>bytes at most per submission</Ph></span></div>
-				<div class="stat"><b>0</b><span><Ph>places the message is stored</Ph></span></div>
+				<div class="stat"><b>0</b><span><Ph>copies kept by the website</Ph></span></div>
 			</div>
 			<p class="note"><Ph>Still a mock-up. Nobody else has reviewed it yet.</Ph> <Todo>pending client OK</Todo></p>
 		</div>
 	</section>
 
 	<section class="band" id="ai">
-		<div class="rail"><span><b>04</b>AI and data</span><a href="/ai-use">How I use AI <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>AI and data</h2><a href="/ai-use">How I use AI <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols3 ai3">
-			<div class="reveal" style="--i:0"><Icon name="lucide:lock" /><b><Ph>Personal or client data</Ph></b><p><Ph>A model on my own machine first. A cloud service only if the owner of the data agrees in writing.</Ph></p><p><Todo>confirm your rule</Todo></p></div>
-			<div class="reveal" style="--i:1"><Icon name="lucide:globe" /><b><Ph>Public data and my own code</Ph></b><p><Todo>local, cloud, or both: your rule</Todo></p></div>
-			<div class="reveal" style="--i:2"><Icon name="lucide:ban" /><b><Ph>Never sent to any AI</Ph></b><p><Todo>what never goes to any AI</Todo></p></div>
+			<div class="reveal" style="--i:0"><Icon aria-hidden="true" name="lucide:lock" /><b><Ph>Personal or client data</Ph></b><p><Ph>A model on my own machine first. A cloud service only if the owner of the data agrees in writing.</Ph></p><p><Todo>confirm your rule</Todo></p></div>
+			<div class="reveal" style="--i:1"><Icon aria-hidden="true" name="lucide:globe" /><b><Ph>Public data and my own code</Ph></b><p><Todo>local, cloud, or both: your rule</Todo></p></div>
+			<div class="reveal" style="--i:2"><Icon aria-hidden="true" name="lucide:ban" /><b><Ph>Never sent to any AI</Ph></b><p><Todo>what never goes to any AI</Todo></p></div>
 		</div>
 	</section>
 </SiteLayout>

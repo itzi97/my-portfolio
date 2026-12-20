@@ -10,7 +10,7 @@ import Todo from '../../components/site/Todo.astro';
 // Saved measurements of the old site and of the rebuild (the rebuild measured as a mock-up on a local machine).
 // The client is not named anywhere on this page, and the page stays a draft until the client agrees to it.
 const BEFORE_AFTER = [
-	{ label: 'Outside services on the home page', before: 12, after: 0, unit: '' },
+	{ label: 'Outside servers the home page calls', before: 12, after: 0, unit: '' },
 	{ label: 'Requests to load the home page', before: 43, after: 5, unit: '' },
 	{ label: 'Weight of the home page', before: 855.8, after: 120.4, unit: ' KB' },
 	{ label: 'JavaScript sent to the visitor', before: 576.4, after: 0, unit: ' KB' },
@@ -19,7 +19,7 @@ const PIPE = [['lucide:search', 'Measure', 'the old site, first'], ['lucide:file
 const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check for bots'], ['lucide:funnel', 'Clean and limit'], ['lucide:circle-check', 'Confirm consent'], ['lucide:eye-off', 'Keep no copy']];
 ---
 <SiteLayout title="A small practice’s website, rebuilt to load less and ask for less" description="A website rebuild measured before and after." current="Work">
-	<ProjectTop kind="web and privacy · client" title="A small practice’s website, rebuilt to load less and ask for less" lead="Fewer parts, so there is less to break and less to leak." tools={['Astro', 'TypeScript', 'Cloudflare Pages']} figLabel="Outside services on the home page" figure="12 → 0" caption="counted on the old site and on the rebuild." pending small />
+	<ProjectTop kind="Web and privacy · client" title="A small practice’s website, rebuilt to load less and ask for less" lead="Fewer parts, so there is less to break and less to leak." tools={['Astro', 'TypeScript', 'Cloudflare Pages']} figLabel="Outside servers the home page calls" figure="12 → 0" caption="counted on the old site and on the rebuild." pending small />
 
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Before and after, same measure.">
@@ -38,10 +38,10 @@ const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check 
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="Measured first, then rebuilt.">
-			<div class="pipe">{PIPE.map(([icon, a, b]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></div>)}</div>
+			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></li>)}</ol>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Five safeguards on the one form.">
-			<div class="pipe">{SAFEGUARDS.map(([icon, a]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></div>)}</div>
+			<ol class="pipe">{SAFEGUARDS.map(([icon, a]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></li>)}</ol>
 			<p class="body"><Ph>Every message passes all five, in this order. Automated tests for the form are planned, not written yet.</Ph> <a href="/your-data"><Ph>The full account</Ph></a></p>
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
@@ -49,7 +49,7 @@ const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check 
 			<p style="margin-top: 10px"><Todo>anything else these numbers can’t tell you</Todo></p>
 		</Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="client-website" />

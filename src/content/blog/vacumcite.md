@@ -13,7 +13,7 @@ The team was four people: Jorge, Jaime, Raul, and me. We each did individual low
 
 Before touching any screens, we mapped out the full user journey. The path goes: log in, enter date of birth (which determines which vaccine you'll receive), confirm consent, select a medical center, pick a time slot, pick a date, fill in health insurance details, declare any relevant conditions, review a summary, then confirm or cancel.
 
-![User flow diagram for Vacumcite](https://raw.githubusercontent.com/itzi97/vacumcite/main/assets/imgs/diagrama-flujo.png)
+![User flow diagram for Vacumcite](/notes-img/vacumcite-diagrama-flujo.png)
 
 A few decisions came out of the group discussion that shaped the flow in ways the individual wireframes hadn't captured. I proposed that the vaccine information box should appear both for a user who just filled in their date of birth and for a returning user who has already logged in, so the relevant context is always visible regardless of entry point. Raul added a "I have no conditions" option on the pathologies screen so users with nothing to declare don't get stuck. Jaime flagged that in a large region like Madrid many time slots would be unavailable due to simultaneous demand, so the appointment selection was split into two separate screens, picking a time first and then a date, to make that clearer.
 
@@ -21,7 +21,7 @@ A few decisions came out of the group discussion that shaped the flow in ways th
 
 Each of us built individual low-fidelity wireframes before the group session and they turned out fairly similar in structure, which made merging straightforward. Jorge brought the login layout with the remember-me checkbox, the health center list with name, address and minimap, and the appointment summary. I added the dynamic vaccine information box that updates as you type your date of birth, and the idea of a persistent vaccination stats bar across all pages. Raul contributed the no-conditions shortcut on the pathologies screen. Jaime brought the calendar component with unavailable days grayed out, and the idea of splitting time and date selection into two steps.
 
-![Calendar wireframe showing available and unavailable dates](https://raw.githubusercontent.com/itzi97/vacumcite/main/assets/imgs/wire-calendar.png)
+![Calendar wireframe showing available and unavailable dates](/notes-img/vacumcite-wire-calendar.png)
 
 The pathologies screen was the one where the individual wireframes diverged most. Nobody's individual design felt right, so we designed that screen from scratch as a group: a scrollable list of conditions where you can select multiple, with an information box that updates to show relevant warnings for whatever you've selected.
 

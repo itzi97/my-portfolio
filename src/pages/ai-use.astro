@@ -22,16 +22,17 @@ const NEVER = [
 ---
 <SiteLayout title="How I use AI on this site" description="What AI did on this site, what Itziar did, and the exceptions." current="">
 	<PageTop label="How I use AI on this site" title="What AI did here, what I did, and the exceptions" lead="I decide, AI helps. This is where that rule gets specific.">
-		<p class="stamp"><Icon name="lucide:clock" />Last updated <Todo>date</Todo></p>
+		<p class="stamp"><Icon aria-hidden="true" name="lucide:clock" />Last updated <Todo>date</Todo></p>
+		<p class="note"><Todo>every “What I did” line below is a promise about you: check each one is true on launch day</Todo></p>
 	</PageTop>
 
 	<section class="band">
-		<div class="rail"><span><b>01</b>Who did what</span></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Who did what</h2></div>
 		<div class="rows who3" style="--cols: 220px minmax(0, 1fr) minmax(0, 1fr)">
-			<div class="row head"><span>Activity</span><span><Icon name="lucide:bot" />What AI did</span><span><Icon name="lucide:user" />What I did</span></div>
+			<div class="row head" role="row"><span>Activity</span><span><Icon aria-hidden="true" name="lucide:bot" />What AI did</span><span><Icon aria-hidden="true" name="lucide:user" />What I did</span></div>
 			{ROWS.map((r) => (
 				<div class="row" data-reveal>
-					<div class="k"><Icon name={r.icon} /><Ph>{r.what}</Ph></div>
+					<div class="k"><Icon aria-hidden="true" name={r.icon} /><Ph>{r.what}</Ph></div>
 					<div class="m" data-h="AI">{r.ai ? <Ph>{r.ai}</Ph> : <Todo>{r.aiSlot}</Todo>}</div>
 					<div data-h="Me">{r.me ? <Ph>{r.me}</Ph> : <Todo>{r.slot}</Todo>}</div>
 				</div>
@@ -40,10 +41,10 @@ const NEVER = [
 	</section>
 
 	<section class="band">
-		<div class="rail"><span><b>02</b>Never</span><a href="/your-data#ai">AI and data <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>Never</h2><a href="/your-data#ai">AI and data <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols3 ai3">
 			{NEVER.map((n, i) => (
-				<div class="reveal" style={`--i:${i}`}><Icon name={n.icon} /><b><Ph>{n.title}</Ph></b><p><Ph>{n.line}</Ph></p>{n.slot && <p><Todo>{n.slot}</Todo></p>}</div>
+				<div class="reveal" style={`--i:${i}`}><Icon aria-hidden="true" name={n.icon} /><b><Ph>{n.title}</Ph></b><p><Ph>{n.line}</Ph></p>{n.slot && <p><Todo>{n.slot}</Todo></p>}</div>
 			))}
 		</div>
 	</section>

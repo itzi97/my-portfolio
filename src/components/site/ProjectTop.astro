@@ -13,7 +13,7 @@ const { kind, title, lead, tools, links = [], figLabel, figure, unit, caption, p
 		<h1><Ph>{title}</Ph></h1>
 		<p class="lead"><Ph>{lead}</Ph></p>
 		<div class="tools-row">{tools.map((n) => <Mark name={n} label />)}</div>
-		{links.length > 0 && <div class="contact">{links.map((l) => <a class="ext" href={l.href} target="_blank" rel="noopener"><Ph>{l.label}</Ph><Icon name="lucide:external-link" /></a>)}</div>}
+		{links.length > 0 && <div class="contact">{links.map((l) => <a class="ext" href={l.href} target="_blank" rel="noopener"><Ph>{l.label}</Ph><Icon aria-hidden="true" name="lucide:external-link" /></a>)}</div>}
 	</div>
 	<div class="fig reveal" style="--i:2">
 		<div>

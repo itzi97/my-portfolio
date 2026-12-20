@@ -7,9 +7,9 @@ const WEEKS = 20;
 const start = cal.levels.length - (cal.levels.length % 7 || 7) - (WEEKS - 1) * 7;
 const days = cal.levels.slice(Math.max(start, 0));
 ---
-<a class="contrib" href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener" aria-label={`${cal.total} contributions on GitHub in the last year`}>
+<a class="contrib" href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener">
 	<svg viewBox={`0 0 ${WEEKS * 8 - 2} 54`} width={WEEKS * 8 - 2} height="54" aria-hidden="true">
 		{days.map((lv, i) => <rect class={`l${lv}`} x={Math.floor(i / 7) * 8} y={(i % 7) * 8} width="6" height="6" />)}
 	</svg>
-	<span><b>{cal.total}</b> in the last year</span>
+	<span class="cap"><b>{cal.total}</b><span>contributions<span class="sr"> on GitHub</span></span><span>in a year</span></span>
 </a>

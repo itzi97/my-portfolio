@@ -17,7 +17,7 @@ const GROUPS = [
 	</PageTop>
 	{GROUPS.map((g, n) => (
 		<section class="band">
-			<div class="rail"><span><b>{String(n + 1).padStart(2, '0')}</b>{g.name}</span></div>
+			<div class="rail"><h2><b aria-hidden="true">{String(n + 1).padStart(2, '0')}</b>{g.name}</h2></div>
 			<div>
 				{g.intro && <p class="lead-line intro">{g.intro}</p>}
 				{g.rows.length > 0 && (

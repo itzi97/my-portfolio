@@ -10,7 +10,7 @@ const LINKS = [['lucide:house', 'Home', '/'], ['lucide:chart-column', 'Work', '/
 			<div class="lbl">Error</div>
 			<h1><Ph>There’s no page at this address</Ph></h1>
 			<p class="lead"><Ph>It may have moved when the site was rebuilt. These are the main ways back in.</Ph></p>
-			<div class="cta">{LINKS.map(([icon, name, href], i) => <a class:list={['btn', { primary: i === 0 }]} href={href}><Icon name={icon} />{name}</a>)}</div>
+			<div class="cta">{LINKS.map(([icon, name, href], i) => <a class:list={['btn', { primary: i === 0 }]} href={href}><Icon aria-hidden="true" name={icon} />{name}</a>)}</div>
 		</div>
 		<div class="fig"><div><div class="lbl">Status</div><div class="big">404</div></div><div><p class="path mono-note"></p></div></div>
 	</div>

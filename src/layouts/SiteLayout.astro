@@ -46,19 +46,23 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>
 	<body>
-		<div class="draft">Draft · dotted underlines are placeholder text, [brackets] are waiting for Itziar</div>
+		<aside class="draft" aria-label="Draft notice">Draft · dotted underlines are placeholder text, [brackets] are waiting for Itziar</aside>
 		<a class="skip" href="#main">Skip to the content</a>
 		<div class="wrap">
 			<SiteHeader current={current} />
-			<main id="main"><slot /></main>
+			<main id="main" tabindex="-1"><slot /></main>
 			<SiteFooter />
 		</div>
 		<script>
-			// Add .in when an element scrolls into view, once. Everything is visible without this script.
+			// Add .in to whatever is on screen at load, and to the rest as it scrolls into view, once.
+			// Everything is visible without this script.
 			const io = new IntersectionObserver((entries) => {
 				for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-			}, { rootMargin: '0px 0px -12% 0px' });
-			document.querySelectorAll('[data-reveal], .reveal').forEach((el) => io.observe(el));
+			}, { rootMargin: '0px 0px -40px 0px' });
+			document.querySelectorAll('[data-reveal], .reveal').forEach((el) => {
+				if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+				else io.observe(el);
+			});
 		</script>
 	</body>
 </html>

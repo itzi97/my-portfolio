@@ -16,7 +16,9 @@ const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 
 				{tags.length > 0 && <ul class="chips">{tags.map((t) => <li>{t}</li>)}</ul>}
 			</div>
 		</div>
-		<div class="prose"><slot /></div>
-		<p class="back"><a href="/notes"><Icon name="lucide:arrow-left" /> All notes</a></p>
+		<section class="band">
+			<div class="rail"><h2><b aria-hidden="true">01</b>Write-up</h2><a href="/notes"><Icon aria-hidden="true" name="lucide:arrow-left" /> All notes</a></div>
+			<div class="prose"><slot /></div>
+		</section>
 	</article>
 </SiteLayout>

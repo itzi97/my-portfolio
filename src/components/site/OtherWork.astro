@@ -9,7 +9,7 @@ interface Props { current: string }
 const others = WORK.filter((w) => w.slug !== Astro.props.current);
 ---
 <section class="band">
-	<div class="rail"><span><Ph>Same trail, other work</Ph></span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
+	<div class="rail"><h2><b aria-hidden="true">06</b><Ph>Other work</Ph></h2><a href="/work">All work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 	<div class="same">
 		{others.map((w) => (
 			<a class="sm" href={`/work/${w.slug}`}>

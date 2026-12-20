@@ -9,7 +9,7 @@ import Todo from '../components/site/Todo.astro';
 const GROUPS = [
 	{ id: 'data', name: 'Data', rules: [
 		{ icon: 'lucide:lock', title: 'Your data stays yours', proof: 'The old site set 4 tracking cookies before anyone agreed to them. My rebuild (still a mock-up) is made to set none.', to: 'Client website', href: '/work/client-website', pending: true },
-		{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and no copy is kept. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
+		{ icon: 'lucide:shield-check', title: 'One check is never enough', proof: 'A message goes through five safeguards and the website keeps no copy. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form', pending: true },
 	] },
 	{ id: 'business', name: 'The business', rules: [
 		{ icon: 'lucide:building-2', title: 'The business’s rules go into the software', proof: 'At MGA I put the business rules in the database itself: constraints, triggers and a double-entry balance ledger, so the data stays consistent.', to: 'My CV', href: '/cv#experience' },
@@ -17,12 +17,12 @@ const GROUPS = [
 	] },
 	{ id: 'ai', name: 'AI', rules: [
 		{ icon: 'lucide:user', title: 'I decide, AI helps', proof: 'There’s a page that says what AI did, what I did, and where I made exceptions.', to: 'How I use AI', href: '/ai-use' },
-		{ icon: 'lucide:git-branch', title: 'Nothing borrowed without credit', proof: 'The code is MIT. Every font, icon set and data source is credited in one table, and so is the AI.', to: 'How this site is built', href: '/colophon#credits' },
+		{ icon: 'lucide:git-branch', title: 'Nothing borrowed without credit', proof: 'This site’s code is MIT. Every font, icon set, tool and data source is credited in one table, and so is the AI.', to: 'How this site is built', href: '/colophon#credits' },
 	] },
 	{ id: 'analysis', name: 'Analysis', rules: [
 		{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', proof: 'The parts have to add up to the publisher’s own total, give or take 0.1%. If they don’t, nothing is published.', to: 'Spain’s electricity', href: '/work/spain-electricity' },
 		{ icon: 'lucide:map', title: 'A number is read in its context', proof: 'Every project here has a stop called “What it can’t tell you”. On the model one: it’s a score on the data I trained with, not a leaderboard score.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
-		{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, and again with the final mix.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
+		{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, the final mix included.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
 	] },
 ];
 const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes from'], ['lucide:circle-check', 'What checks it'], ['lucide:triangle-alert', 'What it can’t tell you'], ['lucide:user', 'Who decided']];
@@ -38,16 +38,16 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 
 	{GROUPS.map((g, n) => (
 		<section class="band" id={g.id}>
-			<div class="rail"><span><b>{String(n + 1).padStart(2, '0')}</b>{g.name}</span></div>
+			<div class="rail"><h2><b aria-hidden="true">{String(n + 1).padStart(2, '0')}</b>{g.name}</h2></div>
 			<div class="rules">
 				{g.rules.map((r) => (
 					<div class="rule" data-reveal>
-						<Icon name={r.icon} />
-						<div><h2><Ph>{r.title}</Ph></h2><p class="mine"><Todo>one line in your words</Todo></p></div>
+						<Icon aria-hidden="true" name={r.icon} />
+						<div><h3><Ph>{r.title}</Ph></h3><p class="mine"><Todo>one line in your words</Todo></p></div>
 						<a class="proof" href={r.href}>
-							<span class="lbl"><Icon name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
+							<span class="lbl"><Icon aria-hidden="true" name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
 							<p><Ph>{r.proof}</Ph> {r.pending && <Todo>pending client OK</Todo>}</p>
-							<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon name="lucide:arrow-right" /></span></span>
+							<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span></span>
 						</a>
 					</div>
 				))}
@@ -56,10 +56,10 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 	))}
 
 	<section class="band">
-		<div class="rail"><span><b>05</b>The trail</span><a href="/work">See the work <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">05</b>The trail</h2><a href="/work">See the work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
 			<p class="lead-line"><strong><Ph>Every project is told the same way.</Ph></strong> <span><Ph>Five stops, in this order, so nothing gets skipped.</Ph></span></p>
-			<div class="pipe" style="margin-top: 26px">{TRAIL.map(([icon, a]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></div>)}</div>
+			<ol class="pipe" style="margin-top: 26px">{TRAIL.map(([icon, a]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></li>)}</ol>
 		</div>
 	</section>
 </SiteLayout>

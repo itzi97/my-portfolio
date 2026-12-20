@@ -16,17 +16,17 @@ const TWICE = [
 const PIPE = [['lucide:file-text', 'Four files', 'OpenFlights'], ['lucide:cloud', 'Files', 'HDFS'], ['lucide:database', 'Tables', 'PostgreSQL'], ['lucide:layers', 'Documents', 'MongoDB'], ['lucide:search', 'One place to ask', 'Spark SQL']];
 ---
 <SiteLayout title="Three kinds of storage, one place to ask" description="Air-traffic data spread over three kinds of storage, queried as one, with every answer computed twice." current="Work">
-	<ProjectTop kind="data engineering · coursework" title="Three kinds of storage, one place to ask" lead="If two different ways of asking give the same answer, I trust it more." tools={['Spark', 'Scala', 'HDFS', 'PostgreSQL', 'MongoDB', 'Docker']} links={[{ label: 'The code and report', href: 'https://github.com/itzi97/DP_practice' }]} figLabel="One answer, counted two ways" figure="1,304 = 1,304" caption="routes leaving Brazil, once with code and once with SQL." small />
+	<ProjectTop kind="Data engineering · coursework" title="Three kinds of storage, one place to ask" lead="If two different ways of asking give the same answer, I trust it more." tools={['Spark', 'Scala', 'HDFS', 'PostgreSQL', 'MongoDB', 'Docker']} links={[{ label: 'The code and report', href: 'https://github.com/itzi97/DP_practice' }]} figLabel="One answer, counted two ways" figure="1,304 = 1,304" caption="routes leaving Brazil, once with code and once with SQL." small />
 
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Same question, two ways.">
 			<div class="two">
 				<div class="h"><span>Question</span><span class="m">Code</span><span class="m">SQL</span><span></span></div>
-				{TWICE.map((r) => <div><span><Ph>{r.q}</Ph></span><span class="m">{r.a}</span><span class="m">{r.b}</span><Icon name="lucide:equal" /></div>)}
+				{TWICE.map((r) => <div><span><Ph>{r.q}</Ph></span><span class="m">{r.a}</span><span class="m">{r.b}</span><Icon aria-hidden="true" name="lucide:equal" /></div>)}
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="One data set, split on purpose.">
-			<div class="pipe">{PIPE.map(([icon, a, b]) => <div class="pp"><div class="node"><Icon name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></div>)}</div>
+			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></li>)}</ol>
 			<div class="mono-note"><Ph>6 containers: one Spark master, two workers, three stores</Ph></div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Done by hand, every time.">
@@ -35,7 +35,7 @@ const PIPE = [['lucide:file-text', 'Four files', 'OpenFlights'], ['lucide:cloud'
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><p style="font-size: 18px"><Todo>what these answers can’t tell you, in one or two plain sentences</Todo></p></Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b><p><Todo>what AI did here and what you checked yourself</Todo></p><a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="flight-data" />

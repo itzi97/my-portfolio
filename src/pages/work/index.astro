@@ -14,7 +14,7 @@ import { WORK } from '../../data/work';
 		</div>
 	</div>
 	<section class="band">
-		<div class="rail"><span><b>01</b>Projects</span><a href="/notes">Older write-ups <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Projects</h2><a href="/notes">Older write-ups <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>{WORK.map((w) => <WorkRow work={w} />)}</div>
 	</section>
 </SiteLayout>

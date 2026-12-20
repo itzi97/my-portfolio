@@ -22,7 +22,7 @@ const SAFEGUARDS = [
 	{ icon: 'lucide:search', title: 'Check for bots', line: 'A hidden trap, and a robot test.' },
 	{ icon: 'lucide:funnel', title: 'Clean and limit', line: 'Odd characters come out, and every answer has a max length.' },
 	{ icon: 'lucide:circle-check', title: 'Confirm consent', line: 'Ticked on the form, checked again on the server.' },
-	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'The message gets sent and that’s it. Nothing is saved.' },
+	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'The message is emailed on. The website saves nothing.' },
 ];
 const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['lucide:book-open', 'Always a course'], ['lucide:languages', 'Three languages']];
 ---
@@ -32,21 +32,27 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 			<div class="hero-meta reveal" style="--i:0"><Todo>status line, or none</Todo><Todo>how to say your name</Todo></div>
 			<h1 class="reveal" style="--i:1">Itziar Morales</h1>
 			<div class="facts reveal" style="--i:2">
-				<span><Icon name="lucide:briefcase" /><Todo>your role in 2 to 4 words</Todo></span>
-				<span><Icon name="lucide:map-pin" />Madrid, Spain</span>
+				<span><Icon aria-hidden="true" name="lucide:briefcase" /><Todo>your role in 2 to 4 words</Todo></span>
+				<span><Icon aria-hidden="true" name="lucide:map-pin" />Madrid, Spain</span>
 			</div>
 			<p class="lead reveal" style="--i:3"><Ph>I connect businesses with data and AI, and I’m <em>careful</em> with both.</Ph></p>
 			<div class="cta reveal" style="--i:4">
 				<a class="btn primary" href="#work">See my work</a>
-				<a class="btn" href="/cv"><Icon name="lucide:file-user" />My CV</a>
-				<a class="btn" href="/your-data"><Icon name="lucide:lock" />Your data</a>
+				<a class="btn" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
+				<a class="btn" href="/your-data"><Icon aria-hidden="true" name="lucide:lock" />Your data</a>
 			</div>
 			<div class="contact reveal" style="--i:5">
-				<a class="ext" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon name="lucide:external-link" /></a>
-				<a class="ext" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon name="lucide:external-link" /></a>
-				<a class="ext" href={`mailto:${EMAIL}`}><Icon name="lucide:mail" />{EMAIL}</a>
+				<a class="ext" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /></a>
+				<a class="ext" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /></a>
+				<a class="ext" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
 			</div>
 		</div>
+		<section class="cells" aria-label="Experience">
+			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Now</div><div class="n">MGA</div><div class="d"><Ph>Software Engineering Intern</Ph></div></div>
+			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />Studying</div><div class="n">U‑tad, Madrid</div><div class="d"><Ph>Software Engineering, 2027</Ph></div></div>
+			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />Client work</div><div class="n"><Ph>Client website</Ph></div><div class="d"><Todo>pending client OK</Todo></div></div>
+			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />On GitHub</div><Contributions /></div>
+		</section>
 		<div class="hero-right reveal" style="--i:2">
 			<div class="fig-title">
 				<a href="/work/spain-electricity"><span class="lbl"><Ph>What I do most</Ph> <Todo>confirm</Todo></span><strong><Ph>Data pipelines</Ph></strong></a>
@@ -54,37 +60,31 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 			</div>
 			<LivePanel id="hp" />
 		</div>
-		<section class="cells" aria-label="Experience">
-			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon name="lucide:briefcase" />Now</div><div class="n">MGA</div><div class="d"><Ph>Software Engineering Intern</Ph></div></div>
-			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon name="lucide:graduation-cap" />Studying</div><div class="n">U‑tad, Madrid</div><div class="d"><Ph>Software Engineering, 2027</Ph></div></div>
-			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon name="lucide:globe" />Client work</div><div class="n"><Ph>Client website</Ph></div><div class="d"><Todo>pending client OK</Todo></div></div>
-			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon name="lucide:git-branch" />On GitHub</div><Contributions /></div>
-		</section>
 	</div>
 
 	<section class="band" id="work">
-		<div class="rail"><span><b>01</b>Work</span><a href="/work">All work <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>Work</h2><a href="/work">All work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
 			{WORK.map((w) => <WorkRow work={w} />)}
 		</div>
 	</section>
 
 	<section class="band">
-		<div class="rail"><span><b>02</b>How I work</span><a href="/how-i-work">In detail <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>How I work</h2><a href="/how-i-work">In detail <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols4x">
 			{PRINCIPLES.map((p, i) => (
-				<a class="pr reveal" style={`--i:${i}`} href={p.href}><Icon name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
+				<a class="pr reveal" style={`--i:${i}`} href={p.href}><Icon aria-hidden="true" name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
 			))}
 		</div>
 	</section>
 
 	<section class="band" id="data">
-		<div class="rail"><span><b>03</b>Your data</span><a href="/your-data">The full account <Icon name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>Your data</h2><a href="/your-data">The full account <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
-			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form passes every message through five, in this order.</Ph></span></p>
+			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A client’s contact form has five, in this order.</Ph></span></p>
 			<ol class="steps" data-reveal>
 				{SAFEGUARDS.map((s) => (
-					<li class="step"><div class="node"><Icon name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
+					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
 				))}
 			</ol>
 			<p class="note"><Ph>Still a mock-up. Nobody else has reviewed it yet.</Ph> <Todo>pending client OK</Todo></p>
@@ -92,7 +92,7 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 	</section>
 
 	<section class="band" id="about">
-		<div class="rail"><span><b>04</b>About</span><a href="/about">More about me <Icon name="lucide:arrow-right" /></a></div>
-		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>About</h2><a href="/about">More about me <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon aria-hidden="true" name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
 	</section>
 </SiteLayout>
