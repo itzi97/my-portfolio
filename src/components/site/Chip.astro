@@ -1,0 +1,9 @@
+---
+// One skill as a chip: the tool's own symbol when Simple Icons has one, then its name.
+import { Icon } from 'astro-icon/components';
+import { SKILL_LOGOS } from '../../data/logos';
+interface Props { name: string }
+const { name } = Astro.props;
+const logo = SKILL_LOGOS[name];
+---
+<li>{logo && <Icon aria-hidden="true" name={`simple-icons:${logo}`} />}{name}</li>
