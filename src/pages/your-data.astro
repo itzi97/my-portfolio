@@ -42,7 +42,7 @@ const SAFEGUARDS = [
 		<div class="rail"><h2><b aria-hidden="true">02</b>One form</h2></div>
 		<div>
 			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A contact form I’m building has five, in this order.</Ph></span></p>
-			<ol class="steps" data-reveal>
+			<ol class="steps" data-loop>
 				{SAFEGUARDS.map((s) => (
 					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
 				))}

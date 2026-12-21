@@ -55,6 +55,15 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 				if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
 				else io.observe(el);
 			});
+			// A looping figure ([data-loop]) runs only while it is on screen: .playing is added and removed as it comes and goes.
+			// The CSS decides whether it loops at all (not with reduced motion); without this script it shows its finished state.
+			const loops = document.querySelectorAll('[data-loop]');
+			if (loops.length) {
+				const lo = new IntersectionObserver((entries) => {
+					for (const e of entries) e.target.classList.toggle('playing', e.isIntersecting);
+				}, { threshold: 0.2 });
+				loops.forEach((el) => { el.classList.add('looping'); lo.observe(el); });
+			}
 		</script>
 	</body>
 </html>

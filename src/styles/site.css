@@ -174,15 +174,18 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .cols4 > div:first-child { padding-left: 0; border-left: 0; }
 .cols4 svg { width: 26px; height: 26px; }
 
-/* Safeguards: the line fills step by step, and each node lights when the line reaches it */
+/* Safeguards. At rest (no script, reduced motion, print) every check is lit and the line is full: the finished state.
+   With motion allowed, a slow pass runs along the line while the section is on screen (see Motion below). */
 .lead-line { max-width: 640px; } .lead-line strong { font-size: 18px; } .lead-line span { color: var(--muted); }
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 26px 0 0; padding: 0; list-style: none; }
 .step { position: relative; padding-right: 20px; } .step:last-child { padding-right: 0; }
 .step:not(:last-child)::after, .step:not(:last-child)::before { content: ''; position: absolute; top: 19px; left: 40px; right: 0; height: 1.5px; }
 .step:not(:last-child)::after { background: var(--neutral); }
-.step:not(:last-child)::before { background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 1; }
+.step:not(:last-child)::before { background: var(--accent); transform-origin: 0 50%; z-index: 1; }
 .node { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--text); background: var(--bg); }
 .node svg { width: 20px; height: 20px; }
+.steps .node { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.steps .step:last-child .node { border-color: var(--btn); background: var(--btn); color: var(--on-btn); }
 .step .ti { font-weight: 600; line-height: 1.3; margin-top: 14px; } .step .de { color: var(--muted); font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
 .note { margin-top: 24px; font-size: 14.5px; color: var(--muted); } .note + .note { margin-top: 10px; } .note > svg { width: 18px; height: 18px; vertical-align: -4px; margin-right: 4px; color: var(--accent); }
 
@@ -349,10 +352,10 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .ba-row .bar { height: 10px; background: var(--neutral); min-width: 2px; transform-origin: 0 50%; } .ba-row .after .bar { background: var(--accent); } .ba-row .after { color: var(--accent); }
 .pairs { display: flex; flex-wrap: wrap; gap: 8px 18px; } .pairs span { display: inline-flex; gap: 4px; }
 
-/* Motion. Sections animate when they come into view (.in is added by a few lines of script in SiteLayout). */
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+/* Motion. Sections animate when they come into view (.in is added by a few lines of script in SiteLayout).
+   The rule: entrances fade, lines and paths may draw themselves in, nothing changes size or position. A bar's length is
+   its value, so bars fade in at full length rather than grow. The one loop is the safeguards pass. */
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
-@keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -360,33 +363,42 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 @media (prefers-reduced-motion: no-preference) {
 	.js .reveal { opacity: 0; }
 	.js .reveal.in { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
-	.ld.in .chart .b { animation: growy 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+	/* the chart: the days fade in, then the seven-day line draws through them, left to right, the way time runs */
+	.ld.in .chart .b { animation: pop 0.5s ease-out both; }
 	.ld.in .chart .ln { animation: draw 1.6s 0.25s ease-out both; }
 	.js .ld:not(.in) .chart .ln { stroke-dashoffset: 1; }
-	/* each row's picture draws itself once, when the row scrolls into view */
-	.wk.in .bars rect { transform-origin: 0 50%; animation: growx 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+	/* each row's picture comes in once, when the row scrolls into view: the tests one by one, the bars top to bottom, the paths drawn */
+	.wk.in .bars rect { animation: pop 0.4s ease-out both; } .wk.in .bars rect:nth-of-type(2) { animation-delay: 0.12s; } .wk.in .bars rect:nth-of-type(3) { animation-delay: 0.24s; }
 	.wk.in .checks rect { animation: pop 0.3s ease-out both; animation-delay: calc(var(--k) * 22ms); }
 	.wk.in .flow .sa { stroke-dasharray: 70; animation: flow 0.7s cubic-bezier(0.3, 0, 0.2, 1) both; }
 	.wk.in .flow .sa.head { animation-duration: 0.25s; animation-delay: 0.55s; }
 	html { scroll-behavior: smooth; }
-	.in .dot, .panel .dot { animation: pulse 2.4s ease-out 3; }
-	/* safeguards: the line fills one segment a second and each node lights as the line reaches it; it plays once and stays lit */
+	/* safeguards: a message passing five checks in order. A slow pass lights each check in turn, 1.4 s apart; the line
+	   fills towards the next check and the lit part fades out behind it; then 2 s of rest, and again (a 12 s cycle).
+	   .looping and .playing are set by a small observer in SiteLayout: it runs only while the section is on screen. */
 	.steps .step { --s: 0; } .steps .step:nth-child(2) { --s: 1; } .steps .step:nth-child(3) { --s: 2; } .steps .step:nth-child(4) { --s: 3; } .steps .step:nth-child(5) { --s: 4; }
-	.steps.in .step::before { animation: segx 1s linear both; animation-delay: calc(var(--s) * 1s + 0.3s); }
-	.steps.in .node { animation: node 0.3s ease-out both; animation-delay: calc(var(--s) * 1s); }
-	.steps.in .step:last-child .node { animation-name: node-last; }
-	.steps.in .step:last-child .node svg { animation: node-icon 0.3s ease-out 4s both; }
-	.frame.in .bar { animation: growx 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--k, 0) * 60ms); }
+	.steps.looping .node, .steps.looping .step::before { animation: check 12s linear calc(var(--s) * 1.4s) infinite both paused; }
+	.steps.looping .step:last-child .node { animation-name: check-last; }
+	.steps.looping .step::before { animation-name: pass-x; }
+	.steps.looping.playing .node, .steps.looping.playing .step::before { animation-play-state: running; }
+	.frame.in .bar { animation: pop 0.4s ease-out both; animation-delay: calc(var(--k, 0) * 60ms); }
 	.trail.in .stop::before { animation: growy 0.5s linear both; animation-delay: 0.5s; } .trail.in .stop:nth-child(2)::before { animation-delay: 1s; } .trail.in .stop:nth-child(3)::before { animation-delay: 1.5s; } .trail.in .stop:nth-child(4)::before { animation-delay: 2s; }
-	.trail.in .num { animation: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(0.3s + var(--i, 0) * 0.5s); }
-	.ticks.in .tick { animation: pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; animation-delay: calc(var(--k, 0) * 45ms); }
+	.trail.in .num { animation: pop 0.35s ease-out both; animation-delay: calc(0.3s + var(--i, 0) * 0.5s); }
+	.ticks.in .tick { animation: pop 0.3s ease-out both; animation-delay: calc(var(--k, 0) * 45ms); }
 	.js .ticks:not(.in) .tick { opacity: 0; }
 }
-@keyframes segx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes segy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes node { to { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); } }
-@keyframes node-last { to { border-color: var(--btn); background: var(--btn); box-shadow: 0 0 0 4px var(--accent-soft); } }
-@keyframes node-icon { to { color: var(--on-btn); } }
+/* The safeguards pass, in fractions of its 12 s cycle: a check is lit by 0.4 s, held to 3.2 s and faded by 4.4 s;
+   the line to the next check fills in 1.4 s. Only colour, shadow, opacity and the line's own scale change. */
+@keyframes check {
+	0%, 37%, 100% { border-color: var(--text); box-shadow: 0 0 0 4px transparent; }
+	3.5%, 27% { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+}
+@keyframes check-last {
+	0%, 37%, 100% { border-color: var(--text); background: var(--bg); color: var(--text); box-shadow: 0 0 0 4px transparent; }
+	3.5%, 27% { border-color: var(--btn); background: var(--btn); color: var(--on-btn); box-shadow: 0 0 0 4px var(--accent-soft); }
+}
+@keyframes pass-x { 0% { transform: scaleX(0); opacity: 1; } 11.7%, 27% { transform: scaleX(1); opacity: 1; } 37%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes pass-y { 0% { transform: scaleY(0); opacity: 1; } 11.7%, 27% { transform: scaleY(1); opacity: 1; } 37%, 100% { transform: scaleY(1); opacity: 0; } }
 
 @media (max-width: 1099px) {
 	.cell { padding-left: 14px; padding-right: 14px; } .cell:first-child { padding-left: 0; } .cell .n { font-size: 15.5px; } .cell .d { font-size: 14px; }
@@ -404,7 +416,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.steps { grid-template-columns: 1fr; margin-top: 24px; }
 	.step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 18px; padding: 0 0 22px; } .step:last-child { padding-bottom: 0; }
 	.step:not(:last-child)::after, .step:not(:last-child)::before { top: 40px; bottom: 0; left: 19px; right: auto; width: 1.5px; height: auto; }
-	.step:not(:last-child)::before { transform-origin: 50% 0; transform: scaleY(0); animation-name: segy !important; }
+	.step:not(:last-child)::before { transform-origin: 50% 0; } .steps.looping .step::before { animation-name: pass-y; }
 	.step .ti { margin-top: 0; } .step .tx { padding-top: 8px; }
 	.cols4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; } .cols4 > div:nth-child(odd) { padding-left: 0; border-left: 0; }
 	.ftr { grid-template-columns: 1fr; } .ftr .r { justify-content: flex-start; }
