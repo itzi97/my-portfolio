@@ -22,7 +22,7 @@ Decisions recorded on 20 Dec 2026:
 
 - The MGA internship ended on 23 Dec 2026, so it is a past role on every page.
 - The freelance client is not named anywhere on the site. The two CV PDFs still name it: that line lives in the `cv` repo.
-- A write-up with `draft: true` in its front matter is kept in the repo but not built. One is held back that way until it is corrected.
+- A write-up with `draft: true` in its front matter is kept in the repo but not built. Two are held back that way until they are corrected: `firearm-homicides.md` and `first-game-engine.md` (it describes Lua scripting, observers and a scene manager that the linked `engine2d-old` repository does not contain). To publish one again, remove its `draft: true` line and its redirect in `astro.config.mjs` and `public/_redirects`.
 - The site's specialisation is workflow and data modernisation: moving a business from spreadsheets and manual steps to data systems it can trust. The client project is second on the Work list and the business rules come first on How I work.
 - The role line and the pronunciation hint on the home page are suggestions, marked as placeholders like any other sentence.
 

@@ -2,6 +2,7 @@
 title: "Vacumcite"
 description: "A UX design project for a COVID-19 vaccination appointment website, built as a group project for the Fundamentals of UX course at U-tad."
 pubDate: 2026-06-02
+updatedDate: 2026-12-21
 tags: ["UX / Design", "Figma"]
 ---
 
@@ -19,7 +20,7 @@ A few decisions came out of the group discussion that shaped the flow in ways th
 
 ## Wireframes
 
-Each of us built individual low-fidelity wireframes before the group session and they turned out fairly similar in structure, which made merging straightforward. Jorge brought the login layout with the remember-me checkbox, the health center list with name, address and minimap, and the appointment summary. I added the dynamic vaccine information box that updates as you type your date of birth, and the idea of a persistent vaccination stats bar across all pages. Raul contributed the no-conditions shortcut on the pathologies screen. Jaime brought the calendar component with unavailable days grayed out, and the idea of splitting time and date selection into two steps.
+Each of us built individual low-fidelity wireframes before the group session and they turned out fairly similar in structure, which made merging straightforward. The login layout came mostly from my wireframe, with the remember-me checkbox Jaime proposed. Jaime also brought the health center list with name, address and minimap, and Jorge the appointment summary. I added the dynamic vaccine information box that updates as you type your date of birth, and the idea of a persistent vaccination stats bar across all pages. Raul contributed the no-conditions shortcut on the pathologies screen. Jaime brought the calendar component with unavailable days grayed out, and the idea of splitting time and date selection into two steps.
 
 ![Calendar wireframe showing available and unavailable dates](/notes-img/vacumcite-wire-calendar.png)
 
@@ -46,6 +47,6 @@ We ran a usability study with 22 participants using the System Usability Scale, 
 
 The final SUS score was **89.66 out of 100**, which sits well into the excellent range. Most questions came back strongly positive: 17 of 22 found it easy to use, 19 of 22 said it wasn't difficult, 16 of 22 said it wasn't complex.
 
-Two questions gave weaker results. "I would use VacumCite frequently" still scored well but is a slightly awkward question for a one-time service — high scores here probably reflect general satisfaction rather than literal intent to return. The more telling one was "The functions of VacumCite are well integrated", which was the most split response. One participant commented that showing the national vaccination counter on every page felt out of place. That's probably right. It was my suggestion and the intention was to give users a sense of the broader rollout context, but once you're mid-flow trying to book an appointment that information is irrelevant and just adds visual noise. Scoping it to the login screen only would have been the cleaner call.
+One question gave weaker results. "I would use VacumCite frequently" still scored well but is a slightly awkward question for a one-time service — high scores here probably reflect general satisfaction rather than literal intent to return. The more telling feedback came in the free-text comments. One participant wrote that showing the national vaccination counter on every page felt out of place. That's probably right. It was my suggestion and the intention was to give users a sense of the broader rollout context, but once you're mid-flow trying to book an appointment that information is irrelevant and just adds visual noise. Scoping it to the login screen only would have been the cleaner call.
 
 Full repo and wireframes on [GitHub](https://github.com/itzi97-utad/vacumcite).

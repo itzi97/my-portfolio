@@ -37,8 +37,9 @@ export default defineConfig({
     '/projects': '/work',
     '/stack': '/cv#skills',
     '/log': '/about#outside',
-    // a write-up held back for a correction
+    // write-ups held back for a correction
     '/notes/firearm-homicides': '/notes',
+    '/notes/first-game-engine': '/notes',
   },
 
   integrations: [mdx(), sitemap(), icon()],

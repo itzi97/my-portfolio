@@ -4,5 +4,7 @@
 /stack /cv#skills 301
 /log /about#outside 301
 /notes/firearm-homicides /notes 302
+/notes/first-game-engine /notes 302
+/blog/first-game-engine /notes 302
 /blog /notes 301
 /blog/* /notes/:splat 301

@@ -2,6 +2,9 @@
 title: "Building My First Game Engine"
 description: "What I learned building a C++ 2D game engine with ECS, SDL2, and Lua scripting: the decisions that worked, the ones that didn't, and why I'd do it again."
 pubDate: 2026-06-02
+# Not built for now: this write-up describes Lua scripting, observers and a scene manager that the linked
+# engine2d-old repository does not contain. Waiting for a correction.
+draft: true
 tags: ["C++", "Game Dev", "Systems"]
 ---
 
