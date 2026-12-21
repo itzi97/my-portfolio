@@ -218,6 +218,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .tick { width: 18px; height: 18px; border: 1.5px solid var(--accent); background: var(--accent); }
 .tick.unit { border-style: dashed; background: none; } .tick.failed { background: none; border-color: var(--text); }
 .stop p.body { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 520px; }
+.stop p.limit { font-size: 18px; } /* stop 4 on every project page: what the number can't tell you */
 .who { display: flex; gap: 16px; align-items: flex-start; } .who svg { width: 30px; height: 30px; } .who b { display: block; font-size: 18px; } .who p { margin-top: 4px; color: var(--muted); max-width: 520px; } .who a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15.5px; } .who a svg { width: 1.15em; height: 1.15em; }
 .same { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
 .sm { display: block; text-decoration: none; } .sm:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -441,7 +442,8 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.pairs { gap: 8px 10px; }
 	.fig-title { flex-wrap: wrap; } .contrib { flex-wrap: wrap; } .contrib svg { max-width: 100%; } .cell:has(.contrib) { align-items: start; } .cell .contrib { margin-top: 0; }
 	.kpis { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .kpi small { white-space: normal; } .panel { min-width: 0; } .live { white-space: normal; flex-wrap: wrap; }
-	.ftr .lk { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; } .ftr a { min-height: 32px; } .tally > div { grid-template-columns: 1fr; gap: 6px; }
+	.ftr .lk { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; } .ftr a, .ftr .lk > span { display: inline-flex; align-items: center; min-height: 32px; }
+	.ftr .lk:not(.r) { grid-template-columns: 1fr; } /* the three page links, one to a line, so none wraps beside a shorter one */ .tally > div { grid-template-columns: 1fr; gap: 6px; }
 	.chart text { font-size: 18px; } .chart .tt, .chart .def { font-size: 19px; } .ld svg.chart { margin-top: 20px; }
 	.wk { grid-template-columns: 1fr; gap: 14px 0; padding: 24px 0; } .wk .thumb { width: 100%; height: 150px; } .wk > .go { display: none; }
 	.cols3 { grid-template-columns: 1fr; } .pr { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 16px; padding: 16px 0; border-left: 0; border-top: 1px solid var(--rule); } .pr:first-child { border-top: 0; padding-top: 0; } .pr:last-child { padding-bottom: 0; } .pr .ti { margin-top: 0; } .pr .de { grid-column: 2; }
