@@ -37,7 +37,7 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 					</g>
 				))}
 				<line x1="0" x2={c.g.W} y1={c.g.half.toFixed(1)} y2={c.g.half.toFixed(1)} stroke="var(--muted)" stroke-dasharray="3 4" pointer-events="none" />
-				<text x={c.g.W} y={(c.g.half - 5).toFixed(1)} text-anchor="end">50%</text>
+				<text class="half-lbl" x={c.g.W} y={(c.g.half - 5).toFixed(1)} text-anchor="end">50%</text>
 				<polyline class="ln" pathLength="1" points={c.g.line} />
 				<text x="0" y={c.g.H - 4}>{c.g.first}</text>
 				<text x={c.g.W} y={c.g.H - 4} text-anchor="end">{c.g.last}</text>

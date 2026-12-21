@@ -1,11 +1,12 @@
 # Keeps the chart on the site at most a day old.
-# The electricity pipeline publishes every morning (scheduled for 07:17 UTC). An hour and a half later this
-# copies its figures into the snapshot file and commits it; that commit makes the host rebuild the site.
+# The electricity pipeline publishes once a day, but GitHub starts scheduled jobs hours late (its 07:17 UTC run has been
+# landing after 13:00). So this looks every four hours: when the pipeline has a new run it copies the figures into the
+# snapshot file and commits it, and that commit makes the host rebuild the site. Otherwise it does nothing.
 # No secrets are used: it only needs to write to this repository.
 name: Refresh chart
 on:
   schedule:
-    - cron: '47 8 * * *'
+    - cron: '47 */4 * * *'
   workflow_dispatch:
 permissions:
   contents: write

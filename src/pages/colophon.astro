@@ -20,7 +20,7 @@ const PARTS = [
 	{ icon: 'lucide:cloud', k: 'Hosting', a: 'Cloudflare Pages', b: 'It serves the pages, so it sees each request.' },
 	{ icon: 'lucide:eye-off', k: 'Analytics', a: 'None', b: 'No cookies, so no banner.' },
 	{ icon: 'lucide:shield-check', k: 'Browser rules', a: 'Scripts, styles, fonts and images from this site only', b: 'The site sends that rule with every page, so an outside tracker could not run here even by mistake. The one exception is the game, after you ask for it.' },
-	{ icon: 'lucide:zap', k: 'Scripts', a: 'A few lines, all in the source', b: 'The theme button, the phone menu, the scroll-in effects and the button that loads the game. The pages read fine without them.' },
+	{ icon: 'lucide:zap', k: 'Scripts', a: 'A few lines, all in the source', b: 'The theme button, the phone menu, the scroll-in effects, the status dot on the chart and the button that loads the game. The pages read fine without them.' },
 	{ icon: 'lucide:accessibility', k: 'Accessibility', a: 'Aiming for WCAG 2.2 AA', b: 'Automated tests on every page, plus keyboard and contrast checks. In Chrome only so far.' },
 	{ icon: 'lucide:scale', k: 'Licences', a: 'Code: MIT', b: 'Text: all rights reserved.' },
 ];
@@ -74,7 +74,7 @@ const CREDITS = [
 					<div><i style={`background: var(${token})`}></i><b>{name}</b><code class="only-light">{light}</code><code class="only-dark">{dark}</code></div>
 				))}
 			</div>
-			<p class="note"><Ph>One accent and warm greys. Switch the theme and this row changes with it.</Ph></p>
+			<p class="note"><Ph>One accent and warm greys. Switch the theme and this row changes with it. The only other colours are a small green or amber dot on the chart, for whether its last run was on time.</Ph></p>
 		</div>
 	</section>
 
