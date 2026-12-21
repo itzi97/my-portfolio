@@ -1,19 +1,13 @@
 ---
 // A tool's own symbol, in the site's ink rather than the brand's colours so a row of them stays quiet.
-// Symbols come from Simple Icons. A tool that has none there keeps a two-letter monogram.
+// Symbols come from Simple Icons. A tool that has none there (LightGBM, CatBoost, TabPFN) is shown by name alone:
+// no stand-in symbol is drawn for it. `plain` shows the name alone even when a symbol exists, so a row is never half-illustrated.
 import { Icon } from 'astro-icon/components';
-interface Props { name: string; label?: boolean }
-const LOGOS: Record<string, string> = {
-	Python: 'python', PostgreSQL: 'postgresql', dbt: 'dbt', 'GitHub Actions': 'githubactions', Spark: 'apachespark', Scala: 'scala',
-	MongoDB: 'mongodb', 'scikit-learn': 'scikitlearn', Astro: 'astro', TypeScript: 'typescript', HDFS: 'apachehadoop', Docker: 'docker',
-	'Cloudflare Pages': 'cloudflarepages',
-};
-const MONOGRAMS: Record<string, string> = { LightGBM: 'Lg', TabPFN: 'Tp', CatBoost: 'Cb' };
-const { name, label = false } = Astro.props;
-const logo = LOGOS[name];
+import { LOGOS } from '../../data/logos';
+interface Props { name: string; label?: boolean; plain?: boolean }
+const { name, label = false, plain = false } = Astro.props;
+const logo = plain ? undefined : LOGOS[name];
 ---
 {label
-	? <span class="tool">{logo ? <span class="mark logo" aria-hidden="true"><Icon name={`simple-icons:${logo}`} /></span> : <span class="mark" aria-hidden="true">{MONOGRAMS[name]}</span>}{name}</span>
-	: logo
-		? <span class="mark logo" role="img" aria-label={name} title={name}><Icon aria-hidden="true" name={`simple-icons:${logo}`} /></span>
-		: <span class="mark" role="img" aria-label={name} title={name}>{MONOGRAMS[name]}</span>}
+	? <span class="tool">{logo && <span class="mark logo" aria-hidden="true"><Icon name={`simple-icons:${logo}`} /></span>}{name}</span>
+	: logo && <span class="mark logo" role="img" aria-label={name} title={name}><Icon aria-hidden="true" name={`simple-icons:${logo}`} /></span>}

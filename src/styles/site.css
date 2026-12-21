@@ -195,6 +195,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 64px; align-items: center; padding: 44px 0 48px; }
 .top h1 { margin-top: 14px; font-size: clamp(32px, 4.2vw, 46px); line-height: 1.08; }
 .top .tools-row { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 20px; font-size: 15px; color: var(--muted); } .top .tools-row:has(> :nth-child(6)) { max-width: 21em; }
+.top .tools-row.plain { gap: 8px 7px; } .tools-row.plain .tool + .tool::before { content: '·'; color: var(--neutral); } /* names only, when a tool in the row has no symbol */
 .fig { border-left: 2px solid var(--text); padding: 4px 0 4px 34px; }
 .fig .lbl { display: flex; align-items: center; gap: 9px; }
 .big { margin-top: 14px; font-weight: 600; font-size: clamp(76px, 10.5vw, 132px); line-height: 0.9; letter-spacing: -0.045em; color: var(--accent); }
