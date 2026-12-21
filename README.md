@@ -16,7 +16,7 @@ Every page uses one layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css
 - The live panel shows the data as of the last build. `.github/workflows/refresh-chart.yml` keeps that under a day: every morning it copies the pipeline's latest figures into the snapshot file and commits it, and the commit makes the host rebuild the site. It uses no secrets. To stop it, disable the workflow under Actions.
 - Nothing moves on hover or when it scrolls into view: hovers change a colour or an underline, entrances fade.
 - `public/og.png` (the link preview picture) shows the name, the role line, the place and the last 90 days of the electricity chart as of 19 Dec 2026. The three project pages have their own (`public/og-*.png`). They are still images, not rebuilt with the site: if the role line or a project's figure changes, redraw them.
-- The icon is the initials on the accent colour (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`). When it changes, raise the `?v=` number on the icon links in `SiteLayout.astro` so browsers drop the old one.
+- The icon is four bars on the accent colour, the last one lit: the chart from the home page with its latest day picked out (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`). When it changes, raise the `?v=` number on the icon links in `SiteLayout.astro` so browsers drop the old one.
 
 Decisions recorded on 20 Dec 2026:
 
