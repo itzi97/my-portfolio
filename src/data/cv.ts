@@ -61,10 +61,12 @@ export const EDUCATION = [
 ];
 
 // A list of what she has used, grouped as on the CV. No ratings.
+// From the PDF CV, plus what Itziar added on 21 Dec 2026: Java without a version (she has used several), C#, HTML/CSS, R,
+// Visual Basic, Julia, Lua and Neo4j. The PDF does not list those yet.
 export const SKILLS = [
-	{ icon: 'lucide:code', group: 'Languages', items: ['Python', 'SQL', 'Java 21', 'Scala', 'Go', 'Rust', 'JavaScript/Node.js', 'C/C++', 'Bash'] },
+	{ icon: 'lucide:code', group: 'Languages', items: ['Python', 'SQL', 'Java', 'Scala', 'C#', 'JavaScript/Node.js', 'HTML/CSS', 'R', 'Go', 'Rust', 'C/C++', 'Visual Basic', 'Julia', 'Lua', 'Bash'] },
 	{ icon: 'lucide:chart-column', group: 'Data & ML', items: ['pandas', 'NumPy', 'scikit-learn', 'TensorFlow/Keras', 'NLP', 'TF-IDF', 'CNNs', 'transfer learning', 'feature engineering'] },
-	{ icon: 'lucide:database', group: 'Data platforms', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Cassandra', 'ChromaDB', 'Hadoop', 'Spark (Scala)', 'schema design'] },
+	{ icon: 'lucide:database', group: 'Data platforms', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Cassandra', 'ChromaDB', 'Neo4j', 'Hadoop', 'Spark (Scala)', 'schema design'] },
 	{ icon: 'lucide:chart-pie', group: 'Visualisation', items: ['Power BI', 'Tableau', 'matplotlib', 'seaborn', 'Plotly'] },
 	{ icon: 'lucide:server', group: 'Infra & tools', items: ['Docker', 'Kubernetes', 'Testcontainers', 'Linux', 'Git/GitLab', 'REST APIs', 'Jest', 'LaTeX'] },
 ];
