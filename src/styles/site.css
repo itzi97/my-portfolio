@@ -7,6 +7,8 @@
 	--bg: #faf9f7; --surface: #ffffff; --text: #1b1718; --muted: #5f585a; --rule: #e3dedb;
 	--accent: #7a1f2b; --accent-soft: rgba(122, 31, 43, 0.14); --btn: #7a1f2b; --btn-hover: #5f1620; --on-btn: #ffffff; --frame: #e3dedb;
 	--neutral: #8f8581; --slot-bg: #f0ecea; --shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.45);
+	/* Status of the electricity pipeline's last run, on the live panel only: nowhere else uses green or amber */
+	--ok: #2e7d4f; --ok-glow: rgba(46, 125, 79, 0.28); --warn: #a65f00;
 	--sans: 'Inter Variable', Inter, 'Helvetica Neue', Arial, sans-serif;
 	--mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 	color-scheme: light;
@@ -15,6 +17,7 @@
 	--bg: #141112; --surface: #1c1819; --text: #f2eeee; --muted: #aba3a4; --rule: #322c2d;
 	--accent: #e79aa4; --accent-soft: rgba(231, 154, 164, 0.16); --btn: #e79aa4; --btn-hover: #f2b6be; --on-btn: #1c1416; --frame: #4a4244;
 	--neutral: #6e6466; --slot-bg: #262021; --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+	--ok: #5cc98a; --ok-glow: rgba(92, 201, 138, 0.3); --warn: #e3a33b;
 	color-scheme: dark;
 }
 
@@ -126,6 +129,12 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .ld-foot > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .ld-foot .ok { display: inline-flex; align-items: center; gap: 6px; }
 .ld-foot .ok svg { color: var(--accent); }
+/* The last run's status, first in the panel's status line. Set by a script from the run's time; hidden without one. */
+.ld-foot .run-state { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.ld-foot .run-state[hidden], .run-state > span:not(.sdot) { display: none; }
+.run-state[data-state='ok'] .s-ok, .run-state[data-state='late'] .s-late, .run-state[data-state='fail'] .s-fail { display: inline; }
+.sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.run-state[data-state='ok'] .sdot { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-glow), 0 0 6px 1px var(--ok-glow); }
 .ld-foot a { color: var(--text); white-space: nowrap; }
 
 /* Sections with a label rail */
@@ -458,6 +467,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 }
 /* Windows high contrast removes background colours, which is how the charts are drawn: keep them */
 @media (forced-colors: active) {
-	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart .b, .node { forced-color-adjust: none; }
+	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart .b, .node, .sdot { forced-color-adjust: none; }
 }
 main:focus { outline: none; }

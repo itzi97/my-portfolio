@@ -1,6 +1,6 @@
 ---
-// A small dashboard on the electricity pipeline's own published file. No script: the range tabs are radio inputs
-// and the hover read-outs are CSS, so it works with JavaScript off.
+// A small dashboard on the electricity pipeline's own published file. The chart needs no script: the range tabs are radio
+// inputs and the hover read-outs are CSS, so it works with JavaScript off. One small script only adds the status dot.
 import { Icon } from 'astro-icon/components';
 import Ph from './Ph.astro';
 import { loadElectricity, chartGeometry, rangeStats, RANGES, PROJECT_URL, dayLong, pct } from '../../lib/electricity';
@@ -17,7 +17,7 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 	<div class="ld" data-reveal>
 		{RANGES.map((r) => <input class={`r${r.key}`} type="radio" name={id} id={`${id}${r.key}`} checked={r.key === '90'} />)}
 		<div class="ld-head">
-			<span class="live"><span class="dot" aria-hidden="true"></span><span>Daily</span><span><Ph>Spain’s electricity</Ph></span></span>
+			<span class="live"><span>Daily</span><span><Ph>Spain’s electricity</Ph></span></span>
 			<span class="tabs" role="group" aria-label="Chart range">{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{r.label}<span class="sr"> ({r.days} days)</span></label>)}</span>
 		</div>
 		<div class="kpis">
@@ -44,8 +44,27 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 			</svg>
 		))}
 		<div class="ld-foot">
-			<span><span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run {runLabel}</span></span>
+			<span>
+				{/* Status of the last run, worked out in the reader's browser (the page itself is built once a day): green when
+				    the last run is under 36 hours old and every test passed, amber otherwise. Hidden without JavaScript, so the
+				    facts after it are all that shows. Each label is in the markup; the script below only picks one. */}
+				<span class="run-state" data-run={generatedAt} data-passed={tests.passed} data-total={tests.total} hidden>
+					<span class="sdot" aria-hidden="true"></span><span class="s-ok"><Ph>On schedule</Ph></span><span class="s-late"><Ph>Behind schedule</Ph></span><span class="s-fail"><Ph>A test failed</Ph></span>
+				</span>
+				<span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run <time datetime={generatedAt}>{runLabel}</time></span>
+			</span>
 			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
 		</div>
 	</div>
 </div>
+<script>
+	// Built into a file, not inline, so the Content-Security-Policy stays strict. The age is measured on the reader's clock.
+	const LIMIT = 36 * 60 * 60 * 1000;
+	document.querySelectorAll<HTMLElement>('.run-state').forEach((el) => {
+		const age = Date.now() - Date.parse(el.dataset.run ?? '');
+		const failed = Number(el.dataset.passed) < Number(el.dataset.total);
+		if (Number.isNaN(age)) return;
+		el.dataset.state = failed ? 'fail' : age < LIMIT ? 'ok' : 'late';
+		el.hidden = false;
+	});
+</script>
