@@ -3,15 +3,25 @@ import { Icon } from 'astro-icon/components';
 import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
 import type { Work } from '../../data/work';
-interface Props { work: Work }
-const { work: w } = Astro.props;
+// `full` (the /work index only) adds the project's figure, source, check and limit, as the Other work block shows them.
+interface Props { work: Work; full?: boolean }
+const { work: w, full = false } = Astro.props;
+const Box = full ? 'div' : 'span';
 ---
 <a class="wk" href={`/work/${w.slug}`} data-reveal>
 	<Thumb kind={w.thumb} />
-	<span>
+	<Box>
 		<span class="ti"><Ph>{w.title}</Ph></span>
+		{full && <span class="val">{w.value}</span>}
 		<span class="fa"><Ph>{w.fact}</Ph></span>
+		{full && (
+			<dl>
+				{w.source && <><dt>source</dt><dd>{w.source}</dd></>}
+				<dt>check</dt><dd><Ph>{w.check}</Ph></dd>
+				{w.limit && <><dt>limit</dt><dd><Ph>{w.limit}</Ph></dd></>}
+			</dl>
+		)}
 		<span class="ki">{w.kind}</span>
-	</span>
+	</Box>
 	<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 </a>

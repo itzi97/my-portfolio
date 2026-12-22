@@ -28,7 +28,7 @@ const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:data
 			<p class="body"><Ph>{tests.total} data tests and 1 unit test. If a test fails, the run stops before anything is published. Two of the {tests.total} only warn.</Ph></p>
 			<div class="mono-note">{tests.passed} of {tests.total} passed on the last run</div>
 		</Stop>
-		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><p class="limit"><Ph>It counts what was generated in Spain, not what was used. The latest days are provisional: the publisher revises them, and the pipeline picks the revisions up.</Ph></p></Stop>
+		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><Ph>What was generated in Spain</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><Ph>What was used</Ph></span></li><li><Icon aria-hidden="true" name="lucide:history" /><span><Ph>The latest days are provisional</Ph></span></li></ul><p class="limit"><Ph>It counts what was generated in Spain, not what was used. The latest days are provisional: the publisher revises them, and the pipeline picks the revisions up.</Ph></p></Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
 			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
