@@ -104,10 +104,12 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 	const cells = hero?.querySelector('.cells');
 	const panel = hero?.querySelector('.hero-right');
 	const narrow = matchMedia('(max-width: 899px)');
+	// The block that holds keyboard focus stays where it is (moving it would drop focus); the other one moves around it.
 	const place = () => {
 		if (!hero || !cells || !panel) return;
-		if (narrow.matches) { if (cells.nextElementSibling !== panel) hero.insertBefore(cells, panel); }
-		else if (panel.nextElementSibling !== cells) panel.after(cells);
+		const keep = cells.contains(document.activeElement);
+		if (narrow.matches) { if (cells.nextElementSibling !== panel) { if (keep) cells.after(panel); else panel.before(cells); } }
+		else if (panel.nextElementSibling !== cells) { if (keep) cells.before(panel); else panel.after(cells); }
 	};
 	place();
 	narrow.addEventListener('change', place);
