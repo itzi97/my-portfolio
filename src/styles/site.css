@@ -440,6 +440,8 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 }
 @media (max-width: 899px) {
 	.hdr nav { gap: 18px; }
+	/* /about "Now": with an icon on every line, three columns are too narrow here, so the three stack as on a phone */
+	.ai3:has(.pts) { grid-template-columns: 1fr; } .ai3:has(.pts) > div { padding: 16px 0; border-left: 0; border-top: 1px solid var(--rule); } .ai3:has(.pts) > div:first-child { border-top: 0; padding-top: 0; }
 	.hero { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; }
 	.hero-left { order: 1; padding: 28px 0; min-height: calc(100svh - var(--chrome, 89px) - 215px); display: flex; flex-direction: column; justify-content: center; }
 	.cells { order: 2; grid-row: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
