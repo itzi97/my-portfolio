@@ -7,13 +7,14 @@ import Ph from '../components/site/Ph.astro';
 import { HISTORY } from '../data/cv';
 import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 
-// Each line's icon is the one the CV and the home page use for the same thing (globe: client work, presentation: the class,
-// graduation-cap: the degree, book-open: courses, languages: languages, gamepad-2: the game). It adds no claim.
+// Each line's icon matches the CV and home page where they show the same thing (globe: client work, presentation: the class,
+// graduation-cap: the degree, book-open: courses, languages: languages, gamepad-2: the game; utility-pole: the electricity
+// pipeline, which nothing else uses). It adds no claim.
 // "Now" facts are the ones on the old /now page (17 Nov 2026), shortened, minus the internship, which ended on 23 Dec 2026.
 const NOW = [
 	{ icon: 'lucide:briefcase', title: 'Working', lines: [['lucide:globe', 'Rebuilding a psychology practice’s website.'], ['lucide:presentation', 'Teaching a weekly Calculus catch-up class at U‑tad.']] },
 	{ icon: 'lucide:graduation-cap', title: 'Studying', lines: [['lucide:graduation-cap', 'Final year of Software Engineering at U‑tad.'], ['lucide:book-open', 'Courses on the side: Spring & Hibernate, SQL & PostgreSQL.'], ['lucide:languages', 'French, for the DELF B1 in 2027.']] },
-	{ icon: 'lucide:hammer', title: 'Building', lines: [['lucide:zap', 'A daily pipeline of Spain’s electricity mix.'], ['lucide:gamepad-2', 'A slow rewrite of my 2D game engine.']], href: '/work/spain-electricity', to: 'The pipeline' },
+	{ icon: 'lucide:hammer', title: 'Building', lines: [['lucide:utility-pole', 'A daily pipeline of Spain’s electricity mix.'], ['lucide:gamepad-2', 'A slow rewrite of my 2D game engine.']], href: '/work/spain-electricity', to: 'The pipeline' },
 ];
 // Sources: music and server from the old About and Uses pages; courses from the old Now page; the game from /tinyski.
 const OUTSIDE = [
