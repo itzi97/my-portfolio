@@ -1,8 +1,18 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
+import { Icon } from 'astro-icon/components';
+import Mark from '../components/site/Mark.astro';
 import Ph from '../components/site/Ph.astro';
 // The wording on this page is carried over from the old /uses page, so it is Itziar's own. One line was shortened and is marked.
+// A picture for each row's label (what kind of part it is), and, in the Software group only, each tool's own symbol.
+// The other groups name a part or service that has no symbol in Simple Icons (Gigabyte, Navidrome, BookLore), so they show names alone.
+const KEY_ICONS: Record<string, string> = {
+	CPU: 'lucide:cpu', GPU: 'lucide:gpu', 'RAM / board': 'lucide:memory-stick', OS: 'lucide:monitor-cog', Machine: 'lucide:laptop',
+	Editor: 'lucide:code-xml', Terminal: 'lucide:square-terminal', Desktop: 'lucide:app-window',
+	Nextcloud: 'lucide:folder-sync', Navidrome: 'lucide:music', BookLore: 'lucide:book-open',
+};
+const ROW_MARKS: Record<string, string[]> = { Editor: ['Neovim'], Terminal: ['kitty', 'fish'], Desktop: ['KDE Plasma', 'Hyprland'] };
 const GROUPS = [
 	{ icon: 'lucide:monitor', name: 'Desktop', rows: [['CPU', 'Intel Core i9-9900K, a 2018 chip that still refuses to be the bottleneck'], ['GPU', 'NVIDIA GeForce RTX 3060'], ['RAM / board', '32 GB on a Gigabyte Z390 D'], ['OS', 'CachyOS Linux']] },
 	{ icon: 'lucide:laptop', name: 'Laptop', rows: [['Machine', 'ThinkPad P1 Gen 7 (RTX 4070, 32 GB RAM, 2×1 TB NVMe)'], ['OS', 'dual boot Fedora + Windows, one drive each, no arguments']] },
@@ -22,7 +32,7 @@ const GROUPS = [
 				{g.intro && <p class="lead-line intro">{g.intro}</p>}
 				{g.rows.length > 0 && (
 					<div class="rows" style="--cols: 160px minmax(0, 1fr)">
-						{g.rows.map(([k, v]) => <div class="row"><div class="k">{k}</div><div class="m">{v ?? <Ph>the book library</Ph>}</div></div>)}
+						{g.rows.map(([k, v]) => <div class="row"><div class="k"><Icon aria-hidden="true" name={KEY_ICONS[k]} />{k}</div><div class="m">{g.name === 'Software' && ROW_MARKS[k] && <span class="row-marks">{ROW_MARKS[k].map((t) => <Mark name={t} />)}</span>}{v ?? <Ph>the book library</Ph>}</div></div>)}
 					</div>
 				)}
 			</div>

@@ -325,6 +325,7 @@ ul.plain { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6p
 .cvi .thesis { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; margin-top: 16px; max-width: 600px; font-size: 15.5px; color: var(--muted); } .cvi .thesis svg { width: 18px; height: 18px; margin-top: 2px; color: var(--text); }
 .courses { display: grid; gap: 10px; margin-top: 16px; } .courses > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0 12px; align-items: baseline; }
 .courses .lbl { display: flex; align-items: center; gap: 7px; white-space: nowrap; } .courses .chips.mini { margin-top: 0; }
+.row-marks { display: inline-flex; gap: 2px; margin-right: 8px; vertical-align: -4px; } .row-marks .mark.logo { height: 20px; } /* /uses: the tool's own symbol before its line */
 .rows .k:has(svg) { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 9px; align-items: start; } .rows .k svg { width: 16px; height: 16px; margin-top: 3px; color: var(--muted); }
 .cvp-row { display: grid; grid-template-columns: 136px minmax(0, 1fr) 24px; gap: 0 28px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none; }
 .cvp-row:first-child { padding-top: 0; border-top: 0; }

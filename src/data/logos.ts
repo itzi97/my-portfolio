@@ -3,6 +3,8 @@ export const LOGOS: Record<string, string> = {
 	Python: 'python', PostgreSQL: 'postgresql', dbt: 'dbt', 'GitHub Actions': 'githubactions', Spark: 'apachespark', Scala: 'scala',
 	MongoDB: 'mongodb', 'scikit-learn': 'scikitlearn', Astro: 'astro', TypeScript: 'typescript', HDFS: 'apachehadoop', Docker: 'docker',
 	'Cloudflare Pages': 'cloudflarepages',
+	// /uses, Software group
+	Neovim: 'neovim', kitty: 'kitty', fish: 'fishshell', 'KDE Plasma': 'kdeplasma', Hyprland: 'hyprland',
 };
 
 // Skills on the CV page that have a symbol in Simple Icons, by the name shown there. Where a chip names two things, the first
