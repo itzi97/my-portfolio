@@ -47,12 +47,6 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 				<a class="ext" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
 			</div>
 		</div>
-		<section class="cells" aria-label="Experience">
-			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Experience</div><div class="n">20+ spreadsheets replaced</div><div class="d">Intern at MGA, Jul–Dec 2026</div></div>
-			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />Studying</div><div class="n">Software Engineering</div><div class="d">U‑tad, Madrid, to June 2027</div></div>
-			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />Client work</div><div class="n">Freelance Web Developer</div><div class="d">since Nov 2026</div></div>
-			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />On GitHub</div><Contributions /></div>
-		</section>
 		<div class="hero-right reveal" style="--i:2">
 			<div class="fig-title">
 				<a href="/work/spain-electricity"><span class="lbl"><Ph>Running every day</Ph></span><strong><Ph>A data system I built</Ph></strong></a>
@@ -60,6 +54,12 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 			</div>
 			<LivePanel id="hp" />
 		</div>
+		<section class="cells" aria-label="Experience">
+			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Experience</div><div class="n">20+ spreadsheets replaced</div><div class="d">Intern at MGA, Jul–Dec 2026</div></div>
+			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />Studying</div><div class="n">Software Engineering</div><div class="d">U‑tad, Madrid, to June 2027</div></div>
+			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />Client work</div><div class="n">Freelance Web Developer</div><div class="d">since Nov 2026</div></div>
+			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />On GitHub</div><Contributions /></div>
+		</section>
 	</div>
 
 	<section class="band" id="work">
@@ -96,3 +96,19 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon aria-hidden="true" name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
 	</section>
 </SiteLayout>
+<script>
+	// Keyboard order follows what is on screen. In the source the chart panel comes before the four cells, as on a wide
+	// screen. Below 900px the cells are shown first (CSS `order`), so they are moved ahead of the panel in the page too.
+	// Only the order in the page changes: the layout is set by the stylesheet either way.
+	const hero = document.querySelector('.hero');
+	const cells = hero?.querySelector('.cells');
+	const panel = hero?.querySelector('.hero-right');
+	const narrow = matchMedia('(max-width: 899px)');
+	const place = () => {
+		if (!hero || !cells || !panel) return;
+		if (narrow.matches) { if (cells.nextElementSibling !== panel) hero.insertBefore(cells, panel); }
+		else if (panel.nextElementSibling !== cells) panel.after(cells);
+	};
+	place();
+	narrow.addEventListener('change', place);
+</script>
