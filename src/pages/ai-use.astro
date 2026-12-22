@@ -4,14 +4,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Ph from '../components/site/Ph.astro';
 
+// `tally` draws the counts its own sentence states (four checked: three corrected, one held back), as /work does. Labels are drafts.
 // ai / me: a string is a placeholder sentence; null is a slot only Itziar can fill.
 // TODO(Itziar): every "me" line is a statement about you: check each one, and reword it.
 const ROWS = [
 	{ icon: 'lucide:pen-line', what: 'Words', ai: 'Drafted most of the text on this version of the site, from my brief, my CV and my project repositories.', me: 'I set what each page had to say, and I’m replacing the drafts with my own words, page by page.' },
 	{ icon: 'lucide:layers', what: 'Design', ai: 'Research, mock-ups and contrast checks, working from my written brief.', me: 'I chose the direction, the colours and the type, and sent back what I didn’t like.' },
 	{ icon: 'lucide:code', what: 'Code of this site', ai: 'Wrote the layout, the styles and the components of this version.', me: 'I set the brief, chose between the options and reviewed the result.' },
-	{ icon: 'lucide:file-text', what: 'Older write-ups', ai: 'Checked four of them against their repositories in December 2026: corrected three, held one back.', me: 'I wrote the originals.' },
-	{ icon: 'lucide:search', what: 'Facts and numbers', ai: 'Traced every figure on the site to a file and listed the ones it couldn’t trace.', me: 'The numbers come from my own pipelines, notebooks and CV.' },
+	{ icon: 'lucide:file-text', what: 'Older write-ups', ai: 'Checked four of them against their repositories in December 2026: corrected three, held one back.', tally: [['', 3, 'corrected'], ['worse', 1, 'held back']], me: 'I wrote the originals.' },
+	{ icon: 'lucide:file-search', what: 'Facts and numbers', ai: 'Traced every figure on the site to a file and listed the ones it couldn’t trace.', me: 'The numbers come from my own pipelines, notebooks and CV.' },
 	{ icon: 'lucide:image', what: 'Images', ai: 'No generated pictures. It wrote the code that draws the charts, the diagrams and the link preview.', me: 'The data behind them comes from my own pipelines and notebooks.' },
 	// TODO(Itziar): a row "Project code and numbers": what AI did in each project, if anything
 ];
@@ -30,7 +31,10 @@ const ROWS = [
 			{ROWS.map((r) => (
 				<div class="row" data-reveal>
 					<div class="k"><Icon aria-hidden="true" name={r.icon} /><Ph>{r.what}</Ph></div>
-					<div class="m" data-h="AI"><Ph>{r.ai}</Ph></div>
+					<div class="m" data-h="AI">
+						{r.tally && <div class="tally row-tally" role="img" aria-label="4 write-ups checked: 3 corrected, 1 held back">{r.tally.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}</div>}
+						<Ph>{r.ai}</Ph>
+					</div>
 					<div data-h="Me"><Ph>{r.me}</Ph></div>
 				</div>
 			))}

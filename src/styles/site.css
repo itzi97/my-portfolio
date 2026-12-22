@@ -372,6 +372,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .stat { padding: 0 20px; border-left: 1px solid var(--rule); } .stat:first-child { padding-left: 0; border-left: 0; }
 .stat b { display: block; font-family: var(--mono); font-weight: 500; font-size: 26px; line-height: 1.1; } .stat span { display: block; font-size: 14.5px; color: var(--muted); margin-top: 4px; }
 .tally { display: grid; gap: 10px; } .tally > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 18px; align-items: center; font-size: 15px; } .tally .ticks { display: flex; gap: 6px; }
+.tally.row-tally { gap: 6px; margin-bottom: 10px; } .tally.row-tally > div { grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 12px; } /* /ai-use: a count inside a table cell */
 .tick.tie { background: none; } .tick.worse { background: var(--neutral); border-color: var(--neutral); }
 .key { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 14.5px; color: var(--muted); } .key span { display: inline-flex; align-items: center; gap: 8px; } .key .tick { width: 12px; height: 12px; animation: none !important; }
 .two { display: grid; max-width: 640px; } .two > div { display: grid; grid-template-columns: minmax(0, 1fr) 112px 112px 24px; gap: 0 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--rule); }
