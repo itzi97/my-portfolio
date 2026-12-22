@@ -4,6 +4,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Ph from '../components/site/Ph.astro';
 
 // Four things to look after, each with its rules. A rule is only here because there is a place where it was applied.
+// `fig` repeats the one number its proof already states, as a figure to see first (the sentence stays). Its label is a draft.
 // The evidence lines are facts: from the project pages, from the CV (the two MGA lines) and from this site's own source.
 const GROUPS = [
 	{ id: 'business', name: 'The business', rules: [
@@ -13,16 +14,16 @@ const GROUPS = [
 	{ id: 'data', name: 'Data', rules: [
 		// TODO(Itziar): once the client agrees, the stronger proof is their old site: 4 tracking cookies before consent, none in the rebuild → /work/client-website
 		{ icon: 'lucide:lock', title: 'Your data stays yours', mine: 'I ask for as little as I can, and I don’t track anyone.', proof: 'This site sets no cookies, runs no analytics and loads nothing from anywhere else. The rule is sent with every page, so the browser enforces it.', to: 'Your data', href: '/your-data#this-site' },
-		{ icon: 'lucide:shield-check', title: 'One check is never enough', mine: 'I’d rather have five small checks than one I hope will hold.', proof: 'A message goes through five safeguards and the website keeps no copy. It’s a mock-up, and nobody has reviewed it yet.', to: 'Your data', href: '/your-data#form' },
+		{ icon: 'lucide:shield-check', title: 'One check is never enough', mine: 'I’d rather have five small checks than one I hope will hold.', proof: 'A message goes through five safeguards and the website keeps no copy. It’s a mock-up, and nobody has reviewed it yet.', fig: ['5', 'safeguards per message'], to: 'Your data', href: '/your-data#form' },
 	] },
 	{ id: 'ai', name: 'AI', rules: [
 		{ icon: 'lucide:user', title: 'I decide, AI helps', mine: 'It’s fast and often right. I still choose what stays.', proof: 'There’s a page that says what AI did on this site and what I did, including the parts that aren’t finished.', to: 'How I use AI', href: '/ai-use' },
-		{ icon: 'lucide:git-branch', title: 'Nothing borrowed without credit', mine: 'If I didn’t make it, I say who did.', proof: 'This site’s code is MIT. Every font, icon set, tool and data source is credited in one table, and so is the AI.', to: 'How this site is built', href: '/colophon#credits' },
+		{ icon: 'lucide:quote', title: 'Nothing borrowed without credit', mine: 'If I didn’t make it, I say who did.', proof: 'This site’s code is MIT. Every font, icon set, tool and data source is credited in one table, and so is the AI.', to: 'How this site is built', href: '/colophon#credits' },
 	] },
 	{ id: 'analysis', name: 'Analysis', rules: [
-		{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', mine: 'A number without a source and a check is just an opinion.', proof: 'The parts have to add up to the publisher’s own total, give or take 0.1%. If they don’t, nothing is published.', to: 'Spain’s electricity', href: '/work/spain-electricity' },
+		{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', mine: 'A number without a source and a check is just an opinion.', proof: 'The parts have to add up to the publisher’s own total, give or take 0.1%. If they don’t, nothing is published.', fig: ['±0.1%', 'from the publisher’s own total'], to: 'Spain’s electricity', href: '/work/spain-electricity' },
 		{ icon: 'lucide:map', title: 'A number is read in its context', mine: 'I say what a number can’t tell you as clearly as what it can.', proof: 'Every project here has a stop called “What it can’t tell you”. On the model one: it’s a score on the data I trained with, not a leaderboard score.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
-		{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', mine: 'New tools get the same test as old ones.', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, the final mix included.', to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
+		{ icon: 'lucide:scale', title: 'Careful with methods, happy to try new tools', mine: 'New tools get the same test as old ones.', proof: 'If a change doesn’t clearly win, I call it a tie. That happened in 7 of 20 comparisons, the final mix included.', fig: ['7 of 20', 'comparisons called a tie'], to: 'Predicted probabilities', href: '/work/predicted-probabilities' },
 	] },
 ];
 const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes from'], ['lucide:circle-check', 'What checks it'], ['lucide:triangle-alert', 'What it can’t tell you'], ['lucide:user', 'Who decided']];
@@ -46,6 +47,7 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 						<div><h3><Ph>{r.title}</Ph></h3><p class="mine"><Ph>{r.mine}</Ph></p></div>
 						<a class="proof" href={r.href}>
 							<span class="lbl"><Icon aria-hidden="true" name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
+							{r.fig && <span class="stat proof-fig"><b>{r.fig[0]}</b><span><Ph>{r.fig[1]}</Ph></span></span>}
 							<p><Ph>{r.proof}</Ph></p>
 							<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span></span>
 						</a>
