@@ -309,7 +309,8 @@ ul.plain { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6p
 .cvi h3 { font-size: 20px; line-height: 1.25; } .cvi .org { margin-top: 2px; font-weight: 600; color: var(--muted); }
 .cvi p { margin-top: 10px; max-width: 580px; font-size: 16px; }
 .cvi .pts { margin: 14px 0 0; padding: 0; list-style: none; max-width: 600px; display: grid; gap: 10px; font-size: 15.5px; color: var(--muted); }
-.cvi .pts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .cvi .pts svg { width: 18px; height: 18px; margin-top: 2px; color: var(--text); }
+.cvi .pts li, .ai3 .pts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; } .cvi .pts svg, .ai3 .pts svg { width: 18px; height: 18px; margin-top: 2px; color: var(--text); }
+.ai3 .pts { margin-top: 12px; gap: 9px; } /* /about "Now": one icon per line, as on the CV */
 .cvi .chips.mini { margin-top: 14px; }
 .chips.mini li { font-size: 13.5px; padding: 3px 9px; } .chips.doing li { border-style: dashed; background: none; }
 .chips li svg { width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; color: var(--muted); }
