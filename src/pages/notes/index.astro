@@ -18,7 +18,7 @@ const mins = (body = '') => Math.max(1, Math.round(body.trim().split(/\s+/).leng
 			{posts.map((p) => (
 				<a class="post" href={`/notes/${p.id}/`}>
 					<span class="when"><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fmt(p.data.pubDate)}</time><span>{mins(p.body)} min</span></span>
-					<span><span class="ti">{p.data.title}</span><span class="de">{p.data.description}</span></span>
+					<div><span class="ti">{p.data.title}</span><span class="de">{p.data.description}</span>{p.data.tags.length > 0 && <ul class="chips mini post-tags" aria-label="Tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>}</div>
 					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>
 			))}
