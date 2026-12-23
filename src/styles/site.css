@@ -553,6 +553,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 @media (forced-colors: active) {
 	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart .b, .node, .sdot, .prog, .prog i { forced-color-adjust: none; }
 	/* connector lines are backgrounds, which forced colours erase: draw them in the text colour */
-	.step::after, .stop::before, .pp::after, .vstep::after, .cvi::before, .fork-lead, .fork-stub, .fork-src::after, .fork-stores > li::before, .fork-stores > li::after, .fork-ask::after { forced-color-adjust: none; background: CanvasText; }
+	.step:not(:last-child)::after, .stop:not(:last-child)::before, .pp:not(:last-child)::after, .vstep:not(:last-child)::after, .cvi:not(:last-child)::before, .fork-lead, .fork-stub, .fork-src::after, .fork-stores > li::before, .fork-stores > li::after, .fork-ask::after { forced-color-adjust: none; background: CanvasText; }
 }
 main:focus { outline: none; }
