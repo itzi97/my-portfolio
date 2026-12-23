@@ -8,6 +8,7 @@ import Chip from '../components/site/Chip.astro';
 import { EXPERIENCE, EDUCATION, SKILLS } from '../data/cv';
 import { WORK } from '../data/work';
 import { EMAIL } from '../consts';
+import FigText from '../components/site/FigText.astro';
 // The experience, education and skills text is copied from the PDF CV, so it is hers and carries no placeholder mark.
 // The skills list also has the languages and the database she added herself on 21 Dec 2026 (see src/data/cv.ts).
 ---
@@ -91,7 +92,7 @@ import { EMAIL } from '../consts';
 		<div class="cvp">
 			{WORK.map((w) => (
 				<a class="cvp-row" href={`/work/${w.slug}`}>
-					<span class="val">{w.value}</span>
+					<span class="val"><FigText text={w.value} /></span>
 					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span></span>
 					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>

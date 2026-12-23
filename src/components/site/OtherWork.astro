@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
 import { WORK } from '../../data/work';
+import FigText from './FigText.astro';
 interface Props { current: string }
 const others = WORK.filter((w) => w.slug !== Astro.props.current);
 ---
@@ -14,7 +15,7 @@ const others = WORK.filter((w) => w.slug !== Astro.props.current);
 			<a class="sm" href={`/work/${w.slug}`}>
 				<Thumb kind={w.thumb} />
 				<span class="ti"><Ph>{w.name}</Ph></span>
-				<span class="val">{w.value}</span>
+				<span class="val"><FigText text={w.value} /></span>
 				<dl>
 					<dt>source</dt><dd>{w.source}</dd>
 					<dt>check</dt><dd><Ph>{w.check}</Ph></dd>

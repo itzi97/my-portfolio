@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
 import type { Work } from '../../data/work';
+import FigText from './FigText.astro';
 // `full` (the /work index only) adds the project's figure, source, check and limit, as the Other work block shows them.
 interface Props { work: Work; full?: boolean }
 const { work: w, full = false } = Astro.props;
@@ -12,7 +13,7 @@ const Box = full ? 'div' : 'span';
 	<Thumb kind={w.thumb} />
 	<Box>
 		<span class="ti"><Ph>{w.title}</Ph></span>
-		{full && <span class="val">{w.value}</span>}
+		{full && <span class="val"><FigText text={w.value} /></span>}
 		<span class="fa"><Ph>{w.fact}</Ph></span>
 		{full && (
 			<dl>
