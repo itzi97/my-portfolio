@@ -249,8 +249,8 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .fork-src::after, .fork-stores > li::before, .fork-stores > li::after, .fork-ask::after { content: ''; position: absolute; width: 1.5px; background: var(--neutral); }
 .fork-src::after { left: 19px; top: 40px; bottom: 0; }
 .fork-stores > li::before { left: 19px; top: 0; bottom: 0; } .fork-stores > li:last-child::before { bottom: auto; height: 20.5px; }
-.fork-stores > li::after { right: 0; top: 0; bottom: 0; } .fork-stores > li:first-child::after { top: 19px; }
-.fork-ask::after { right: 0; top: 0; height: 20.5px; }
+.fork-stores > li::after { right: -0.5px; top: 0; bottom: 0; } .fork-stores > li:first-child::after { top: 19px; }
+.fork-ask::after { right: -0.5px; top: 0; height: 20.5px; } /* -0.5px: the bus starts on the same pixel phase as the lines at left: 19px, so it draws as thick as they do */
 
 /* Plain page top (no figure) and the blocks used on How I work and Your data */
 .top.plain { grid-template-columns: 1fr; } .top.plain h1 { max-width: 18em; }
