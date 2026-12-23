@@ -234,6 +234,22 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .sm dt, .wk dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
 .sm dd, .wk dd { margin: 0; color: var(--muted); }
 
+/* Flight data, stop 02: a fork. The source fans out (left line) to three stores side by side, and the three join (right line)
+   into the one place that reads them all. Same nodes and line weight as .pipe and .vstep. */
+.fork { margin: 0; padding: 0; list-style: none; } .stop .fork { max-width: 420px; }
+.fork ul { margin: 0; padding: 0; list-style: none; }
+.fork-src, .fork-stores > li, .fork-ask { position: relative; display: grid; grid-template-columns: 40px max-content minmax(16px, 1fr); gap: 0 14px; padding-bottom: 14px; }
+.fork-ask { padding-bottom: 0; }
+.fork-stores > li { padding-left: 56px; grid-template-columns: 40px max-content minmax(16px, 1fr); }
+.fork .tx { padding-top: 8px; } .fork .tx b { display: block; font-size: 17px; line-height: 1.3; } .fork .tx span { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.fork-lead { align-self: start; height: 1.5px; margin-top: 19.25px; background: var(--neutral); }
+.fork-stub { position: absolute; left: 19.25px; top: 19.25px; width: 36.75px; height: 1.5px; background: var(--neutral); }
+.fork-src::after, .fork-stores > li::before, .fork-stores > li::after, .fork-ask::after { content: ''; position: absolute; width: 1.5px; background: var(--neutral); }
+.fork-src::after { left: 19.25px; top: 40px; bottom: 0; }
+.fork-stores > li::before { left: 19.25px; top: 0; bottom: 0; } .fork-stores > li:last-child::before { bottom: auto; height: 20.75px; }
+.fork-stores > li::after { right: 0; top: 0; bottom: 0; } .fork-stores > li:first-child::after { top: 19.25px; }
+.fork-ask::after { right: 0; top: 0; height: 20.75px; }
+
 /* Plain page top (no figure) and the blocks used on How I work and Your data */
 .top.plain { grid-template-columns: 1fr; } .top.plain h1 { max-width: 18em; }
 .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
