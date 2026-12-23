@@ -334,6 +334,7 @@ ul.plain { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6p
 .cvi .chips.mini { margin-top: 14px; }
 .chips.mini li { font-size: 13.5px; padding: 3px 9px; } .chips.doing li { border-style: dashed; background: none; }
 .part-chips { margin-bottom: 8px; } /* colophon: what a part is made of, above its line */
+.now-chips { margin-top: 8px; } .ai3 .now-chips li { display: block; } /* about, Now: the courses in progress, as chips inside a point */
 .chips li svg { width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; color: var(--muted); }
 .edu-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 16px 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); max-width: 660px; }
 .edu-stats > div { padding: 12px 14px 12px 16px; border-left: 1px solid var(--rule); min-width: 0; } .edu-stats > div:first-child { padding-left: 0; border-left: 0; }

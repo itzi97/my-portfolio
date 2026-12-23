@@ -11,22 +11,24 @@ import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
 // graduation-cap: the degree, book-open: courses, languages: languages, gamepad-2: the game; utility-pole: the electricity
 // pipeline, which nothing else uses). It adds no claim.
 // "Now" facts are the ones on the old /now page (17 Nov 2026), shortened, minus the internship, which ended on 23 Dec 2026.
+// French and the DELF are shown in Languages below, so Now leaves them out. A third item in a line is a list of chips
+// (dashed, as for courses in progress on /cv).
 const NOW = [
 	{ icon: 'lucide:briefcase', title: 'Working', lines: [['lucide:globe', 'Rebuilding a psychology practice’s website.'], ['lucide:presentation', 'Teaching a weekly Calculus catch-up class at U‑tad.']] },
-	{ icon: 'lucide:graduation-cap', title: 'Studying', lines: [['lucide:graduation-cap', 'Final year of Software Engineering at U‑tad.'], ['lucide:book-open', 'Courses on the side: Spring & Hibernate, SQL & PostgreSQL.'], ['lucide:languages', 'French, for the DELF B1 in 2027.']] },
+	{ icon: 'lucide:graduation-cap', title: 'Studying', lines: [['lucide:graduation-cap', 'Final year at U‑tad.'], ['lucide:book-open', 'Courses on the side', ['Spring & Hibernate', 'SQL & PostgreSQL']]] },
 	{ icon: 'lucide:hammer', title: 'Building', lines: [['lucide:utility-pole', 'A daily pipeline of Spain’s electricity mix.'], ['lucide:gamepad-2', 'A slow rewrite of my 2D game engine.']], href: '/work/spain-electricity', to: 'The pipeline' },
 ];
 // Sources: music and server from the old About and Uses pages; courses from the old Now page; the game from /tinyski.
 const OUTSIDE = [
-	{ icon: 'lucide:piano', title: 'Piano', line: 'ABRSM Grade 8 in piano and in cello. These days it’s mostly piano.' },
-	{ icon: 'lucide:server', title: 'My own server', line: 'My files, music and books, on a server I run myself.', href: '/uses' },
-	{ icon: 'lucide:book-open', title: 'Always a course', line: 'There’s usually one open. Right now it’s two.' },
-	{ icon: 'lucide:gamepad-2', title: 'A small game', line: 'A ski game on an engine I wrote. It runs in the browser.', href: '/tinyski' },
+	{ icon: 'lucide:piano', title: 'Piano', line: 'ABRSM Grade 8 in piano and cello. Mostly piano now.' },
+	{ icon: 'lucide:server', title: 'My own server', line: 'My files, music and books.', href: '/uses' },
+	{ icon: 'lucide:book-open', title: 'Always a course', line: 'Usually one open. Right now, two.' },
+	{ icon: 'lucide:gamepad-2', title: 'A small game', line: 'A ski game on an engine I wrote, in the browser.', href: '/tinyski' },
 ];
 ---
 <SiteLayout title="About" description="Who Itziar Morales is: a short history, what she is doing now, languages, and life outside work." current="About">
 	<PageTop label="About" title="I’m Itziar. I help businesses move old workflows onto modern data systems.">
-		<p class="lead" slot="lead"><Ph>I’m a final-year software engineering student in Madrid. The work I like most is taking a process that lives in spreadsheets and email and turning it into a system people can rely on, with the rules written down and the data looked after.</Ph></p>
+		<p class="lead" slot="lead"><Ph>I’m a final-year software engineering student in Madrid. I like turning processes that live in spreadsheets and email into systems people can rely on: rules written down, data looked after.</Ph></p>
 		<div class="cta">
 			<a class="btn primary" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
 			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />Email me</a>
@@ -49,7 +51,7 @@ const OUTSIDE = [
 				{NOW.map((c, i) => (
 					<div class="reveal" style={`--i:${i}`}>
 						<Icon aria-hidden="true" name={c.icon} /><b><Ph>{c.title}</Ph></b>
-						<ul class="plain pts">{c.lines.map(([icon, l]) => <li><Icon aria-hidden="true" name={icon} /><span><Ph>{l}</Ph></span></li>)}</ul>
+						<ul class="plain pts">{c.lines.map(([icon, l, chips]) => <li><Icon aria-hidden="true" name={icon} /><span><Ph>{l}</Ph>{chips && <ul class="chips mini doing now-chips">{chips.map((t) => <li><Ph>{t}</Ph></li>)}</ul>}</span></li>)}</ul>
 						{c.href && <a class="more" href={c.href}><Ph>{c.to}</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
 					</div>
 				))}
@@ -75,7 +77,7 @@ const OUTSIDE = [
 	<section class="band" id="contact">
 		<div class="rail"><h2><b aria-hidden="true">05</b>Say hello</h2></div>
 		<div>
-			<p class="lead-line"><Ph>Email is the best way to reach me.</Ph></p>{/* TODO(Itziar): what you’re glad to hear about, and how fast you usually answer */}
+			<p class="lead-line"><Ph>Email works best.</Ph></p>{/* TODO(Itziar): what you’re glad to hear about, and how fast you usually answer */}
 			<div class="cta">
 				<a class="btn primary" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
 				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
