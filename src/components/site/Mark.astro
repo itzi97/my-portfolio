@@ -3,11 +3,12 @@
 // Symbols come from Simple Icons. A tool that has none there (LightGBM, CatBoost, TabPFN) is shown by name alone:
 // no stand-in symbol is drawn for it. `plain` shows the name alone even when a symbol exists, so a row is never half-illustrated.
 import { Icon } from 'astro-icon/components';
-import { LOGOS } from '../../data/logos';
+import { LOGOS, THIN_SYMBOLS } from '../../data/logos';
 interface Props { name: string; label?: boolean; plain?: boolean }
 const { name, label = false, plain = false } = Astro.props;
 const logo = plain ? undefined : LOGOS[name];
+const cls = ['mark logo', { 'sym-thin': logo && THIN_SYMBOLS.has(logo) }];
 ---
 {label
-	? <span class="tool">{logo && <span class="mark logo" aria-hidden="true"><Icon name={`simple-icons:${logo}`} /></span>}{name}</span>
-	: logo && <span class="mark logo" role="img" aria-label={name} title={name}><Icon aria-hidden="true" name={`simple-icons:${logo}`} /></span>}
+	? <span class="tool">{logo && <span class:list={cls} aria-hidden="true"><Icon name={`simple-icons:${logo}`} /></span>}{name}</span>
+	: logo && <span class:list={cls} role="img" aria-label={name} title={name}><Icon aria-hidden="true" name={`simple-icons:${logo}`} /></span>}

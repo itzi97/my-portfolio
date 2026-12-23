@@ -1,9 +1,9 @@
 ---
 // One skill as a chip: the tool's own symbol when Simple Icons has one, then its name.
 import { Icon } from 'astro-icon/components';
-import { SKILL_LOGOS } from '../../data/logos';
+import { SKILL_LOGOS, THIN_SYMBOLS } from '../../data/logos';
 interface Props { name: string }
 const { name } = Astro.props;
 const logo = SKILL_LOGOS[name];
 ---
-<li>{logo && <Icon aria-hidden="true" name={`simple-icons:${logo}`} />}{name}</li>
+<li>{logo && <Icon aria-hidden="true" class:list={[{ 'sym-thin': THIN_SYMBOLS.has(logo) }]} name={`simple-icons:${logo}`} />}{name}</li>
