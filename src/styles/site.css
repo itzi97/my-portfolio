@@ -222,8 +222,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .tick { width: 18px; height: 18px; border: 1.5px solid var(--accent); background: var(--accent); }
 .tick.unit { border-style: dashed; background: none; } .tick.failed { background: none; border-color: var(--text); }
 .stop p.body { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 520px; }
-.stop p.limit { font-size: 18px; }
-.edge { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; } /* stop 4: what the number shows (check) and doesn't (x), then the sentence */ /* stop 4 on every project page: what the number can't tell you */
+.edge { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 17px; } .edge + .note { margin-top: 0; } /* stop 4 on every project page: what the number shows (check) and doesn't (x), then at most one short note */
 .who { display: flex; gap: 16px; align-items: flex-start; } .who svg { width: 30px; height: 30px; } .who b { display: block; font-size: 18px; } .who p { margin-top: 4px; color: var(--muted); max-width: 520px; } .who a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15.5px; } .who a svg { width: 1.15em; height: 1.15em; }
 .same { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
 .sm { display: block; text-decoration: none; } .sm:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
@@ -520,6 +519,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 }
 /* Windows high contrast removes background colours, which is how the charts are drawn: keep them */
 @media (forced-colors: active) {
-	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart .b, .node, .sdot { forced-color-adjust: none; }
+	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart .b, .node, .sdot, .prog, .prog i { forced-color-adjust: none; }
 }
 main:focus { outline: none; }
