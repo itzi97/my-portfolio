@@ -230,7 +230,6 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .sm .thumb { width: 100%; height: auto; aspect-ratio: 5 / 3; }
 .sm .ti { display: block; font-weight: 600; font-size: 19px; margin-top: 14px; }
 .sm .val, .wk .val { display: block; font-family: var(--mono); font-size: 21px; color: var(--accent); margin-top: 4px; white-space: nowrap; }
-.fig-arrow { word-spacing: -0.38em; } /* a mono space is 0.6em: this leaves 0.22em either side of the arrow */
 .fig-arrow svg[data-icon] { width: 0.95em; height: 0.95em; margin: 0; vertical-align: -0.12em; stroke-width: 1.75; } /* the → in a figure: drawn, because the mono font has no arrow */
 .sm dl, .wk dl { margin: 12px 0 0; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 5px 10px; font-size: 14.5px; }
 .sm dt, .wk dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
