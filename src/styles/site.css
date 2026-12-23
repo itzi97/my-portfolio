@@ -267,6 +267,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .proof { display: block; padding-left: 20px; border-left: 2px solid var(--accent); text-decoration: none; }
 .proof .lbl { display: flex; align-items: center; gap: 8px; color: var(--accent); } .proof p { margin-top: 6px; } .proof .to { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15px; color: var(--muted); }
 .proof .proof-fig { display: block; padding: 0; border-left: 0; margin-top: 10px; } /* how-i-work: the proof's own number, seen first */
+.proof .proof-list { margin: 10px 0 0; } .proof .edge.proof-list { font-size: inherit; gap: 6px; } /* how-i-work: a list the proof names, as chips or as the project pages' check/x lines */
 .proof:hover .to { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; } .proof:hover .go { color: var(--accent); }
 .ai3.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 .ai3 > div { display: block; padding: 0 24px; border-left: 1px solid var(--rule); } .ai3 > div:first-child { padding-left: 0; border-left: 0; } .ai3 > div:last-child { padding-right: 0; }
