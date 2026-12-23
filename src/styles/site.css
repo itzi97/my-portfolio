@@ -407,7 +407,6 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
    The rule: entrances fade, lines and paths may draw themselves in, nothing changes size or position. A bar's length is
    its value, so bars fade in at full length rather than grow. The one loop is the safeguards pass. */
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
-@keyframes growy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes pop { from { opacity: 0; } to { opacity: 1; } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes flow { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
@@ -433,7 +432,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.steps.looping .step:nth-child(1)::before { animation-name: seg1; } .steps.looping .step:nth-child(2)::before { animation-name: seg2; } .steps.looping .step:nth-child(3)::before { animation-name: seg3; } .steps.looping .step:nth-child(4)::before { animation-name: seg4; }
 	.steps.looping.playing .node, .steps.looping.playing .step::before { animation-play-state: running; }
 	.frame.in .bar { animation: pop 0.4s ease-out both; animation-delay: calc(var(--k, 0) * 60ms); }
-	.trail.in .stop::before { animation: growy 0.5s linear both; animation-delay: 0.5s; } .trail.in .stop:nth-child(2)::before { animation-delay: 1s; } .trail.in .stop:nth-child(3)::before { animation-delay: 1.5s; } .trail.in .stop:nth-child(4)::before { animation-delay: 2s; }
+	.trail.in .stop::before { animation: pop 0.5s linear both; animation-delay: 0.5s; } .trail.in .stop:nth-child(2)::before { animation-delay: 1s; } .trail.in .stop:nth-child(3)::before { animation-delay: 1.5s; } .trail.in .stop:nth-child(4)::before { animation-delay: 2s; }
 	.trail.in .num { animation: pop 0.35s ease-out both; animation-delay: calc(0.3s + var(--i, 0) * 0.5s); }
 	.ticks.in .tick { animation: pop 0.3s ease-out both; animation-delay: calc(var(--k, 0) * 45ms); }
 	.js .ticks:not(.in) .tick { opacity: 0; }
