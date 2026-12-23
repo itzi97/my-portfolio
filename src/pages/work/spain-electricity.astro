@@ -25,10 +25,11 @@ const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:data
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Before anyone sees it.">
 			<div class="ticks" role="img" aria-label={`${tests.total} data tests and 1 unit test`} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
-			<p class="body"><Ph>{tests.total} data tests and 1 unit test. If a test fails, the run stops before anything is published. Two of the {tests.total} only warn.</Ph></p>
+			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total} data tests</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
+			<p class="body"><Ph>A failure stops the run before anything is published. Two of the {tests.total} only warn.</Ph></p>
 			<div class="mono-note">{tests.passed} of {tests.total} passed on the last run</div>
 		</Stop>
-		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>What was generated in Spain</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>What was used</Ph></span></li><li><Icon aria-hidden="true" name="lucide:history" /><span><Ph>The latest days are provisional</Ph></span></li></ul><p class="note"><Ph>The publisher revises the latest days, and the pipeline picks the revisions up.</Ph></p></Stop>
+		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>What was generated in Spain</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>What was used</Ph></span></li><li><Icon aria-hidden="true" name="lucide:history" /><span><Ph>The latest days are provisional</Ph></span></li></ul><p class="note"><Ph>The pipeline picks up the publisher’s revisions.</Ph></p></Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
 			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
