@@ -536,6 +536,15 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.panel, .frame { box-shadow: none; }
 	* { animation: none !important; } .js .ticks:not(.in) .tick { opacity: 1 !important; } .chart .ln { stroke-dashoffset: 0 !important; }
 	body { border-top: 0; }
+	/* Paper is white: a page printed while the dark theme is on uses the light colours. */
+	:root[data-theme='dark'] {
+		--bg: #faf9f7; --surface: #ffffff; --text: #1b1718; --muted: #5f585a; --rule: #e3dedb;
+		--accent: #7a1f2b; --accent-soft: rgba(122, 31, 43, 0.14); --btn: #7a1f2b; --btn-hover: #5f1620; --on-btn: #ffffff; --frame: #e3dedb;
+		--neutral: #8f8581; --slot-bg: #f0ecea; --ok: #2e7d4f; --ok-glow: rgba(46, 125, 79, 0.28); --warn: #a65f00;
+		color-scheme: light;
+	}
+	/* Lines, ticks and bars are drawn as backgrounds, which browsers drop when printing by default: keep these. */
+	.steps, .stop, .pipe, .fork, .vstep, .ticks, .tally, .pairs, .key, .scale, .cvi, .prog, .hb-row, .ba-row, .dot, .sdot, .btn.primary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 /* Windows high contrast removes background colours, which is how the charts are drawn: keep them */
 @media (forced-colors: active) {
