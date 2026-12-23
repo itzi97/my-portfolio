@@ -1,0 +1,46 @@
+# Work queue, 23–25 Dec 2026
+
+This file exists only on the branch `week/2026-12-23`. It is the hand-off between work sessions: each session reads it,
+does the next unfinished job, ticks what it finished and adds a line to the log. It is removed before anything is merged.
+
+Keep entries short and factual: what was done, in which commit, what is left. No personal details.
+
+## Jobs, in order
+
+### A. Points raised by outside reviews (one commit each, so any can be dropped)
+- [ ] A1. Predicted probabilities: the headline figure compares the final model with the "same for everyone" baseline. Show
+      the comparison with the simple model as well (both numbers are already on the page), on the project page, the work
+      index, the Other work block and its link preview image text if it repeats the figure. Do not change any score.
+- [ ] A2. Predicted probabilities: say in one place how "nine of the 23 scores" relates to "20 comparisons".
+- [ ] A3. Home page: an alternative without the contact-form block (it stays on /your-data). Put this on its own commit and
+      name the commit in the log, so it is easy to keep or drop.
+- [ ] A4. First screen: add a recognisable role next to the specialisation line as a draft, in a way that still fits the
+      first screen at all three sizes. Own commit, named in the log.
+- [ ] A5. /work: the rail link "Older write-ups" sits under "Projects" and reads like a label for them. Make it clear it
+      leads to the notes.
+
+### B. A case page for the internship work (kept unpublished)
+- [ ] B1. `src/pages/work/_workflow-migration.astro` (the underscore keeps it out of the build), in the same five-stop form
+      as the other project pages, built only from what `src/data/cv.ts` already says about that role and the thesis line.
+- [ ] B2. A matching entry in `src/data/work.ts` marked `pending`, and a thumbnail, so publishing later is one rename.
+- [ ] B3. A list, in the page's own TODO comments, of exactly what is missing for it to be convincing (before and after
+      numbers, a schema diagram, whether it went live).
+
+### C. Spanish version
+- [ ] C1. Routing and structure: `/es/` pages beside the English ones, a language switch in the header, `lang` and
+      `hreflang` set correctly, the sitemap and RSS left sane. No new dependency unless unavoidable.
+- [ ] C2. Shared text moved to one place per language so a sentence is never duplicated in markup.
+- [ ] C3. Spanish drafts for: home, /cv, /about, /work and the three project pages. Every Spanish sentence is a draft.
+- [ ] C4. Spanish drafts for: /how-i-work, /your-data, /ai-use, /colophon, 404.
+- [ ] C5. The Spanish CV PDF linked first on Spanish pages; link previews and descriptions in Spanish.
+
+### D. Quality
+- [ ] D1. Accessibility audit on every page, both themes, both languages; fix what it finds.
+- [ ] D2. Speed: bytes, requests and largest paint of the home page, before and after.
+- [ ] D3. Print view of /cv and one project page, both languages.
+- [ ] D4. Chromium, Firefox and WebKit at three sizes: fix differences.
+- [ ] D5. Alignment and spacing pass on every page at three sizes, light and dark.
+
+## Log
+
+(newest last: date and time UTC, session kind, what was done, commits, what is next)
