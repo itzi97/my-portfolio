@@ -15,7 +15,7 @@ export const HISTORY = [
 	{ icon: 'lucide:graduation-cap', when: 'to June 2027', what: 'U‑tad, Madrid', line: 'B.S. Software Engineering, minor in Data Science and AI. Final year.' },
 ];
 
-// Text is copied from the CV word for word. Two differences: the client is left unnamed here, and the CV's opening summary is not shown.
+// Text is copied from the CV word for word. One difference: the CV's opening summary is not shown. The client agreed to be named (24 Dec 2026).
 // `icon` and `pointIcons` only choose a picture for an entry or a bullet; they add no claim.
 export const EXPERIENCE = [
 	{
@@ -31,9 +31,9 @@ export const EXPERIENCE = [
 		stack: 'Java 21/Spring Boot, Python, PostgreSQL, Power BI, Docker, Testcontainers, GitLab',
 	},
 	{
-		icon: 'lucide:globe', role: 'Freelance Web Developer', org: 'a psychology practice', when: 'Nov 2026–present', where: 'Remote', client: true,
+		icon: 'lucide:globe', role: 'Freelance Web Developer', org: 'psicotel.com', when: 'Nov 2026–present', where: 'Remote', client: true, href: '/work/client-website',
 		intro: 'In progress: redesigning the practice’s website and migrating it from WordPress to a static site hosted on Cloudflare, including its existing content and a rebuilt, secure contact form.',
-		points: [], stack: '', // TODO(Itziar): href: '/work/client-website' once the client agrees
+		points: [], stack: '',
 
 	},
 	{

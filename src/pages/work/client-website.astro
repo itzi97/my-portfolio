@@ -7,7 +7,7 @@ import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
 
 // Saved measurements of the old site and of the rebuild (the rebuild measured as a mock-up on a local machine).
-// The client is not named anywhere on this page, and the page stays a draft until the client agrees to it.
+// The client agreed to be named (24 Dec 2026).
 const BEFORE_AFTER = [
 	{ label: 'Outside servers the home page calls', before: 12, after: 0, unit: '' },
 	{ label: 'Requests to load the home page', before: 43, after: 5, unit: '' },
@@ -17,8 +17,8 @@ const BEFORE_AFTER = [
 const PIPE = [['lucide:search', 'Measure', 'the old site, first'], ['lucide:file-text', 'Rebuild', '80 plain pages'], ['lucide:shield', 'Protect', '7 security headers'], ['lucide:mail', 'One form', '132 lines of server code'], ['lucide:link', 'Keep links', '10 redirects']];
 const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check for bots'], ['lucide:funnel', 'Clean and limit'], ['lucide:circle-check', 'Confirm consent'], ['lucide:eye-off', 'Keep no copy']];
 ---
-<SiteLayout title="A small practice’s website, rebuilt to load less and ask for less" description="A website rebuild, still a mock-up, measured before and after." current="Work">
-	<ProjectTop kind="Modernisation · client" title="A small practice’s website, rebuilt to load less and ask for less" lead="Fewer parts, so there is less to break and less to leak." tools={['Astro', 'TypeScript', 'Cloudflare Pages']} figLabel="Outside servers the home page calls" figure="12 → 0" caption="measured on the old site and on the mock-up." pending small />
+<SiteLayout title="psicotel.com, rebuilt to load less and ask for less" description="Rebuilding psicotel.com, a psychology practice’s website, from WordPress into a static site: measured before and after. Still a mock-up." current="Work">
+	<ProjectTop kind="Modernisation · client" title="psicotel.com, rebuilt to load less and ask for less" lead="Fewer parts, so there is less to break and less to leak." tools={['Astro', 'TypeScript', 'Cloudflare Pages']} figLabel="Outside servers the home page calls" figure="12 → 0" caption="measured on the old site and on the mock-up." pending small />
 
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Before and after, same measure.">
