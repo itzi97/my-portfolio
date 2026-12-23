@@ -51,7 +51,7 @@ const OUTSIDE = [
 				{NOW.map((c, i) => (
 					<div class="reveal" style={`--i:${i}`}>
 						<Icon aria-hidden="true" name={c.icon} /><b><Ph>{c.title}</Ph></b>
-						<ul class="plain pts">{c.lines.map(([icon, l, chips]) => <li><Icon aria-hidden="true" name={icon} /><span><Ph>{l}</Ph>{chips && <ul class="chips mini doing now-chips">{chips.map((t) => <li><Ph>{t}</Ph></li>)}</ul>}</span></li>)}</ul>
+						<ul class="plain pts">{c.lines.map(([icon, l, chips]) => <li><Icon aria-hidden="true" name={icon} /><span><Ph>{l}</Ph>{chips && <ul class="chips mini now-chips">{chips.map((t) => <li><Ph>{t}</Ph></li>)}</ul>}</span></li>)}</ul>
 						{c.href && <a class="more" href={c.href}><Ph>{c.to}</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
 					</div>
 				))}
