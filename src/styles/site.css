@@ -40,7 +40,6 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .tool .mark { width: 20px; height: 20px; font-size: 9px; background: none; border-color: var(--muted); }
 .mark.logo { width: 22px; height: 26px; border: 0; background: none; } .mark.logo svg { width: 18px; height: 18px; }
 .tool .mark.logo { width: 17px; height: 20px; } .tool .mark.logo svg { width: 16px; height: 16px; }
-.sym-thin svg, svg.sym-thin { stroke: currentColor; stroke-width: 0.8px; stroke-linejoin: round; } /* thin-line symbols: a hairline outline in the same colour, so a row reads as one weight (list in logos.ts). Set on the svg, since its paths sit in a shared <symbol> and inherit it */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--text); font-weight: 600; font-size: 17px; text-decoration: none; transition: background 0.12s, color 0.12s; }
 .btn:hover { background: var(--text); color: var(--bg); }
 .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--on-btn); }

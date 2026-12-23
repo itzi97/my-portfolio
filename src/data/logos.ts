@@ -18,9 +18,3 @@ export const SKILL_LOGOS: Record<string, string> = {
 	'Power BI': 'powerbi', Tableau: 'tableau', Plotly: 'plotly',
 	Docker: 'docker', Kubernetes: 'kubernetes', Linux: 'linux', 'Git/GitLab': 'git', GitLab: 'gitlab', Jest: 'jest', LaTeX: 'latex',
 };
-
-// Symbols drawn in thin lines, which read fainter than the solid ones beside them, worst in dark mode. Each gets a hairline
-// outline in its own colour (see .sym-thin in site.css), so a row reads as one weight; no symbol is redrawn.
-// Picked by measuring every symbol above: mean line thickness well under the rest (a clear gap before the next, Jest).
-// Not Hadoop, Cassandra or Tableau: at chip size the outline fills their gaps and changes the mark.
-export const THIN_SYMBOLS = new Set(['fishshell', 'postgresql', 'linux', 'githubactions', 'openjdk']);
