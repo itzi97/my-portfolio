@@ -41,6 +41,7 @@ export async function loadElectricity(): Promise<Electricity> {
 		};
 		const [daily, meta] = await Promise.all([get(DATA_URL), get(META_URL)]);
 		cached = shape(daily, meta, true);
+		if (!cached.tests.total) throw new Error('no test counts in meta'); // never show 0 of 0: use the snapshot
 	} catch {
 		cached = shape(snapshot.series, snapshot.meta, false);
 	}

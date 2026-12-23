@@ -1,9 +1,9 @@
 ---
 // A project's figure, such as "0.250 → 0.119". The site's mono font (IBM Plex Mono, as shipped) has no → glyph, so each
 // browser would borrow one from another font. The arrow is drawn as an icon instead; the character stays for screen
-// readers and for copy and paste.
+// readers and for copy and paste. The spaces around it are real (so a copy reads "0.250 → 0.119"), narrowed in site.css.
 import { Icon } from 'astro-icon/components';
 interface Props { text: string }
 const parts = Astro.props.text.split(' → ');
 ---
-{parts.map((p, i) => <>{i > 0 && <span class="fig-arrow"><Icon aria-hidden="true" name="lucide:arrow-right" /><span class="sr"> → </span></span>}{p}</>)}
+{parts.map((p, i) => <>{i > 0 && <span class="fig-arrow">{' '}<Icon aria-hidden="true" name="lucide:arrow-right" /><span class="sr">→</span>{' '}</span>}{p}</>)}
