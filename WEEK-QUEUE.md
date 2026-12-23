@@ -44,3 +44,4 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 ## Log
 
 (newest last: date and time UTC, session kind, what was done, commits, what is next)
+- 2026-12-23 22:10 UTC: access check, a scheduled session can clone and push.
