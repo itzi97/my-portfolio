@@ -4,12 +4,17 @@ import '../styles/site.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { SITE_TITLE, SITE_AUTHOR, GITHUB_URL, LINKEDIN_URL } from '../consts';
+import { existsSync } from 'node:fs';
 import { useT, counterpart } from '../i18n';
 
 interface Props { title: string; description: string; current?: string; image?: string }
 const { title: titleEn, description: descriptionEn, current, image = '/og.png' } = Astro.props;
 const { lang, t } = useT(Astro);
 const title = t(titleEn), description = t(descriptionEn);
+// Spanish pages show the Spanish link preview picture when there is one: public/og-es.png for og.png, og-es-<name>.png for og-<name>.png
+// (drawn by scripts/draw-og-es.mjs). Without one, the English picture is used.
+const imageEs = image.replace(/^\/og/, '/og-es');
+const preview = lang === 'es' && imageEs !== image && existsSync(`public${imageEs}`) ? imageEs : image;
 const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 // The same page in the other language, when there is one: named to search engines, and offered in the header.
 const other = counterpart(Astro.url);
@@ -44,7 +49,7 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 		<meta property="og:url" content={canonical} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, Astro.site)} />
+		<meta property="og:image" content={new URL(preview, Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>
