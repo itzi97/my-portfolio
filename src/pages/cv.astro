@@ -7,7 +7,7 @@ import Ph from '../components/site/Ph.astro';
 import Chip from '../components/site/Chip.astro';
 import { EXPERIENCE, EDUCATION, SKILLS } from '../data/cv';
 import { WORK } from '../data/work';
-import { EMAIL } from '../consts';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../consts';
 import FigText from '../components/site/FigText.astro';
 import { useT } from '../i18n';
 const { lang, t, name: show, L, num } = useT(Astro);
@@ -23,6 +23,8 @@ const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.co
 			<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Workflow and data modernisation</Ph></span>
 			<span><Icon aria-hidden="true" name="lucide:map-pin" />{t('Madrid, Spain')}</span>
 		</div>
+		{/* On paper only, where the buttons are gone: where to write, and the addresses a printed link cannot carry. */}
+		<p class="only-print contact-print">{[EMAIL, new URL(L('/'), Astro.site).host + (lang === 'es' ? '/es' : ''), ...[GITHUB_URL, LINKEDIN_URL].map((u) => u.replace(/^https:\/\/(www\.)?/, ''))].join(' · ')}</p>
 		<div class="cta">
 			{pdfs.map((p, i) => <a class:list={['btn', { primary: i === 0 }]} href={p.href} hreflang={p.code === lang ? undefined : p.code}><Icon aria-hidden="true" name="lucide:download" /><span>PDF, <span lang={p.code === lang ? undefined : p.code}>{p.name}</span></span></a>)}
 			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{t('Email me')}</a>
@@ -97,7 +99,7 @@ const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.co
 			{WORK.map((w) => (
 				<a class="cvp-row" href={L(`/work/${w.slug}`)}>
 					<span class="val"><FigText text={w.value} /></span>
-					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span></span>
+					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span><span class="only-print">{new URL(L(`/work/${w.slug}`), Astro.site).href.replace(/^https:\/\//, '')}</span></span>
 					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>
 			))}

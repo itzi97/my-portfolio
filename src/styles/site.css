@@ -560,6 +560,49 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	/* Lines, ticks and bars are drawn as backgrounds, which browsers drop when printing by default: keep these. */
 	.steps, .stop, .pipe, .fork, .vstep, .ticks, .tally, .pairs, .key, .scale, .cvi, .prog, .hb-row, .ba-row, .dot, .sdot, .sw i, .btn.primary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+/* /cv on paper: a compact CV on A4. The page is recognised by its at-a-glance strip (.glance), so no other page changes.
+   No header, footer or buttons; a contact line and the projects' addresses appear instead (.only-print, in cv.astro);
+   sizes are in points; a paragraph, a row or a figure strip is never split across two sheets, and a heading stays with what follows it. */
+.only-print { display: none; }
+@page cv { size: A4; margin: 12mm 13mm; }
+@media print {
+	.wrap:has(.glance) { page: cv; max-width: none; padding: 0; font-size: 9pt; line-height: 1.4; }
+	.wrap:has(.glance) :is(.hdr, .ftr, .cta, .top .lbl, .rail a, .cvp-row .go, .more) { display: none; }
+	.wrap:has(.glance) .only-print { display: block; }
+	.wrap:has(.glance) :is(.cvi .body > p, .thesis, .row, .cvp-row, .lang, .glance, .edu-stats, .courses, .pts li, .chips, #projects, #languages) { break-inside: avoid; }
+	.wrap:has(.glance) :is(.rail, h3, .org) { break-after: avoid; }
+	.wrap:has(.glance) .top { padding: 0; } .wrap:has(.glance) .top h1 { margin-top: 0; font-size: 21pt; }
+	.wrap:has(.glance) .facts { margin-top: 3pt; gap: 2pt 14pt; font-size: 10.5pt; } .wrap:has(.glance) .facts svg { width: 11pt; height: 11pt; }
+	.wrap:has(.glance) .contact-print { margin-top: 3pt; font-size: 8.5pt; color: var(--muted); }
+	.wrap:has(.glance) .lbl { font-size: 6.5pt; } .wrap:has(.glance) .lbl svg { width: 8pt; height: 8pt; }
+	.glance { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8pt; border-bottom: 0; }
+	.glance .g, .glance .g:nth-child(odd) { padding: 5pt 4pt 5pt 8pt; border-left: 1px solid var(--rule); border-top: 0; } .glance .g:first-child { padding-left: 0; border-left: 0; }
+	.glance .n { margin-top: 2pt; font-size: 10.5pt; } .glance .n small { font-size: 8pt; } .glance .d { margin-top: 1pt; font-size: 7.5pt; }
+	.wrap:has(.glance) .band { display: block; padding: 7pt 0 0; margin-top: 8pt; }
+	.wrap:has(.glance) .rail { padding: 0 0 5pt; font-size: 7pt; }
+	.wrap:has(.glance) .cvi { --when: 98pt; grid-template-columns: var(--when) 15pt minmax(0, 1fr); gap: 0 8pt; padding-bottom: 7pt; }
+	.wrap:has(.glance) .cvi:last-child { padding-bottom: 0; }
+	.wrap:has(.glance) .cvi:not(:last-child)::before { left: calc(var(--when) + 8pt + 7.5pt - 0.5px); top: 15pt; width: 1px; }
+	.wrap:has(.glance) .cvi .when { grid-column: auto; grid-row: auto; display: grid; gap: 1pt; padding-top: 2pt; font-size: 7pt; } .wrap:has(.glance) .cvi .when svg { width: 7pt; height: 7pt; } .wrap:has(.glance) .cvi .when span { gap: 3pt; }
+	.wrap:has(.glance) .cvi .node { grid-column: auto; grid-row: auto; width: 15pt; height: 15pt; border-width: 1px; } .wrap:has(.glance) .cvi .node svg { width: 8pt; height: 8pt; }
+	.wrap:has(.glance) .cvi .body { grid-column: auto; padding-top: 0; }
+	.wrap:has(.glance) .cvi h3 { font-size: 10.5pt; } .wrap:has(.glance) .cvi .org { margin-top: 0; }
+	.wrap:has(.glance) .cvi p { margin-top: 2pt; max-width: none; font-size: 9pt; }
+	.wrap:has(.glance) .cvi .pts { margin-top: 3pt; gap: 2pt; max-width: none; font-size: 8.5pt; } .wrap:has(.glance) :is(.pts li, .cvi .thesis) { grid-template-columns: 10pt minmax(0, 1fr); gap: 0 5pt; } .wrap:has(.glance) :is(.pts, .thesis) svg { width: 9pt; height: 9pt; margin-top: 1.5pt; }
+	.wrap:has(.glance) .cvi .thesis { margin-top: 4pt; max-width: none; font-size: 8.5pt; }
+	.wrap:has(.glance) .chips { gap: 2pt 3pt; } .wrap:has(.glance) .chips li { font-size: 7.5pt; padding: 0.5pt 4pt; } .wrap:has(.glance) .chips li svg { width: 7.5pt; height: 7.5pt; margin-right: 3pt; vertical-align: -1pt; } .wrap:has(.glance) .cvi .chips.mini { margin-top: 4pt; }
+	.wrap:has(.glance) .edu-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; margin-top: 4pt; }
+	.wrap:has(.glance) .edu-stats > div, .wrap:has(.glance) .edu-stats > div:nth-child(odd) { padding: 4pt 6pt; border-left: 1px solid var(--rule); border-top: 0; } .wrap:has(.glance) .edu-stats > div:first-child { padding-left: 0; border-left: 0; }
+	.wrap:has(.glance) .edu-stats dt { font-size: 10.5pt; } .wrap:has(.glance) .edu-stats dt small { font-size: 7.5pt; } .wrap:has(.glance) .edu-stats dd { margin-top: 1pt; font-size: 7.5pt; line-height: 1.3; }
+	.wrap:has(.glance) .courses { gap: 3pt; margin-top: 5pt; } .wrap:has(.glance) .courses > div { grid-template-columns: 62pt minmax(0, 1fr); gap: 0 6pt; } .wrap:has(.glance) .courses .chips.mini { margin-top: 0; }
+	.wrap:has(.glance) .cvp-row { grid-template-columns: calc(98pt + 23pt) minmax(0, 1fr); gap: 0 8pt; padding: 3pt 0; } .wrap:has(.glance) .cvp-row:first-child { padding-top: 0; }
+	.wrap:has(.glance) .cvp-row .ti { font-size: 9.5pt; } .wrap:has(.glance) .cvp-row .val { font-size: 7.5pt; } .wrap:has(.glance) .cvp-row .de { font-size: 8.5pt; }
+	.wrap:has(.glance) .cvp-row .only-print { font-family: var(--mono); font-size: 7pt; color: var(--muted); }
+	.wrap:has(.glance) .row { grid-template-columns: calc(98pt + 23pt) minmax(0, 1fr) !important; gap: 0 8pt; padding: 3.5pt 0; } .wrap:has(.glance) .row:first-child { padding-top: 0; } .wrap:has(.glance) .row:last-child { padding-bottom: 0; }
+	.wrap:has(.glance) .rows .k:has(svg) { grid-template-columns: 9pt minmax(0, 1fr); gap: 0 5pt; } .wrap:has(.glance) .rows .k svg { width: 9pt; height: 9pt; margin-top: 2pt; }
+	.wrap:has(.glance) .lang { grid-template-columns: calc(98pt + 23pt - 12pt) 110pt minmax(0, 1fr); gap: 0 12pt; padding: 3pt 0; } .wrap:has(.glance) .lang.head { padding: 0 0 2pt; } .wrap:has(.glance) .lang:last-child { padding-bottom: 0; }
+	.wrap:has(.glance) .lang b { font-size: 9.5pt; } .wrap:has(.glance) .lang .ev { font-size: 8pt; } .wrap:has(.glance) .scale i { height: 5pt; } .wrap:has(.glance) .lang.head .scale i { height: auto; font-size: 6.5pt; }
+}
 /* Windows high contrast removes background colours, which is how the charts are drawn: keep them */
 @media (forced-colors: active) {
 	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart rect, .node, .sdot, .prog, .prog i { forced-color-adjust: none; }
