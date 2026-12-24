@@ -44,7 +44,7 @@ export const ES: Record<string, string> = {
 	'I help businesses move old workflows onto modern data systems, and I’m <em>careful</em> with their data.': 'Ayudo a las empresas a pasar sus flujos de trabajo antiguos a sistemas de datos modernos, y soy <em>cuidadosa</em> con sus datos.',
 	'See my work': 'Ver mi trabajo',
 	'My CV': 'Mi CV',
-	'Running every day': 'En marcha',
+	'Running every day': 'En marcha cada día',
 	'A data system I built': 'Mi sistema de datos',
 	// the first cell of the home page: three short lines, so the word order differs from the English (label, figure, where and when)
 	'Experience [home cell]': 'Prácticas',
