@@ -72,7 +72,9 @@ export function useT(astro: { url: URL }) {
 	/** A figure as the language writes it. Spanish takes a decimal comma and no comma between thousands (0,119; 8693; 10 000),
 	 *  as Itziar's own Spanish CV does. Only for text that is a figure: version numbers and times are left alone. */
 	const num = (s: string | number): string => (lang === 'en' ? String(s) : esFigure(String(s)));
-	/** A date as the language writes it: 24 Dec 2026, 24 dic 2026. */
-	const date = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', opts);
+	/** A date as the language writes it: 24 Dec 2026, 24 dic. 2026 (the short Spanish month takes its full stop, as everywhere else on the Spanish pages). */
+	const date = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => (lang === 'es'
+		? d.toLocaleDateString('es-ES', opts).replace(/ (ene|feb|mar|abr|may|jun|jul|ago|sept?|oct|nov|dic) /, ' $1. ')
+		: d.toLocaleDateString('en-GB', opts));
 	return { lang, t, name, L, date, num };
 }

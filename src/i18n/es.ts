@@ -416,7 +416,7 @@ export const ES: Record<string, string> = {
 	'What AI did on this site, what Itziar did, and the exceptions.': 'Qué hizo la IA en esta web, qué hizo Itziar y las excepciones.',
 	'What AI did here, and what I did': 'Qué hizo aquí la IA y qué hice yo',
 	'I decide, AI helps. Here are the specifics, unfinished parts included.': 'Yo decido, la IA ayuda. Aquí está el detalle, incluidas las partes sin terminar.',
-	'Last updated 23 Dec 2026': 'Última actualización: 23 dic 2026',
+	'Last updated 23 Dec 2026': 'Última actualización: 23 dic. 2026',
 	'Who did what': 'Quién hizo qué',
 	'Activity': 'Actividad',
 	'What AI did': 'Qué hizo la IA',

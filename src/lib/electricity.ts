@@ -51,7 +51,7 @@ export async function loadElectricity(): Promise<Electricity> {
 // Month names for the two languages of the site. `lang` is 'en' unless a Spanish page asks.
 const MONTHS: Record<string, string[]> = {
 	en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-	es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+	es: ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sep.', 'oct.', 'nov.', 'dic.'], // with the full stop, as her Spanish CV writes them
 };
 export function dayLong(iso: string, lang = 'en') { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; }
 export function dayShort(iso: string, lang = 'en') { const [, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]}`; }
