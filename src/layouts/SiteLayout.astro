@@ -14,7 +14,8 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 // The same page in the other language, when there is one: named to search engines, and offered in the header.
 const other = counterpart(Astro.url);
 const otherLang = lang === 'es' ? 'en' : 'es';
-const abs = (p: string) => new URL(p, Astro.site);
+// Addresses named to search engines end in a slash, as the canonical address of every page does.
+const abs = (p: string) => new URL(p.endsWith('/') ? p : `${p}/`, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Structured data so search engines can tie the site, GitHub and LinkedIn to one person
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itziar Morales Rodríguez', url: Astro.site?.toString(), address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' }, sameAs: [GITHUB_URL, LINKEDIN_URL] };
