@@ -14,7 +14,7 @@ const NAV = [['Work', '/work'], ['How I work', '/how-i-work'], ['Your data', '/y
 	<a class="brand" href={L('/')}>Itziar Morales</a>
 	<div class="tools">
 		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon aria-hidden="true" name="lucide:menu" class="i-menu" /><Icon aria-hidden="true" name="lucide:x" class="i-x" />{t('Menu')}</button>
-		<a class="tool-btn lang-sw" href={other.href} hreflang={to.code} lang={to.code} aria-label={to.name} title={to.name}>{to.short}</a>
+		<a class="tool-btn lang-sw" href={other.href} hreflang={to.code} lang={to.code} title={to.name}>{to.short}<span class="sr">: {to.name}</span></a>
 		<button class="tool-btn theme-btn" type="button" aria-label={t('Dark theme')} aria-pressed="false"><Icon aria-hidden="true" name="lucide:moon" class="i-moon" /><Icon aria-hidden="true" name="lucide:sun" class="i-sun" /></button>
 	</div>
 	<nav id="site-nav" aria-label={t('Main')}>
