@@ -20,10 +20,10 @@ Keep entries short and factual: what was done, in which commit, what is left. No
       leads to the notes.
 
 ### B. A case page for the internship work (kept unpublished)
-- [ ] B1. `src/pages/work/_workflow-migration.astro` (the underscore keeps it out of the build), in the same five-stop form
+- [x] B1. `src/pages/work/_workflow-migration.astro` (the underscore keeps it out of the build), in the same five-stop form
       as the other project pages, built only from what `src/data/cv.ts` already says about that role and the thesis line.
-- [ ] B2. A matching entry in `src/data/work.ts` marked `pending`, and a thumbnail, so publishing later is one rename.
-- [ ] B3. A list, in the page's own TODO comments, of exactly what is missing for it to be convincing (before and after
+- [x] B2. A matching entry in `src/data/work.ts` marked `pending`, and a thumbnail, so publishing later is one rename.
+- [x] B3. A list, in the page's own TODO comments, of exactly what is missing for it to be convincing (before and after
       numbers, a schema diagram, whether it went live).
 
 ### C. Spanish version
@@ -47,3 +47,4 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 - 2026-12-23 22:10 UTC: access check, a scheduled session can clone and push.
 - 2026-12-24 01:11 UTC: work session. A1 `c449d65` (0.192 simple-rule baseline beside the headline figure on the project page, work data and Other work; the preview image still shows 0.250 → 0.119 and was not redrawn), A2 `2797d95`, A5 `121110b`. Next: A3, A4, then B.
 - 2026-12-24 01:13 UTC: work session. A3 `ad2a65c` (home without the contact-form block; revert this one commit to bring it back), A4 `023470e` (role line “Data engineering” as a draft; first screen measured 799/800, 719/720, 792/800), A1 wording follow-up `6bf7036`. Next: B.
+- 2026-12-24 01:16 UTC: work session. B1–B3 `4ffab8b`: parked case page, `pending` entry (last in the list), thumbnail kind `sheets`, nine TODO points at the top of the page. Looked at rendered under a temporary name, then parked again; the build still has 19 pages. Next: C1.
