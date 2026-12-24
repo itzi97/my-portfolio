@@ -46,7 +46,8 @@ const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 
 			<div class="tally" role="img" aria-label="20 comparisons: 8 better, 7 a tie, 5 worse">
 				{TALLY.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}
 			</div>
-			<p class="body"><Ph>Compared fold by fold. People travelling together stay on one side of each split.</Ph></p>
+			<p class="body"><Ph>The 23 scores come from the results table. The 20 comparisons count something else: each change, compared fold by fold before it was kept. People travelling together stay on one side of each split.</Ph></p>
+			{/* TODO(Itziar): confirm how the 20 comparisons map onto the 23 scored models (for example, whether every comparison is between two rows of the results table) */}
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
 			<ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>A score on the data I trained with, split five ways</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>A leaderboard score</Ph></span></li></ul>
