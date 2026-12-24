@@ -61,6 +61,25 @@ npm install
 npm run dev
 ```
 
+## Checking the promises
+
+```bash
+npm run check
+```
+
+Builds the site, serves `dist/` with the headers from `public/_headers`, opens every built page (both languages) in Chromium and fails if any of these is not true:
+
+- the build log names no sentence without Spanish;
+- no sideways overflow at any width from 320 to 1500 (every 20 px; `--step=10` for finer);
+- no console error with the Content-Security-Policy applied (an inline script or an outside file would be one);
+- no request to another host before a click;
+- no cookies;
+- nothing stored in the browser but `theme`, before and after the theme button is pressed;
+- nothing changes size or position when an element with a hover style is hovered;
+- on the home page, the `.cells` row ends inside 1280x800, 1280x720 and 720x800.
+
+It takes about a minute. `--no-build` checks the `dist/` already there (and skips the Spanish check, which reads the build log); `--only=/cv/,/es/cv/` checks some pages. It needs Playwright with Chromium, which is deliberately not a dependency of the site: `npm i -g playwright && npx playwright install chromium` once. It is a plain script (`scripts/check.mjs`) and is not run by any workflow.
+
 ## Licence
 
 Code is MIT. Content (writing, CV) is all rights reserved.
