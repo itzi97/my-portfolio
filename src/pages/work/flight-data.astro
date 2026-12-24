@@ -5,6 +5,8 @@ import ProjectTop from '../../components/site/ProjectTop.astro';
 import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
+import { useT } from '../../i18n';
+const { lang, t, L } = useT(Astro);
 
 // Three of the six questions, with both saved outputs. The two ways are Spark's DataFrame API and plain SQL.
 const TWICE = [
@@ -24,7 +26,7 @@ const ASK = ['lucide:search', 'One place to ask', 'Spark SQL'];
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Same question, two ways.">
 			<div class="two">
-				<div class="h"><span>Question</span><span class="m">Code</span><span class="m">SQL</span><span></span></div>
+				<div class="h"><span>{t('Question')}</span><span class="m">{t('Code')}</span><span class="m">SQL</span><span></span></div>
 				{TWICE.map((r) => <div><span><Ph>{r.q}</Ph></span><span class="m">{r.a}</span><span class="m">{r.b}</span><Icon aria-hidden="true" name="lucide:equal" /></div>)}
 			</div>
 		</Stop>
@@ -37,12 +39,12 @@ const ASK = ['lucide:search', 'One place to ask', 'Spark SQL'];
 			<div class="mono-note"><Ph>6 containers: one Spark master, two workers, three stores</Ph></div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Done by hand, every time.">
-			<div class="pairs" role="img" aria-label="Six questions, each answered twice" data-reveal>{Array.from({ length: 6 }, () => <span><span class="tick"></span><span class="tick"></span></span>)}</div>
+			<div class="pairs" role="img" aria-label={t('Six questions, each answered twice')} data-reveal>{Array.from({ length: 6 }, () => <span><span class="tick"></span><span class="tick"></span></span>)}</div>
 			<p class="body"><Ph>Six questions, each answered twice. Every write read back. No automated tests.</Ph></p>
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>The code and the SQL ask the same question</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>The data is right</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>A production setup</Ph></span></li></ul></Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href={L('/ai-use')}><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="flight-data" />

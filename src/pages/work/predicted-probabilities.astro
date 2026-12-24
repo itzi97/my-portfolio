@@ -5,6 +5,8 @@ import ProjectTop from '../../components/site/ProjectTop.astro';
 import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
+import { useT } from '../../i18n';
+const { lang, t, L } = useT(Astro);
 
 // Cross-validated Brier scores as saved in the notebook's results table (mean of 5 folds; lower is better).
 const MODELS = [
@@ -32,18 +34,18 @@ const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 
 						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{m.v.toFixed(4)}</span></div>
 					))}
 				</div>
-				<div class="axis-note">Brier score, mean of 5 folds · outlined bars are baselines</div>
+				<div class="axis-note">{t('Brier score, mean of 5 folds · outlined bars are baselines')}</div>
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="A course competition, fictional passengers.">
 			<div class="stats">
 				<div class="stat"><b>8,693</b><span><Ph>rows to learn from</Ph></span></div>
 				<div class="stat"><b>4,277</b><span><Ph>rows to predict</Ph></span></div>
-				<div class="stat"><b>24.0%</b><span><Ph>of training rows had a gap</Ph></span><div class="prog" role="img" aria-label="24.0% of training rows"><i style="width:24%"></i></div></div>
+				<div class="stat"><b>24.0%</b><span><Ph>of training rows had a gap</Ph></span><div class="prog" role="img" aria-label={t('24.0% of training rows')}><i style="width:24%"></i></div></div>
 			</div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="No change kept on a hunch.">
-			<div class="tally" role="img" aria-label="20 comparisons: 8 better, 7 a tie, 5 worse">
+			<div class="tally" role="img" aria-label={t('20 comparisons: 8 better, 7 a tie, 5 worse')}>
 				{TALLY.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}
 			</div>
 			<p class="body"><Ph>The 23 scores come from the results table. The 20 comparisons count something else: each change, compared fold by fold before it was kept. People travelling together stay on one side of each split.</Ph></p>
@@ -54,7 +56,7 @@ const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 
 			{/* TODO(Itziar): anything else this number can’t tell you */}
 		</Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href={L('/ai-use')}><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="predicted-probabilities" />
