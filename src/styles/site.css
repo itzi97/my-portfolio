@@ -317,10 +317,10 @@ ul.plain { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 6p
 /* CV */
 /* at a glance: four figures in divided columns, the same idiom as the home page's cells */
 .glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 28px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.glance .g { padding: 16px 16px 16px 20px; border-left: 1px solid var(--rule); min-width: 0; } .glance .g:first-child { padding-left: 0; border-left: 0; }
+.glance .g { padding: 16px 4px 16px 20px; border-left: 1px solid var(--rule); min-width: 0; } .glance .g:first-child { padding-left: 0; border-left: 0; }
 .glance .lbl { display: flex; align-items: center; gap: 8px; }
 .glance .n { margin-top: 6px; font-weight: 600; font-size: 19.5px; line-height: 1.2; letter-spacing: -0.01em; } .glance .n small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 2px; }
-.glance .d { margin-top: 2px; font-size: 14.5px; color: var(--muted); }
+.glance .d { padding-right: 8px; margin-top: 2px; font-size: 14.5px; color: var(--muted); }
 /* entries: a date column, then a node on a line, then the entry. Ongoing entries have an accent node. */
 .cvi { --when: 176px; position: relative; display: grid; grid-template-columns: var(--when) 40px minmax(0, 1fr); gap: 0 22px; padding-bottom: 34px; }
 .cvi:last-child { padding-bottom: 0; }
