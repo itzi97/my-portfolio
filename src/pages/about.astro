@@ -6,6 +6,8 @@ import Languages from '../components/site/Languages.astro';
 import Ph from '../components/site/Ph.astro';
 import { HISTORY } from '../data/cv';
 import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
+import { useT } from '../i18n';
+const { t, name: show, L } = useT(Astro);
 
 // Each line's icon matches the CV and home page where they show the same thing (globe: client work, presentation: the class,
 // graduation-cap: the degree, book-open: courses, languages: languages, gamepad-2: the game; utility-pole: the electricity
@@ -30,29 +32,29 @@ const OUTSIDE = [
 	<PageTop label="About" title="I’m Itziar. I help businesses move old workflows onto modern data systems.">
 		<p class="lead" slot="lead"><Ph>I’m a final-year software engineering student in Madrid. I like turning processes that live in spreadsheets and email into systems people can rely on: rules written down, data looked after.</Ph></p>
 		<div class="cta">
-			<a class="btn primary" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
-			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />Email me</a>
+			<a class="btn primary" href={L('/cv')}><Icon aria-hidden="true" name="lucide:file-user" />{t('My CV')}</a>
+			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{t('Email me')}</a>
 		</div>
 	</PageTop>
 
 	<section class="band" id="history">
-		<div class="rail"><h2><b aria-hidden="true">01</b>Short history</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('Short history')}</h2></div>
 		<ol class="pipe hist" style="--title-h: 2.6em" data-reveal>
 			{HISTORY.map((h) => (
-				<li class="pp"><div class="node"><Icon aria-hidden="true" name={h.icon} /></div><div class="tx"><span class="yr">{h.when}</span><b>{h.what}</b><span><Ph>{h.line}</Ph></span></div></li>
+				<li class="pp"><div class="node"><Icon aria-hidden="true" name={h.icon} /></div><div class="tx"><span class="yr">{show(h.when)}</span><b>{h.what}</b><span><Ph>{h.line}</Ph></span></div></li>
 			))}
 		</ol>
 	</section>
 
 	<section class="band" id="now">
-		<div class="rail"><h2><b aria-hidden="true">02</b>Now</h2><small><Icon aria-hidden="true" name="lucide:clock" />Dec 2026</small></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>{t('Now')}</h2><small><Icon aria-hidden="true" name="lucide:clock" />{t('Dec 2026')}</small></div>
 		<div>
 			<div class="cols3 ai3">
 				{NOW.map((c, i) => (
 					<div class="reveal" style={`--i:${i}`}>
 						<Icon aria-hidden="true" name={c.icon} /><b><Ph>{c.title}</Ph></b>
 						<ul class="plain pts">{c.lines.map(([icon, l, chips]) => <li><Icon aria-hidden="true" name={icon} /><span><Ph>{l}</Ph>{chips && <ul class="chips mini now-chips">{chips.map((t) => <li><Ph>{t}</Ph></li>)}</ul>}</span></li>)}</ul>
-						{c.href && <a class="more" href={c.href}><Ph>{c.to}</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
+						{c.href && <a class="more" href={L(c.href)}><Ph>{c.to}</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
 					</div>
 				))}
 			</div>
@@ -61,27 +63,27 @@ const OUTSIDE = [
 	</section>
 
 	<section class="band" id="languages">
-		<div class="rail"><h2><b aria-hidden="true">03</b>Languages</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>{t('Languages')}</h2></div>
 		<Languages />
 	</section>
 
 	<section class="band" id="outside">
-		<div class="rail"><h2><b aria-hidden="true">04</b>Outside work</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>{t('Outside work')}</h2></div>
 		<div class="cols4x">
 			{OUTSIDE.map((o, i) => o.href
-				? <a class="pr reveal" style={`--i:${i}`} href={o.href}><Icon aria-hidden="true" name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span><span class="more"><Ph>See it</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></span></a>
+				? <a class="pr reveal" style={`--i:${i}`} href={L(o.href)}><Icon aria-hidden="true" name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span><span class="more"><Ph>See it</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></span></a>
 				: <div class="pr reveal" style={`--i:${i}`}><Icon aria-hidden="true" name={o.icon} /><span class="ti"><Ph>{o.title}</Ph></span><span class="de"><Ph>{o.line}</Ph></span></div>)}
 		</div>
 	</section>
 
 	<section class="band" id="contact">
-		<div class="rail"><h2><b aria-hidden="true">05</b>Say hello</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">05</b>{t('Say hello')}</h2></div>
 		<div>
 			<p class="lead-line"><Ph>Email works best.</Ph></p>{/* TODO(Itziar): what you’re glad to hear about, and how fast you usually answer */}
 			<div class="cta">
 				<a class="btn primary" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
-				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
-				<a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
+				<a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>
+				<a class="btn" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>
 			</div>
 		</div>
 	</section>

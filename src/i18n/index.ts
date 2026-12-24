@@ -49,6 +49,8 @@ export function useT(astro: { url: URL }) {
 		const out = place && lang === 'es' && TABLE.has(norm(`${s} [${place}]`)) ? TABLE.get(norm(`${s} [${place}]`))! : look(s);
 		return vars ? out.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : out;
 	};
+	/** For names that are usually the same in both languages (tools, courses): Spanish when es.ts has it, the name otherwise, with no note in the log. */
+	const name = (s: string): string => (lang === 'es' ? TABLE.get(norm(s)) ?? s : s);
 	/** A link inside the site: the Spanish page when there is one, the English page otherwise. */
 	const L = (href: string): string => {
 		if (lang === 'en' || !href.startsWith('/')) return href;
@@ -59,5 +61,5 @@ export function useT(astro: { url: URL }) {
 	};
 	/** A date as the language writes it: 24 Dec 2026, 24 dic 2026. */
 	const date = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', opts);
-	return { lang, t, L, date };
+	return { lang, t, name, L, date };
 }
