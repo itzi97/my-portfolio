@@ -354,7 +354,7 @@ export const ES: Record<string, string> = {
 	'No cookies, no analytics, nothing loaded from elsewhere. Every page carries that last rule, so the browser enforces it. The one exception is a small game, and only once you ask for it.': 'Sin cookies, sin analítica, nada cargado desde otro sitio. Cada página lleva esa última regla, así que el navegador la hace cumplir. La única excepción es un juego pequeño, y solo cuando tú lo pides.',
 	'One check is never enough': 'Un solo control nunca basta',
 	'I’d rather have five small checks than one I hope will hold.': 'Prefiero cinco controles pequeños a uno solo que ojalá aguante.',
-	'The website keeps no copy of a message. It’s a mock-up, not yet reviewed.': 'La web no guarda copia de ningún mensaje. Es una maqueta, aún sin revisar.',
+	'On a contact form I’m building. The website keeps no copy of a message. It’s a mock-up, not yet reviewed.': 'En un formulario de contacto que estoy construyendo. La web no guarda copia de ningún mensaje. Es una maqueta, aún sin revisar.',
 	'safeguards per message': 'protecciones por mensaje',
 	'It’s fast and often right. I still choose what stays.': 'Es rápida y acierta a menudo. Aun así, yo elijo qué se queda.',
 	'One page splits what AI did here from what I did, unfinished parts included.': 'Una página separa lo que hizo aquí la IA de lo que hice yo, incluidas las partes sin terminar.',
