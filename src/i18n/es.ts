@@ -25,7 +25,7 @@ export const ES: Record<string, string> = {
 	'Notes': 'Notas',
 	'Code: MIT': 'Código: MIT',
 	'Text: all rights reserved': 'Texto: derechos reservados',
-	'Source': 'Fuente',
+	'Source': 'Código fuente',
 	'Updated': 'Actualizado:',
 	'All work': 'Todo el trabajo',
 	'Madrid, Spain': 'Madrid, España',
