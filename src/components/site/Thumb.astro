@@ -1,13 +1,14 @@
 ---
 // Small pictures for the work rows. Each one draws the project's own figure; nothing here is decoration.
 import { loadElectricity } from '../../lib/electricity';
-interface Props { kind: 'checks' | 'error' | 'services' | 'stores' }
+interface Props { kind: 'checks' | 'error' | 'services' | 'stores' | 'sheets' }
 const { kind } = Astro.props;
 // the electricity tests: one square per test of the latest run, filled when it passed (the same counts as the Spain page)
 const { tests } = await loadElectricity();
 const error = [{ l: '0.250 same for everyone', v: 0.2501, c: 'n' }, { l: '0.192 one simple rule', v: 0.1922, c: 'n' }, { l: '0.119 my model', v: 0.119, c: 'a' }];
 const services = [{ l: '12 servers before', v: 12, c: 'n' }, { l: '0 after', v: 0, c: 'a' }];
-const rows = kind === 'error' ? error : services;
+const sheets = [{ l: '20+ spreadsheets before', v: 20, c: 'n' }, { l: '1 schema after', v: 1, c: 'a' }];
+const rows = kind === 'error' ? error : kind === 'sheets' ? sheets : services;
 const max = Math.max(...rows.map((r) => r.v));
 const rh = 100 / rows.length;
 ---
@@ -17,7 +18,7 @@ const rh = 100 / rows.length;
 		<text x="17" y="102">{tests.total} data tests, every morning</text>
 	</svg>
 )}
-{(kind === 'error' || kind === 'services') && (
+{(kind === 'error' || kind === 'services' || kind === 'sheets') && (
 	<svg class="thumb bars" viewBox="0 0 200 120" aria-hidden="true">
 		{rows.map((r, i) => (
 			<Fragment>

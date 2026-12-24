@@ -1,0 +1,73 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectTop from '../../components/site/ProjectTop.astro';
+import Stop from '../../components/site/Stop.astro';
+import OtherWork from '../../components/site/OtherWork.astro';
+import Ph from '../../components/site/Ph.astro';
+
+// A case page for the internship work. Parked: the underscore in the file name keeps it out of the build, and its entry
+// in src/data/work.ts is marked `pending`. To publish: rename the file without the underscore and remove `pending`.
+// Every fact here is taken from the internship entry and the thesis line in src/data/cv.ts. Nothing else is known to this page:
+// it describes the kind of process, what replaced it and what checked it, and names nothing inside the company.
+//
+// TODO(Itziar): what is missing for this page to be convincing. Each of these needs a fact only you have.
+//   1. Before and after numbers. The thesis is evaluated on four measures (time per process, data-quality issues found,
+//      manual steps removed, department feedback); none of their values is in this repository. Stop 01 should show them
+//      as before/after bars (the `.ba` block of the client page) once they exist and may be published.
+//   2. A diagram of the schema, or of its shape (how many tables, which kinds), with every internal name removed.
+//      Stop 02 has room for it under the five steps.
+//   3. Whether it went live. The CV says "the platform is currently being deployed"; the internship has since ended.
+//      Stop 04 repeats the CV's wording until you say what happened.
+//   4. What the go/no-go session decided, and how many people took part.
+//   5. Whether there are automated tests, and how many (the CV lists Testcontainers in the stack but states no tests).
+//   6. What "safe" means for the historical load (for example: runs in one transaction, can be repeated, is checked against totals).
+//   7. Whether MGA agrees to this page being public, and whether the page may name MGA at all.
+//   8. A link preview image (public/og-workflow-migration.png, drawn like the other three), then pass it as `image` below.
+//   9. When it is published: the /work headline and description say "Three projects", and its place in the list is yours to choose
+//      (it is last in src/data/work.ts for now).
+const COUNTS = [['20+', 'legacy spreadsheets replaced'], ['1', 'external database replaced'], ['10', 'iterations of the schema']];
+const PIPE = [
+	['lucide:table', 'Sources', 'more than 20 spreadsheets, one external database'],
+	['lucide:database', 'One schema', 'normalised, in PostgreSQL'],
+	['lucide:shield-check', 'Rules', 'written into the database'],
+	['lucide:history', 'History', 'loaded by a safe procedure'],
+	['lucide:trending-up', 'Forecast', 'fed by the cleaned data'],
+];
+const CHECKS = [
+	['lucide:lock', 'Constraints', 'a wrong row is refused'],
+	['lucide:zap', 'Triggers', 'the rules run on every change'],
+	['lucide:scale', 'Balance ledger', 'double entry'],
+	['lucide:users', 'Go/no-go session', 'with the team that uses it'],
+	['lucide:file-text', 'Diagrams', 'workflow documentation for non-technical users'],
+];
+---
+<SiteLayout title="More than 20 spreadsheets, moved into one database" description="A workflow moved from spreadsheets to a database during an internship: what replaced it and what checks it." current="Work">
+	<ProjectTop kind="Modernisation · internship at MGA" title="More than 20 spreadsheets, moved into one database" lead="The business rules went into the database, so the data stays consistent." tools={['PostgreSQL', 'Java 21/Spring Boot', 'Python', 'Power BI', 'Docker', 'Testcontainers', 'GitLab']} figLabel="Sources of truth" figure="20+ → 1" caption="more than 20 spreadsheets and one external database, replaced by a single schema." pending small />
+
+	<div class="trail" id="trail" data-reveal>
+		<Stop n={1} title="The number" sub="What was replaced, counted.">
+			<div class="stats">
+				{COUNTS.map(([n, label]) => <div class="stat"><b>{n}</b><span><Ph>{label}</Ph></span></div>)}
+			</div>
+			{/* TODO(Itziar): before and after numbers (time per process, data-quality issues found, manual steps removed), as before/after bars */}
+		</Stop>
+		<Stop n={2} title="Where it comes from" sub="An internship, Jul–Dec 2026.">
+			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span><Ph>{b}</Ph></span></div></li>)}</ol>
+			{/* TODO(Itziar): a diagram of the schema's shape, with internal names removed */}
+		</Stop>
+		<Stop n={3} title="What checks it" sub="The database, then the people.">
+			<ol class="pipe">{CHECKS.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span><Ph>{b}</Ph></span></div></li>)}</ol>
+			<p class="body"><Ph>The rules are enforced where the data lives, not in a document. I led the go/no-go session and wrote the documentation.</Ph></p>
+			{/* TODO(Itziar): what the session decided; whether there are automated tests, and how many */}
+		</Stop>
+		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
+			<ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>How much was replaced</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>How much time it saves. My thesis measures that</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>A finished rollout. The platform is currently being deployed</Ph></span></li></ul>
+			{/* TODO(Itziar): whether it went live, and anything else this number can’t tell you */}
+		</Stop>
+		<Stop n={5} title="Who decided" sub="A person signs it off.">
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+		</Stop>
+	</div>
+	<OtherWork current="workflow-migration" />
+</SiteLayout>
