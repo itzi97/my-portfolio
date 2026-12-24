@@ -12,6 +12,7 @@ const { lang, t, L } = useT(Astro);
 
 const { series, tests } = await loadElectricity();
 const last = series[series.length - 1];
+const WARN = 2; // of the data tests, the ones that warn without stopping the run
 const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:database', 'Stored', 'PostgreSQL'], ['lucide:funnel', 'Shaped', 'dbt models'], ['lucide:circle-check', 'Tested', `${tests.total} data tests`], ['lucide:file-text', 'Published', 'three JSON files']];
 ---
 <SiteLayout title="How much of Spain’s electricity is renewable each day?" description="A daily data pipeline on Spain's electricity, and everything behind its number." current="Work" image="/og-spain-electricity.png">
@@ -26,9 +27,10 @@ const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:data
 			<div class="mono-note"><Ph>scheduled every day for 07:17 UTC on GitHub Actions, which usually starts it some hours later</Ph></div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Before anyone sees it.">
-			<div class="ticks" role="img" aria-label={t('{n} data tests and 1 unit test', { n: tests.total })} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
-			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total} data tests</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
-			<p class="body"><Ph>A failure stops the run before anything is published. Two of the {tests.total} only warn.</Ph></p>
+			{/* One square per test: those that stop the run, then the two that only warn, then the unit test. Which test is which is not drawn; a failed one is shown hollow among the first. */}
+			<div class="ticks" role="img" aria-label={t('{n} data tests and 1 unit test', { n: tests.total })} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i < tests.total - tests.passed, soft: i >= tests.total - WARN }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
+			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total - WARN} stop the run if they fail</Ph></span><span><span class="tick soft"></span><Ph>{WARN} only warn</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
+			<p class="body"><Ph>A failure stops the run before anything is published.</Ph></p>
 			<div class="mono-note">{t('{a} of {b} passed on the last run', { a: tests.passed, b: tests.total })}</div>
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>What was generated in Spain</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>What was used</Ph></span></li><li><Icon aria-hidden="true" name="lucide:history" /><span><Ph>The latest days are provisional</Ph></span></li></ul><p class="note"><Ph>The publisher revises the latest days, and the pipeline picks the revisions up.</Ph></p></Stop>

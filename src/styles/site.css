@@ -223,7 +223,7 @@ a.pr:hover .ti { text-decoration: underline; text-decoration-thickness: 1px; tex
 .mono-note { margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
 .ticks { display: grid; grid-template-columns: repeat(14, 18px); gap: 6px; }
 .tick { width: 18px; height: 18px; border: 1.5px solid var(--accent); background: var(--accent); }
-.tick.unit { border-style: dashed; background: none; } .tick.failed { background: none; border-color: var(--text); }
+.tick.unit { border-style: dashed; background: none; } .tick.soft { background: var(--accent-soft); } /* soft: a test that warns without stopping the run */ .tick.failed { background: none; border-color: var(--text); }
 .stop p.body { margin-top: 14px; font-size: 16px; color: var(--muted); max-width: 520px; }
 .edge { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 17px; } .edge + .note { margin-top: 0; } /* stop 4 on every project page: what the number shows (check) and doesn't (x), then at most one short note */
 .who { display: flex; gap: 16px; align-items: flex-start; } .who svg { width: 30px; height: 30px; } .who b { display: block; font-size: 18px; } .who p { margin-top: 4px; color: var(--muted); max-width: 520px; } .who a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 15.5px; } .who a svg { width: 1.15em; height: 1.15em; }
@@ -407,6 +407,13 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .ba { display: grid; gap: 16px; } .ba-row { display: grid; grid-template-columns: 18em minmax(0, 1fr); gap: 0 18px; align-items: center; font-size: 15px; }
 .ba-row .pair { display: grid; gap: 5px; } .ba-row .ln2 { display: grid; grid-template-columns: minmax(0, 1fr) 10.5em; gap: 0 12px; align-items: center; font-family: var(--mono); font-size: 13px; }
 .ba-row .bar { height: 10px; background: var(--neutral); min-width: 2px; transform-origin: 0 50%; } .ba-row .after .bar { background: var(--accent); } .ba-row .after { color: var(--accent); }
+/* Predicted probabilities, stop 02: every row as one bar, to scale. The rows to learn from (the share with a gap in the accent), a break, the rows to predict (outlined). */
+.rowbar { display: flex; gap: 6px; height: 18px; margin-bottom: 18px; } .rowbar > i { display: block; flex-basis: 0; min-width: 0; background: var(--neutral); } .rowbar i i { display: block; height: 100%; }
+.rb-gap { background: var(--accent); } .rowbar > .rb-pred, .rb-k.rb-pred { background: none; box-shadow: inset 0 0 0 1.5px var(--neutral); }
+.stat span:has(> .rb-k) { position: relative; padding-left: 20px; } .rb-k { position: absolute; left: 0; top: 0.32em; width: 12px; height: 12px; background: var(--neutral); } .rb-k.rb-gap { background: var(--accent); }
+/* Flight data, stop 02: the containers the setup runs in, one square each, grouped by what they do */
+.boxes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 26px; margin-top: 20px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); } .boxes .lbl { flex-basis: 100%; }
+.bx { display: grid; gap: 6px; } .bx > span { display: flex; gap: 4px; } .bx i { display: block; width: 18px; height: 18px; border: 1.5px solid var(--text); }
 .pairs { display: flex; flex-wrap: wrap; gap: 8px 18px; } .pairs span { display: inline-flex; gap: 4px; }
 
 /* Motion. Sections animate when they come into view (.in is added by a few lines of script in SiteLayout).
@@ -558,7 +565,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	:root[data-theme='dark'] .only-dark { display: none; } :root[data-theme='dark'] .only-light { display: inline; }
 	:root[data-theme='dark'] .astro-code span { color: var(--shiki-light); }
 	/* Lines, ticks and bars are drawn as backgrounds, which browsers drop when printing by default: keep these. */
-	.steps, .stop, .pipe, .fork, .vstep, .ticks, .tally, .pairs, .key, .scale, .cvi, .prog, .hb-row, .ba-row, .dot, .sdot, .sw i, .btn.primary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.steps, .stop, .pipe, .fork, .vstep, .ticks, .tally, .pairs, .key, .scale, .cvi, .prog, .hb-row, .ba-row, .rowbar, .rb-k, .dot, .sdot, .sw i, .btn.primary { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 /* /cv on paper: a compact CV on A4. The page is recognised by its at-a-glance strip (.glance), so no other page changes.
    No header, footer or buttons; a contact line and the projects' addresses appear instead (.only-print, in cv.astro);
@@ -605,7 +612,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 }
 /* Windows high contrast removes background colours, which is how the charts are drawn: keep them */
 @media (forced-colors: active) {
-	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart rect, .node, .sdot, .prog, .prog i { forced-color-adjust: none; }
+	.bar, .scale i, .tick, .tabs label, .sw i, .contrib rect, .thumb rect, .chart rect, .rowbar i, .rb-k, .node, .sdot, .prog, .prog i { forced-color-adjust: none; }
 	/* connector lines are backgrounds, which forced colours erase: draw them in the text colour */
 	.step:not(:last-child)::after, .stop:not(:last-child)::before, .pp:not(:last-child)::after, .vstep:not(:last-child)::after, .cvi:not(:last-child)::before, .fork-lead, .fork-stub, .fork-src::after, .fork-stores > li::before, .fork-stores > li::after, .fork-ask::after { forced-color-adjust: none; background: CanvasText; }
 }

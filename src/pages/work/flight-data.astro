@@ -18,6 +18,8 @@ const TWICE = [
 // (The write-up gives each file its own store; the picture does not say which goes where.)
 const SOURCE = ['lucide:file-text', 'Four files', 'OpenFlights'];
 const STORES = [['lucide:cloud', 'Files', 'HDFS'], ['lucide:database', 'Tables', 'PostgreSQL'], ['lucide:layers', 'Documents', 'MongoDB']];
+// The six containers the setup runs in, one square each.
+const BOXES = [[1, 'Spark master'], [2, 'workers'], [3, 'stores']] as const;
 const ASK = ['lucide:search', 'One place to ask', 'Spark SQL'];
 ---
 <SiteLayout title="Three kinds of storage, one place to ask" description="Air-traffic data spread over three kinds of storage, queried as one, with every answer computed twice." current="Work" image="/og-flight-data.png">
@@ -36,7 +38,10 @@ const ASK = ['lucide:search', 'One place to ask', 'Spark SQL'];
 				<li><ul class="fork-stores">{STORES.map(([icon, a, b]) => <li><span class="fork-stub" aria-hidden="true"></span><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div><span class="fork-lead" aria-hidden="true"></span></li>)}</ul></li>
 				<li class="fork-ask"><div class="node"><Icon aria-hidden="true" name={ASK[0]} /></div><div class="tx"><b><Ph>{ASK[1]}</Ph></b><span>{ASK[2]}</span></div><span class="fork-lead" aria-hidden="true"></span></li>
 			</ol>
-			<div class="mono-note"><Ph>6 containers: one Spark master, two workers, three stores</Ph></div>
+			<div class="boxes" role="img" aria-label={t('6 containers: one Spark master, two workers, three stores')}>
+				<span class="lbl"><Ph>6 containers</Ph></span>
+				{BOXES.map(([n, label]) => <span class="bx"><span>{Array.from({ length: n }, () => <i></i>)}</span><Ph>{label}</Ph></span>)}
+			</div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Done by hand, every time.">
 			<div class="pairs" role="img" aria-label={t('Six questions, each answered twice')} data-reveal>{Array.from({ length: 6 }, () => <span><span class="tick"></span><span class="tick"></span></span>)}</div>
