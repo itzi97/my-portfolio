@@ -515,7 +515,7 @@ export const ES: Record<string, string> = {
 	'Terms': 'Términos',
 	'By': 'De',
 	'Tool symbols': 'Símbolos de herramientas',
-	'Build tools': 'Herramientas de construcción',
+	'Build tools': 'Herramientas de compilación',
 	'Art in the ski game': 'Arte del juego de esquí',
 	'Electricity data': 'Datos de electricidad',
 	'Air-traffic data': 'Datos de tráfico aéreo',
