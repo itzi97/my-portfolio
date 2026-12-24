@@ -16,13 +16,6 @@ const PRINCIPLES = [
 	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'It drafts and checks. I choose.', href: '/how-i-work#ai' },
 	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work#analysis' },
 ];
-const SAFEGUARDS = [
-	{ icon: 'lucide:pencil', title: 'Ask for less', line: 'Only what’s needed to reply.' },
-	{ icon: 'lucide:search', title: 'Check for bots', line: 'Hidden trap, robot test.' },
-	{ icon: 'lucide:funnel', title: 'Clean and limit', line: 'Odd characters out, lengths capped.' },
-	{ icon: 'lucide:circle-check', title: 'Confirm consent', line: 'Ticked on the form, rechecked on the server.' },
-	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'Emailed on. The website saves nothing.' },
-];
 const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['lucide:book-open', 'Always a course'], ['lucide:languages', 'Three languages']];
 ---
 <SiteLayout title={SITE_TITLE} description="Itziar Morales: moving businesses from old workflows to modern data systems. Madrid.">
@@ -78,21 +71,8 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 		</div>
 	</section>
 
-	<section class="band" id="data">
-		<div class="rail"><h2><b aria-hidden="true">03</b>Your data</h2><a href="/your-data">The full account <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
-		<div>
-			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A contact form I’m building has five, in this order.</Ph></span></p>
-			<ol class="steps" data-loop>
-				{SAFEGUARDS.map((s) => (
-					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
-				))}
-			</ol>
-			<p class="note"><Ph>A mock-up, not yet reviewed by anyone else.</Ph></p>
-		</div>
-	</section>
-
 	<section class="band" id="about">
-		<div class="rail"><h2><b aria-hidden="true">04</b>About</h2><a href="/about">More about me <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>About</h2><a href="/about">More about me <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon aria-hidden="true" name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
 	</section>
 </SiteLayout>
