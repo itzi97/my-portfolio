@@ -12,9 +12,9 @@ Keep entries short and factual: what was done, in which commit, what is left. No
       the comparison with the simple model as well (both numbers are already on the page), on the project page, the work
       index, the Other work block and its link preview image text if it repeats the figure. Do not change any score.
 - [x] A2. Predicted probabilities: say in one place how "nine of the 23 scores" relates to "20 comparisons".
-- [ ] A3. Home page: an alternative without the contact-form block (it stays on /your-data). Put this on its own commit and
+- [x] A3. Home page: an alternative without the contact-form block (it stays on /your-data). Put this on its own commit and
       name the commit in the log, so it is easy to keep or drop.
-- [ ] A4. First screen: add a recognisable role next to the specialisation line as a draft, in a way that still fits the
+- [x] A4. First screen: add a recognisable role next to the specialisation line as a draft, in a way that still fits the
       first screen at all three sizes. Own commit, named in the log.
 - [x] A5. /work: the rail link "Older write-ups" sits under "Projects" and reads like a label for them. Make it clear it
       leads to the notes.
@@ -46,3 +46,4 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 (newest last: date and time UTC, session kind, what was done, commits, what is next)
 - 2026-12-23 22:10 UTC: access check, a scheduled session can clone and push.
 - 2026-12-24 01:11 UTC: work session. A1 `c449d65` (0.192 simple-rule baseline beside the headline figure on the project page, work data and Other work; the preview image still shows 0.250 → 0.119 and was not redrawn), A2 `2797d95`, A5 `121110b`. Next: A3, A4, then B.
+- 2026-12-24 01:13 UTC: work session. A3 `ad2a65c` (home without the contact-form block; revert this one commit to bring it back), A4 `023470e` (role line “Data engineering” as a draft; first screen measured 799/800, 719/720, 792/800), A1 wording follow-up `6bf7036`. Next: B.
