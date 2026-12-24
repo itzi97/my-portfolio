@@ -6,7 +6,7 @@ import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
 import { useT } from '../../i18n';
-const { lang, t, L } = useT(Astro);
+const { lang, t, L, num } = useT(Astro);
 
 // Three of the six questions, with both saved outputs. The two ways are Spark's DataFrame API and plain SQL.
 const TWICE = [
@@ -27,7 +27,7 @@ const ASK = ['lucide:search', 'One place to ask', 'Spark SQL'];
 		<Stop n={1} title="The number" sub="Same question, two ways.">
 			<div class="two">
 				<div class="h"><span>{t('Question')}</span><span class="m">{t('Code')}</span><span class="m">SQL</span><span></span></div>
-				{TWICE.map((r) => <div><span><Ph>{r.q}</Ph></span><span class="m">{r.a}</span><span class="m">{r.b}</span><Icon aria-hidden="true" name="lucide:equal" /></div>)}
+				{TWICE.map((r) => <div><span><Ph>{r.q}</Ph></span><span class="m">{num(r.a)}</span><span class="m">{num(r.b)}</span><Icon aria-hidden="true" name="lucide:equal" /></div>)}
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="One data set, split on purpose.">

@@ -23,12 +23,12 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang)
 			<span class="tabs" role="group" aria-label={t('Chart range')}>{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{t(r.label)}<span class="sr">{t(' ({n} days)', { n: r.days })}</span></label>)}</span>
 		</div>
 		<div class="kpis">
-			<span class="kpi"><span class="kpi-big">{pct(last.share)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day, lang)}</small></span>
-			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{pct(c.s.mean)}%</span>)}</b><small><Ph>average in this range</Ph></small></span>
+			<span class="kpi"><span class="kpi-big">{pct(last.share, lang)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day, lang)}</small></span>
+			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{pct(c.s.mean, lang)}%</span>)}</b><small><Ph>average in this range</Ph></small></span>
 			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{t('{a} of {b}', { a: c.s.above, b: c.s.n })}</span>)}</b><small><Ph>days above half</Ph></small></span>
 		</div>
 		{charts.map((c) => (
-			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={t('Renewable share of Spain\'s electricity, each of the last {days} days: average {mean}%, above half on {above} of {n} days, latest {last}%. Bars are days, the line is the seven-day share, the dashed line is 50%.', { days: c.days, mean: pct(c.s.mean), above: c.s.above, n: c.s.n, last: pct(last.share) })}>
+			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={t('Renewable share of Spain\'s electricity, each of the last {days} days: average {mean}%, above half on {above} of {n} days, latest {last}%. Bars are days, the line is the seven-day share, the dashed line is 50%.', { days: c.days, mean: pct(c.s.mean, lang), above: c.s.above, n: c.s.n, last: pct(last.share, lang) })}>
 				<text class="def" x="0" y="12">{t('bars: each day · line: 7-day share')}</text>
 				{/* the dashed line's key sits above the plot, where no bar reaches, not on top of the bars */}
 				<line class="def" x1={c.g.W - 50} x2={c.g.W - 27} y1="8" y2="8" stroke="var(--muted)" stroke-dasharray="3 4" /><text class="def" x={c.g.W} y="12" text-anchor="end">50%</text>

@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Ph from '../components/site/Ph.astro';
 import { useT } from '../i18n';
-const { t, name: show, L } = useT(Astro);
+const { t, name: show, L, num } = useT(Astro);
 
 // Four things to look after, each with its rules. A rule is only here because there is a place where it was applied.
 // `fig` is the proof's one number, shown as a figure; the proof sentence no longer repeats it. Its label is a draft.
@@ -50,7 +50,7 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 						<div><h3><Ph>{r.title}</Ph></h3><p class="mine"><Ph>{r.mine}</Ph></p></div>
 						<a class="proof" href={L(r.href)}>
 							<span class="lbl"><Icon aria-hidden="true" name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
-							{r.fig && <span class="stat proof-fig"><b>{t(r.fig[0])}</b><span><Ph>{r.fig[1]}</Ph></span></span>}
+							{r.fig && <span class="stat proof-fig"><b>{num(t(r.fig[0]))}</b><span><Ph>{r.fig[1]}</Ph></span></span>}
 							<p><Ph>{r.proof}</Ph></p>
 							{r.chips && <ul class="chips mini proof-list">{r.chips.map((c) => <li><Ph>{c}</Ph></li>)}</ul>}
 							{r.edge && <ul class="edge proof-list">{r.edge.map(([icon, sr, line]) => <li><Icon aria-hidden="true" name={icon} /><span><span class="sr"><Ph>{sr}</Ph> </span><Ph>{line}</Ph></span></li>)}</ul>}

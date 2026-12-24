@@ -4,7 +4,9 @@
 // A key must match the English in the page character for character (spaces aside). If the English changes, the page shows
 // the English until the key here is updated, and the build log names it: "[i18n] no Spanish for: …".
 // "#" in a key stands for any whole number, so a sentence that carries a live count needs one entry only.
-// Figures, tool names and proper nouns are kept as they are.
+// Tool names and proper nouns are kept as they are. Figures keep their value and are written the Spanish way, as in her
+// Spanish CV: a decimal comma and no comma between thousands (0,119; 8693). Figures printed by the pages themselves go
+// through num() in ./index.ts, which does the same.
 export const ES: Record<string, string> = {
 	// ── every page: header, footer, shared labels ──
 	'Skip to the content': 'Saltar al contenido',
@@ -102,10 +104,10 @@ export const ES: Record<string, string> = {
 	'the latest days are provisional': 'los últimos días son provisionales',
 	'Can I trust the probability my model gives?': '¿Puedo fiarme de la probabilidad que da mi modelo?',
 	'Predicted probabilities': 'Probabilidades predichas',
-	'Error 0.119, against baselines at 0.250 and 0.192. Ties are called ties.': 'Error de 0.119, frente a referencias de 0.250 y 0.192. A un empate lo llamo empate.',
+	'Error 0.119, against baselines at 0.250 and 0.192. Ties are called ties.': 'Error de 0,119, frente a referencias de 0,250 y 0,192. A un empate lo llamo empate.',
 	'Machine learning · coursework': 'Aprendizaje automático · trabajo de clase',
 	'a course competition on Kaggle': 'una competición de clase en Kaggle',
-	'scored five ways, against two baselines: 0.250 and 0.192': 'evaluado en cinco particiones, frente a dos referencias: 0.250 y 0.192',
+	'scored five ways, against two baselines: 0.250 and 0.192': 'evaluado en cinco particiones, frente a dos referencias: 0,250 y 0,192',
 	'no leaderboard score, only my own splits': 'sin puntuación en la clasificación, solo mis propias particiones',
 	'Three kinds of storage, one place to ask': 'Tres tipos de almacenamiento, un solo sitio donde preguntar',
 	'Flight data': 'Datos de vuelos',
@@ -114,9 +116,9 @@ export const ES: Record<string, string> = {
 	'OpenFlights files': 'ficheros de OpenFlights',
 	'each question answered two ways': 'cada pregunta respondida de dos maneras',
 	'a teaching setup, not a production one': 'un montaje para aprender, no de producción',
-	'0.250 same for everyone': '0.250 lo mismo para todos',
-	'0.192 one simple rule': '0.192 una regla sencilla',
-	'0.119 my model': '0.119 mi modelo',
+	'0.250 same for everyone': '0,250 lo mismo para todos',
+	'0.192 one simple rule': '0,192 una regla sencilla',
+	'0.119 my model': '0,119 mi modelo',
 	'files': 'ficheros', 'tables': 'tablas', 'documents': 'documentos',
 
 	// ── work index and the parts every project page shares ──
@@ -173,7 +175,7 @@ export const ES: Record<string, string> = {
 	'A model that says 80% should be right about 80% of the time.': 'Un modelo que dice 80% debería acertar más o menos el 80% de las veces.',
 	'The notebook': 'El notebook',
 	'Error, lower is better': 'Error, cuanto menor, mejor',
-	'against 0.250 for giving everyone the same probability, and 0.192 for one simple rule.': 'frente a 0.250 si se da a todos la misma probabilidad, y 0.192 con una regla sencilla.',
+	'against 0.250 for giving everyone the same probability, and 0.192 for one simple rule.': 'frente a 0,250 si se da a todos la misma probabilidad, y 0,192 con una regla sencilla.',
 	'Nine of the 23 scores, on one scale.': 'Nueve de las 23 puntuaciones, en una misma escala.',
 	'Same probability for everyone': 'La misma probabilidad para todos',
 	'One rule: asleep or spent nothing': 'Una regla: dormido o sin gasto',
@@ -189,7 +191,7 @@ export const ES: Record<string, string> = {
 	'rows to learn from': 'filas para aprender',
 	'rows to predict': 'filas por predecir',
 	'of training rows had a gap': 'de las filas de entrenamiento tenían un hueco',
-	'24.0% of training rows': '24.0% de las filas de entrenamiento',
+	'24.0% of training rows': '24,0% de las filas de entrenamiento',
 	'No change kept on a hunch.': 'Ningún cambio se quedó por intuición.',
 	'20 comparisons: 8 better, 7 a tie, 5 worse': '20 comparaciones: 8 mejores, 7 empates, 5 peores',
 	'better, kept': 'mejores, se quedan',
@@ -209,7 +211,7 @@ export const ES: Record<string, string> = {
 	'Question': 'Pregunta',
 	'Code': 'Código',
 	'Routes leaving Brazil': 'Rutas que salen de Brasil',
-	'Airports above 2,000 ft, United States': 'Aeropuertos por encima de 2,000 ft, Estados Unidos',
+	'Airports above 2,000 ft, United States': 'Aeropuertos por encima de 2000 ft, Estados Unidos',
 	'Average routes per airline': 'Media de rutas por aerolínea',
 	'One data set, split on purpose.': 'Un conjunto de datos, repartido a propósito.',
 	'Four files': 'Cuatro ficheros',
@@ -232,7 +234,7 @@ export const ES: Record<string, string> = {
 	'At a glance': 'De un vistazo',
 	'one database instead, at MGA Games': 'sustituidas por una base de datos, en MGA Games',
 	'Grades': 'Notas',
-	'final two years so far · 8.07 overall': 'dos últimos cursos, hasta ahora · 8.07 acumulada',
+	'final two years so far · 8.07 overall': 'dos últimos cursos, hasta ahora · 8,07 acumulada',
 	'Honours': 'Matrículas',
 	'at most 5% of a class gets one': 'la recibe como máximo el 5% de la clase',
 	'English': 'Inglés',
@@ -246,7 +248,7 @@ export const ES: Record<string, string> = {
 	'Tools used': 'Tecnologías',
 	'The project': 'El proyecto',
 
-	// ── from the Spanish CV (public/itziar-morales-cv-es.pdf): her own words, copied; the client is left unnamed and decimal points are kept as on the English page ──
+	// ── from the Spanish CV (public/itziar-morales-cv-es.pdf): her own words, copied; the client is left unnamed ──
 	'Software Engineering Intern': 'Software Engineering Intern (prácticas)',
 	'Freelance Web Developer': 'Desarrolladora web freelance',
 	'Jul–Dec 2026': 'jul.–dic. 2026',
@@ -294,6 +296,7 @@ export const ES: Record<string, string> = {
 	'schema design': 'diseño de esquemas',
 	'REST APIs': 'APIs REST',
 	'Native': 'Nativo',
+	'IELTS Academic 8.5 (2026)': 'IELTS Academic 8,5 (2026)',
 	'CEFR C2, Escuela Oficial de Idiomas (2024)': 'MCER C2, Escuela Oficial de Idiomas (2024)',
 	'taking the DELF B1 in 2027': 'me presento al DELF B1 en 2027',
 

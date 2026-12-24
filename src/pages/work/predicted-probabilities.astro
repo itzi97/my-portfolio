@@ -6,7 +6,7 @@ import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
 import { useT } from '../../i18n';
-const { lang, t, L } = useT(Astro);
+const { lang, t, L, num } = useT(Astro);
 
 // Cross-validated Brier scores as saved in the notebook's results table (mean of 5 folds; lower is better).
 const MODELS = [
@@ -31,7 +31,7 @@ const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 
 			<div class="frame" data-reveal>
 				<div class="hbars">
 					{MODELS.map((m, i) => (
-						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{m.v.toFixed(4)}</span></div>
+						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{num(m.v.toFixed(4))}</span></div>
 					))}
 				</div>
 				<div class="axis-note">{t('Brier score, mean of 5 folds · outlined bars are baselines')}</div>
@@ -39,9 +39,9 @@ const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="A course competition, fictional passengers.">
 			<div class="stats">
-				<div class="stat"><b>8,693</b><span><Ph>rows to learn from</Ph></span></div>
-				<div class="stat"><b>4,277</b><span><Ph>rows to predict</Ph></span></div>
-				<div class="stat"><b>24.0%</b><span><Ph>of training rows had a gap</Ph></span><div class="prog" role="img" aria-label={t('24.0% of training rows')}><i style="width:24%"></i></div></div>
+				<div class="stat"><b>{num('8,693')}</b><span><Ph>rows to learn from</Ph></span></div>
+				<div class="stat"><b>{num('4,277')}</b><span><Ph>rows to predict</Ph></span></div>
+				<div class="stat"><b>{num('24.0%')}</b><span><Ph>of training rows had a gap</Ph></span><div class="prog" role="img" aria-label={t('24.0% of training rows')}><i style="width:24%"></i></div></div>
 			</div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="No change kept on a hunch.">

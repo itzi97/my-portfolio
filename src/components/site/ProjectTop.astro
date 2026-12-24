@@ -8,7 +8,7 @@ import { useT } from '../../i18n';
 interface Props { kind: string; title: string; lead: string; tools: string[]; links?: { label: string; href: string }[]; figLabel: string; figure: string; unit?: string; caption: string; pending?: boolean; live?: boolean; small?: boolean }
 const { kind, title, lead, tools, links = [], figLabel, figure, unit, caption, pending, live, small } = Astro.props;
 // A row shows symbols only when every tool in it has one; otherwise the whole row is names.
-const { t, L } = useT(Astro);
+const { t, L, num } = useT(Astro);
 const allHaveSymbols = tools.every((n) => n in LOGOS);
 ---
 <div class="top">
@@ -22,7 +22,7 @@ const allHaveSymbols = tools.every((n) => n in LOGOS);
 	<div class="fig reveal" style="--i:2">
 		<div>
 			<div class="lbl">{live && <span class="dot" aria-hidden="true"></span>}<Ph>{figLabel}</Ph></div>
-			<div class:list={['big', { small }]}>{figure}{unit && <small>{unit}</small>}</div>
+			<div class:list={['big', { small }]}>{num(figure)}{unit && <small>{unit}</small>}</div>
 		</div>
 		<div>
 			<p><slot name="caption"><Ph>{caption}</Ph></slot></p>

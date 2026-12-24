@@ -15,7 +15,7 @@ const last = series[series.length - 1];
 const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:database', 'Stored', 'PostgreSQL'], ['lucide:funnel', 'Shaped', 'dbt models'], ['lucide:circle-check', 'Tested', `${tests.total} data tests`], ['lucide:file-text', 'Published', 'three JSON files']];
 ---
 <SiteLayout title="How much of Spain’s electricity is renewable each day?" description="A daily data pipeline on Spain's electricity, and everything behind its number." current="Work" image="/og-spain-electricity.png">
-	<ProjectTop kind="Data pipeline · personal" title="How much of Spain’s electricity is renewable each day?" lead="One number, and everything behind it." tools={['Python', 'PostgreSQL', 'dbt', 'GitHub Actions']} links={[{ label: 'The live page', href: PROJECT_URL }, { label: 'The code', href: REPO_URL }]} figLabel="The number, latest day" figure={pct(last.share)} unit="%" caption="" live>
+	<ProjectTop kind="Data pipeline · personal" title="How much of Spain’s electricity is renewable each day?" lead="One number, and everything behind it." tools={['Python', 'PostgreSQL', 'dbt', 'GitHub Actions']} links={[{ label: 'The live page', href: PROJECT_URL }, { label: 'The code', href: REPO_URL }]} figLabel="The number, latest day" figure={pct(last.share, lang)} unit="%" caption="" live>
 		<Fragment slot="caption"><Ph>of Spain’s electricity was renewable on</Ph> {dayLong(last.day, lang)}.</Fragment>
 	</ProjectTop>
 

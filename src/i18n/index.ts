@@ -19,6 +19,16 @@ const norm = (s: string) => s.replace(/&#39;|&#x27;|&apos;/g, '\'').replace(/&qu
 const TABLE = new Map(Object.entries(ES).map(([k, v]) => [norm(k), v]));
 const missing = new Set<string>();
 
+/** 1,304 → 1304, 10,000 → 10 000 (a no-break space), 0.119 → 0,119. The value is never changed, only how it is written. */
+export function esFigure(s: string): string {
+	return s.replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, (m) => {
+		const [whole, dec] = m.split('.');
+		let i = whole.replace(/,/g, '');
+		if (i.length > 4) i = i.replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+		return dec ? `${i},${dec}` : i;
+	});
+}
+
 export function langOf(url: URL): Lang { return /^\/es(\/|$)/.test(url.pathname) ? 'es' : 'en'; }
 
 /** The same page in the other language, or that language's home page when there is none. */
@@ -59,7 +69,10 @@ export function useT(astro: { url: URL }) {
 		if (!ES_PAGES.has(base)) return href;
 		return (base === '/' ? '/es/' : `/es${base}`) + (hash ? `#${hash}` : '');
 	};
+	/** A figure as the language writes it. Spanish takes a decimal comma and no comma between thousands (0,119; 8693; 10 000),
+	 *  as Itziar's own Spanish CV does. Only for text that is a figure: version numbers and times are left alone. */
+	const num = (s: string | number): string => (lang === 'en' ? String(s) : esFigure(String(s)));
 	/** A date as the language writes it: 24 Dec 2026, 24 dic 2026. */
 	const date = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => d.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', opts);
-	return { lang, t, name, L, date };
+	return { lang, t, name, L, date, num };
 }

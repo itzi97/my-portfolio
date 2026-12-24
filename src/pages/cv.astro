@@ -10,7 +10,7 @@ import { WORK } from '../data/work';
 import { EMAIL } from '../consts';
 import FigText from '../components/site/FigText.astro';
 import { useT } from '../i18n';
-const { lang, t, name: show, L } = useT(Astro);
+const { lang, t, name: show, L, num } = useT(Astro);
 // The CV in the page's own language comes first.
 const PDFS = [{ code: 'en', href: '/itziar-morales-cv.pdf', name: 'English' }, { code: 'es', href: '/itziar-morales-cv-es.pdf', name: 'español' }];
 const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.code !== lang)];
@@ -32,7 +32,7 @@ const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.co
 	{/* The four figures a reader looks for first. Each one is stated in full further down the page. */}
 	<section class="glance" aria-label={t('At a glance')}>
 		<div class="g reveal" style="--i:0"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Experience</Ph></div><div class="n">{t('20+ spreadsheets replaced')}</div><div class="d"><Ph>one database instead, at MGA Games</Ph></div></div>
-		<div class="g reveal" style="--i:1"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" /><Ph>Grades</Ph></div><div class="n">8.62<small>/10</small></div><div class="d"><Ph>final two years so far · 8.07 overall</Ph></div></div>
+		<div class="g reveal" style="--i:1"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" /><Ph>Grades</Ph></div><div class="n">{num('8.62')}<small>/10</small></div><div class="d"><Ph>final two years so far · 8.07 overall</Ph></div></div>
 		<div class="g reveal" style="--i:2"><div class="lbl"><Icon aria-hidden="true" name="lucide:award" /><Ph>Honours</Ph></div><div class="n">4 Matrículas de Honor</div><div class="d"><Ph>at most 5% of a class gets one</Ph></div></div>
 		<div class="g reveal" style="--i:3"><div class="lbl"><Icon aria-hidden="true" name="lucide:languages" /><Ph>English</Ph></div><div class="n">C2</div><div class="d">{show('IELTS Academic 8.5 (2026)')}</div></div>
 	</section>
@@ -72,7 +72,7 @@ const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.co
 							<dl class="edu-stats">
 								{e.stats.map((st) => (
 									<div>
-										<dt>{st.v}{st.u && <small>{st.u}</small>}</dt>
+										<dt>{num(st.v)}{st.u && <small>{st.u}</small>}</dt>
 										<dd>{t(st.l)}{st.of && <span class="prog" role="img" aria-label={t('{a} of {b} credits done', { a: st.done, b: st.of })}><i style={`width:${((st.done / st.of) * 100).toFixed(1)}%`}></i></span>}</dd>
 									</div>
 								))}
