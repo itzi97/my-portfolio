@@ -35,9 +35,9 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 - [x] C5. The Spanish CV PDF linked first on Spanish pages; link previews and descriptions in Spanish.
 
 ### D. Quality
-- [ ] D1. Accessibility audit on every page, both themes, both languages; fix what it finds.
-- [ ] D2. Speed: bytes, requests and largest paint of the home page, before and after.
-- [ ] D3. Print view of /cv and one project page, both languages.
+- [x] D1. Accessibility audit on every page, both themes, both languages; fix what it finds.
+- [x] D2. Speed: bytes, requests and largest paint of the home page, before and after.
+- [x] D3. Print view of /cv and one project page, both languages.
 - [ ] D4. Chromium, Firefox and WebKit at three sizes: fix differences.
 - [ ] D5. Alignment and spacing pass on every page at three sizes, light and dark.
 
@@ -50,3 +50,4 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 - 2026-12-24 01:16 UTC: work session. B1–B3 `4ffab8b`: parked case page, `pending` entry (last in the list), thumbnail kind `sheets`, nine TODO points at the top of the page. Looked at rendered under a temporary name, then parked again; the build still has 19 pages. Next: C1.
 - 2026-12-24 01:27 UTC: work session. C1, C2 `03ad176`: a page is Spanish when a wrapper exists under `src/pages/es/`; Spanish text is in `src/i18n/es.ts` keyed by the English sentence (README has the how-to). Home page done in Spanish; first screen holds in both languages. No new dependency. Next: C3 page by page (add the wrapper only when a page's sentences are all in es.ts; the build log lists any that are missing).
 - 2026-12-24 01:45 UTC: work session. C3 `9da77aa` `70dd68d`, C4 and C5 `cee1306`. Eleven pages and the not-found page exist under /es/; the build log shows no sentence without Spanish; every English page is byte-for-byte as before apart from the language link, the hreflang tags and the CV's PDF buttons. Left for C5: the link preview pictures are still the English ones (new `og` pictures were not drawn). Write-ups, /uses and /tinyski stay English only. Next: D1.
+- 2026-12-24 01:54 UTC: work session. D1 `7dcf142`: axe-core (WCAG 2.0–2.2 A and AA plus best practice) on 28 pages x light and dark x 1280 and 390 wide, both languages: 0 violations after the change (not measured before it); one fix by hand, the language link's name now contains its visible text. No screen reader was used. D2, home page, start of session against now: 10 requests both times; 300,237 to 298,513 bytes raw; 105,053 to 104,694 bytes with Brotli; on a slowed connection (1.6 Mbit/s, 150 ms, CPU x4, median of 5) largest paint 1,060 ms before and 1,076 ms after, layout shift 0.011 and 0.012: no real change. Preloading the text font was tried and dropped (paint went from 1,076 to 1,316 ms). The Spanish home page measures the same as the English one. Three quarters of the page's HTML is the three charts. D3: /cv and the model page printed to A4 in both languages (4 and 3 pages each); nothing needed changing. D4 NOT done: this machine has Chromium only (no Firefox or WebKit). Next: D5, then D4 on a machine with the other two browsers.
