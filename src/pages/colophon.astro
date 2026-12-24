@@ -3,6 +3,8 @@ import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Ph from '../components/site/Ph.astro';
+import { useT } from '../i18n';
+const { t, name: show, L } = useT(Astro);
 
 const FLOW = [
 	{ icon: 'lucide:file-text', a: 'Text files', b: 'Pages and write-ups.' },
@@ -47,18 +49,18 @@ const CREDITS = [
 ---
 <SiteLayout title="How this site is built" description="How itziar.dev is made: the tools, the colours, and credit for everything that isn't hers." current="">
 	<PageTop label="How this site is built" title="Plain pages, no tracking, nothing borrowed without credit">
-		<div class="contact"><a class="ext" href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener"><Ph>Read the source</Ph><Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a></div>
+		<div class="contact"><a class="ext" href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener"><Ph>Read the source</Ph><Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a></div>
 	</PageTop>
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">01</b>The route</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('The route')}</h2></div>
 		<ol class="pipe hist" data-reveal>
 			{FLOW.map((f) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={f.icon} /></div><div class="tx"><b><Ph>{f.a}</Ph></b><span><Ph>{f.b}</Ph></span></div></li>)}
 		</ol>
 	</section>
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">02</b>The parts</h2><a href="/your-data#this-site">What it collects <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>{t('The parts')}</h2><a href={L('/your-data#this-site')}>{t('What it collects')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="rows" style="--cols: 220px minmax(0, 1fr) minmax(0, 1.2fr)">
 			{PARTS.map((p) => (
 				<div class="row"><div class="k"><Icon aria-hidden="true" name={p.icon} /><Ph>{p.k}</Ph></div><div><Ph>{p.a}</Ph></div><div class="m">{p.chips && <ul class="chips mini part-chips">{p.chips.map((c) => <li><Ph>{c}</Ph></li>)}</ul>}<Ph>{p.b}</Ph></div></div>
@@ -67,11 +69,11 @@ const CREDITS = [
 	</section>
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">03</b>Colours</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>{t('Colours')}</h2></div>
 		<div>
 			<div class="sw">
 				{COLOURS.map(([name, token, light, dark]) => (
-					<div><i style={`background: var(${token})`}></i><b>{name}</b><code class="only-light">{light}</code><code class="only-dark">{dark}</code></div>
+					<div><i style={`background: var(${token})`}></i><b>{t(name)}</b><code class="only-light">{light}</code><code class="only-dark">{dark}</code></div>
 				))}
 			</div>
 			<p class="note"><Ph>One accent and warm greys; the row follows the theme. Elsewhere, only the chart’s green or amber dot, for whether its last run was on time.</Ph></p>
@@ -79,14 +81,14 @@ const CREDITS = [
 	</section>
 
 	<section class="band" id="credits">
-		<div class="rail"><h2><b aria-hidden="true">04</b>Credits</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>{t('Credits')}</h2></div>
 		<div class="rows" style="--cols: 220px minmax(0, 1fr) minmax(0, 1.2fr)">
-			<div class="row head"><span>What</span><span>Who made it</span><span>Terms</span></div>
+			<div class="row head"><span>{t('What')}</span><span>{t('Who made it')}</span><span>{t('Terms')}</span></div>
 			{CREDITS.map((c) => (
 				<div class="row">
-					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{c.what}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a> : <Ph>{c.what}</Ph>}</div>
-					<div data-h="By">{c.internal ? <Ph>{c.who}</Ph> : c.who}</div>
-					<div class="m" data-h="Terms">{c.internal ? <a href={c.internal}><Ph>{c.terms}</Ph></a> : c.terms ?? <Ph>The publisher’s own terms</Ph>}</div>
+					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{show(c.what)}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a> : <Ph>{c.what}</Ph>}</div>
+					<div data-h={t('By')}>{c.internal ? <Ph>{c.who}</Ph> : show(c.who)}</div>
+					<div class="m" data-h={t('Terms')}>{c.internal ? <a href={L(c.internal)}><Ph>{c.terms}</Ph></a> : c.terms ? show(c.terms) : <Ph>The publisher’s own terms</Ph>}</div>
 				</div>
 			))}
 		</div>

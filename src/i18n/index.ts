@@ -24,7 +24,7 @@ export function langOf(url: URL): Lang { return /^\/es(\/|$)/.test(url.pathname)
 /** The same page in the other language, or that language's home page when there is none. */
 export function counterpart(url: URL): { href: string; exact: boolean } {
 	const path = url.pathname.replace(/\/+$/, '') || '/';
-	if (langOf(url) === 'es') { const en = path.replace(/^\/es/, '') || '/'; return { href: en, exact: ES_PAGES.has(en) }; }
+	if (langOf(url) === 'es') { const en = path.replace(/^\/es/, '') || '/'; return ES_PAGES.has(en) ? { href: en, exact: true } : { href: '/', exact: false }; }
 	return ES_PAGES.has(path) ? { href: path === '/' ? '/es/' : `/es${path}`, exact: true } : { href: '/es/', exact: false };
 }
 

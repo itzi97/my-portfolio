@@ -2,6 +2,8 @@
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Ph from '../components/site/Ph.astro';
+import { useT } from '../i18n';
+const { t, name: show, L } = useT(Astro);
 
 // Four things to look after, each with its rules. A rule is only here because there is a place where it was applied.
 // `fig` is the proof's one number, shown as a figure; the proof sentence no longer repeats it. Its label is a draft.
@@ -32,7 +34,7 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 <SiteLayout title="How I work" description="How Itziar Morales treats data, the business, AI and analysis, each with the place where she did it." current="How I work">
 	<div class="top plain">
 		<div class="reveal">
-			<div class="lbl">How I work</div>
+			<div class="lbl">{t('How I work')}</div>
 			<h1><Ph>How I treat the business, its data, AI and analysis</Ph></h1>
 			<p class="lead"><Ph>If I can’t point to a place where I did it, it doesn’t go on this page.</Ph></p>
 		</div>
@@ -40,18 +42,18 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 
 	{GROUPS.map((g, n) => (
 		<section class="band" id={g.id}>
-			<div class="rail"><h2><b aria-hidden="true">{String(n + 1).padStart(2, '0')}</b>{g.name}</h2></div>
+			<div class="rail"><h2><b aria-hidden="true">{String(n + 1).padStart(2, '0')}</b>{t(g.name)}</h2></div>
 			<div class="rules">
 				{g.rules.map((r) => (
 					<div class="rule" data-reveal>
 						<Icon aria-hidden="true" name={r.icon} />
 						<div><h3><Ph>{r.title}</Ph></h3><p class="mine"><Ph>{r.mine}</Ph></p></div>
-						<a class="proof" href={r.href}>
+						<a class="proof" href={L(r.href)}>
 							<span class="lbl"><Icon aria-hidden="true" name="lucide:map-pin" /><Ph>Where I did it</Ph></span>
-							{r.fig && <span class="stat proof-fig"><b>{r.fig[0]}</b><span><Ph>{r.fig[1]}</Ph></span></span>}
+							{r.fig && <span class="stat proof-fig"><b>{t(r.fig[0])}</b><span><Ph>{r.fig[1]}</Ph></span></span>}
 							<p><Ph>{r.proof}</Ph></p>
 							{r.chips && <ul class="chips mini proof-list">{r.chips.map((c) => <li><Ph>{c}</Ph></li>)}</ul>}
-							{r.edge && <ul class="edge proof-list">{r.edge.map(([icon, sr, t]) => <li><Icon aria-hidden="true" name={icon} /><span><span class="sr"><Ph>{sr}</Ph> </span><Ph>{t}</Ph></span></li>)}</ul>}
+							{r.edge && <ul class="edge proof-list">{r.edge.map(([icon, sr, line]) => <li><Icon aria-hidden="true" name={icon} /><span><span class="sr"><Ph>{sr}</Ph> </span><Ph>{line}</Ph></span></li>)}</ul>}
 							<span class="to"><Ph>{r.to}</Ph> <span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span></span>
 						</a>
 					</div>
@@ -61,7 +63,7 @@ const TRAIL = [['lucide:hash', 'The number'], ['lucide:cloud', 'Where it comes f
 	))}
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">05</b>The trail</h2><a href="/work">See the work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">05</b>{t('The trail')}</h2><a href={L('/work')}>{t('See the work')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
 			<p class="lead-line"><strong><Ph>Every project is told the same way.</Ph></strong> <span><Ph>Five stops, so nothing gets skipped.</Ph></span></p>
 			<ol class="pipe" style="margin-top: 26px">{TRAIL.map(([icon, a]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></li>)}</ol>
