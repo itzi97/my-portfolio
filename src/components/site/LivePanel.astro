@@ -13,6 +13,8 @@ const { series, generatedAt, tests } = await loadElectricity();
 const last = series[series.length - 1];
 const run = new Date(generatedAt);
 const runLabel = `${run.getUTCDate()} ${monthShort(run.getUTCMonth(), lang)}, ${String(run.getUTCHours()).padStart(2, '0')}:${String(run.getUTCMinutes()).padStart(2, '0')} UTC`;
+// a length to two decimals, without trailing zeros
+const n = (v: number) => String(Number(v.toFixed(2)));
 const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang), s: rangeStats(series, r.days) }));
 ---
 <div class="panel">
@@ -33,13 +35,10 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang)
 				{/* the dashed line's key sits above the plot, where no bar reaches, not on top of the bars */}
 				<line class="def" x1={c.g.W - 50} x2={c.g.W - 27} y1="8" y2="8" stroke="var(--muted)" stroke-dasharray="3 4" /><text class="def" x={c.g.W} y="12" text-anchor="end">50%</text>
 				<line x1="0" x2={c.g.W} y1={c.g.BASE} y2={c.g.BASE} stroke="var(--rule)" />
-				{c.g.bars.map((b) => (
-					<g class="dy">
-						<rect x={b.x.toFixed(2)} y={c.g.TOP} width={c.g.step.toFixed(2)} height={c.g.BASE - c.g.TOP} fill="transparent" />
-						<rect class:list={['b', { now: b.last }]} x={b.bx.toFixed(2)} y={b.y.toFixed(1)} width={b.bw.toFixed(2)} height={b.h.toFixed(1)} />
-						<text class="tt" x="0" y="12">{b.label}</text>
-					</g>
-				))}
+				{/* Three elements per day, in this order: a clear column to hover, the bar, the day's read-out. Written as a string and
+				    kept short (no wrapper, no classes, no repeated attributes) because the page holds 485 days; site.css finds them
+				    by element and by that order, so keep the order. */}
+				<Fragment set:html={c.g.bars.map((b) => `<path d="M${n(b.x)} ${c.g.TOP}v${c.g.BASE - c.g.TOP}h${n(c.g.step)}V${c.g.TOP}"/><rect${b.last ? ' class="now"' : ''} x="${n(b.bx)}" y="${b.y.toFixed(1)}" width="${n(b.bw)}" height="${b.h.toFixed(1)}"/><text y="12">${b.label}</text>`).join('')} />
 				<line x1="0" x2={c.g.W} y1={c.g.half.toFixed(1)} y2={c.g.half.toFixed(1)} stroke="var(--muted)" stroke-dasharray="3 4" pointer-events="none" />
 				<polyline class="ln" pathLength="1" points={c.g.line} />
 				<text x="0" y={c.g.H - 4}>{c.g.first}</text>
