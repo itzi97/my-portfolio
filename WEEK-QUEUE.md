@@ -27,9 +27,9 @@ Keep entries short and factual: what was done, in which commit, what is left. No
       numbers, a schema diagram, whether it went live).
 
 ### C. Spanish version
-- [ ] C1. Routing and structure: `/es/` pages beside the English ones, a language switch in the header, `lang` and
+- [x] C1. Routing and structure: `/es/` pages beside the English ones, a language switch in the header, `lang` and
       `hreflang` set correctly, the sitemap and RSS left sane. No new dependency unless unavoidable.
-- [ ] C2. Shared text moved to one place per language so a sentence is never duplicated in markup.
+- [x] C2. Shared text moved to one place per language so a sentence is never duplicated in markup.
 - [ ] C3. Spanish drafts for: home, /cv, /about, /work and the three project pages. Every Spanish sentence is a draft.
 - [ ] C4. Spanish drafts for: /how-i-work, /your-data, /ai-use, /colophon, 404.
 - [ ] C5. The Spanish CV PDF linked first on Spanish pages; link previews and descriptions in Spanish.
@@ -48,3 +48,4 @@ Keep entries short and factual: what was done, in which commit, what is left. No
 - 2026-12-24 01:11 UTC: work session. A1 `c449d65` (0.192 simple-rule baseline beside the headline figure on the project page, work data and Other work; the preview image still shows 0.250 → 0.119 and was not redrawn), A2 `2797d95`, A5 `121110b`. Next: A3, A4, then B.
 - 2026-12-24 01:13 UTC: work session. A3 `ad2a65c` (home without the contact-form block; revert this one commit to bring it back), A4 `023470e` (role line “Data engineering” as a draft; first screen measured 799/800, 719/720, 792/800), A1 wording follow-up `6bf7036`. Next: B.
 - 2026-12-24 01:16 UTC: work session. B1–B3 `4ffab8b`: parked case page, `pending` entry (last in the list), thumbnail kind `sheets`, nine TODO points at the top of the page. Looked at rendered under a temporary name, then parked again; the build still has 19 pages. Next: C1.
+- 2026-12-24 01:27 UTC: work session. C1, C2 `03ad176`: a page is Spanish when a wrapper exists under `src/pages/es/`; Spanish text is in `src/i18n/es.ts` keyed by the English sentence (README has the how-to). Home page done in Spanish; first screen holds in both languages. No new dependency. Next: C3 page by page (add the wrapper only when a page's sentences are all in es.ts; the build log lists any that are missing).
