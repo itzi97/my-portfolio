@@ -30,6 +30,8 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang)
 		{charts.map((c) => (
 			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={t('Renewable share of Spain\'s electricity, each of the last {days} days: average {mean}%, above half on {above} of {n} days, latest {last}%. Bars are days, the line is the seven-day share, the dashed line is 50%.', { days: c.days, mean: pct(c.s.mean), above: c.s.above, n: c.s.n, last: pct(last.share) })}>
 				<text class="def" x="0" y="12">{t('bars: each day · line: 7-day share')}</text>
+				{/* the dashed line's key sits above the plot, where no bar reaches, not on top of the bars */}
+				<line class="def" x1={c.g.W - 50} x2={c.g.W - 27} y1="8" y2="8" stroke="var(--muted)" stroke-dasharray="3 4" /><text class="def" x={c.g.W} y="12" text-anchor="end">50%</text>
 				<line x1="0" x2={c.g.W} y1={c.g.BASE} y2={c.g.BASE} stroke="var(--rule)" />
 				{c.g.bars.map((b) => (
 					<g class="dy">
@@ -39,7 +41,6 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang)
 					</g>
 				))}
 				<line x1="0" x2={c.g.W} y1={c.g.half.toFixed(1)} y2={c.g.half.toFixed(1)} stroke="var(--muted)" stroke-dasharray="3 4" pointer-events="none" />
-				<text class="half-lbl" x={c.g.W} y={(c.g.half - 5).toFixed(1)} text-anchor="end">50%</text>
 				<polyline class="ln" pathLength="1" points={c.g.line} />
 				<text x="0" y={c.g.H - 4}>{c.g.first}</text>
 				<text x={c.g.W} y={c.g.H - 4} text-anchor="end">{c.g.last}</text>

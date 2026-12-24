@@ -86,7 +86,7 @@ const CREDITS = [
 			<div class="row head"><span>{t('What')}</span><span>{t('Who made it')}</span><span>{t('Terms')}</span></div>
 			{CREDITS.map((c) => (
 				<div class="row">
-					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{show(c.what)}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a> : <Ph>{c.what}</Ph>}</div>
+					<div class="k"><Icon aria-hidden="true" name={c.icon} />{c.href ? <a class="ext" href={c.href} target="_blank" rel="noopener">{show(c.what).split(' ').slice(0, -1).join(' ')} <span class="keep-end">{show(c.what).split(' ').at(-1)}<Icon aria-hidden="true" name="lucide:external-link" /></span><span class="sr">{t(' (opens in a new tab)')}</span></a> : <Ph>{c.what}</Ph>}</div>
 					<div data-h={t('By')}>{c.internal ? <Ph>{c.who}</Ph> : show(c.who)}</div>
 					<div class="m" data-h={t('Terms')}>{c.internal ? <a href={L(c.internal)}><Ph>{c.terms}</Ph></a> : c.terms ? show(c.terms) : <Ph>The publisher’s own terms</Ph>}</div>
 				</div>
