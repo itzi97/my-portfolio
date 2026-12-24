@@ -48,9 +48,14 @@ export async function loadElectricity(): Promise<Electricity> {
 	return cached;
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-export function dayLong(iso: string) { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; }
-export function dayShort(iso: string) { const [, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; }
+// Month names for the two languages of the site. `lang` is 'en' unless a Spanish page asks.
+const MONTHS: Record<string, string[]> = {
+	en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+	es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+};
+export function dayLong(iso: string, lang = 'en') { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]} ${y}`; }
+export function dayShort(iso: string, lang = 'en') { const [, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[lang][m - 1]}`; }
+export function monthShort(month: number, lang = 'en') { return MONTHS[lang][month]; }
 export function pct(v: number) { return (v * 100).toFixed(1); }
 
 export const RANGES = [
@@ -66,7 +71,7 @@ export function rangeStats(series: Day[], days: number) {
 }
 
 // Geometry for one chart, in a 480 x 168 drawing.
-export function chartGeometry(series: Day[], days: number) {
+export function chartGeometry(series: Day[], days: number, lang = 'en') {
 	const W = 480, TOP = 24, BASE = 148;
 	const rows = series.slice(-days);
 	const n = rows.length, step = W / n;
@@ -76,9 +81,9 @@ export function chartGeometry(series: Day[], days: number) {
 		W, H: 168, TOP, BASE, step, half: y(0.5),
 		bars: rows.map((r, i) => ({
 			x: i * step, bx: i * step + (step - bw) / 2, bw, y: y(r.share), h: BASE - y(r.share),
-			label: `${dayLong(r.day)} · ${pct(r.share)}% renewable`, last: i === n - 1,
+			label: `${dayLong(r.day, lang)} · ${pct(r.share)}% ${lang === 'es' ? 'renovable' : 'renewable'}`, last: i === n - 1,
 		})),
 		line: rows.map((r, i) => `${((i + 0.5) * step).toFixed(1)},${y(r.share_7d).toFixed(1)}`).join(' '),
-		first: dayShort(rows[0].day), last: dayShort(rows[n - 1].day),
+		first: dayShort(rows[0].day, lang), last: dayShort(rows[n - 1].day, lang),
 	};
 }

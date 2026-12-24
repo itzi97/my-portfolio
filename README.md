@@ -19,6 +19,8 @@ Every page uses one layout (`src/layouts/SiteLayout.astro`, `src/styles/site.css
 - `public/og.png` (the link preview picture) shows the name, the role line, the place and the last 90 days of the electricity chart as of 19 Dec 2026. The three project pages have their own (`public/og-*.png`). They are still images, not rebuilt with the site: if the role line or a project's figure changes, redraw them.
 - The icon is four bars on the accent colour, the last one lit: the chart from the home page with its latest day picked out (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`). When it changes, raise the `?v=` number on the icon links in `SiteLayout.astro` so browsers drop the old one.
 
+- **Spanish.** A page is in Spanish when its address starts with `/es/`. Each Spanish page is a three-line file under `src/pages/es/` that renders the English page file, so there is one page file for both languages. English is written in the pages as before; the Spanish for each sentence is in `src/i18n/es.ts`, keyed by the English sentence, and every entry there is a draft (the lines copied from the Spanish PDF CV are marked). `<Ph>` looks its sentence up by itself; other text goes through `t('…')`, and links inside the site through `L('/…')`, both from `src/i18n/index.ts`. If an English sentence changes, its Spanish key must change with it: until then the Spanish page shows the English and the build log says `[i18n] no Spanish for: …`. The header's language switch is a plain link; nothing is stored. Write-ups, `/uses` and `/tinyski` are in English only.
+
 Decisions recorded on 20 Dec 2026:
 
 - The MGA internship ended on 23 Dec 2026, so it is a past role on every page.

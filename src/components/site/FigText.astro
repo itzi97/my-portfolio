@@ -3,7 +3,9 @@
 // browser would borrow one from another font. The arrow is drawn as an icon instead; the character stays for screen
 // readers and for copy and paste. The spaces around it are real (so a copy reads "0.250 → 0.119"), narrowed in site.css.
 import { Icon } from 'astro-icon/components';
+import { useT } from '../../i18n';
 interface Props { text: string }
-const parts = Astro.props.text.split(' → ');
+const { t } = useT(Astro);
+const parts = t(Astro.props.text).split(' → ');
 ---
 {parts.map((p, i) => <>{i > 0 && <span class="fig-arrow">{' '}<Icon aria-hidden="true" name="lucide:arrow-right" /><span class="sr">→</span>{' '}</span>}{p}</>)}

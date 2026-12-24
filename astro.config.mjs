@@ -42,7 +42,8 @@ export default defineConfig({
     '/notes/first-game-engine': '/notes',
   },
 
-  integrations: [mdx(), sitemap(), icon()],
+  // The sitemap pairs each page with its Spanish version (the pages under /es/).
+  integrations: [mdx(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }), icon()],
 
   // Scripts are emitted as files, never inlined, so the Content-Security-Policy in public/_headers
   // can allow scripts from this site only.

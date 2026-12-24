@@ -51,13 +51,15 @@ svg[data-icon] { flex: none; width: 1.25em; height: 1.25em; stroke-width: 1.5; }
 .hdr { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 84px; border-bottom: 1px solid var(--rule); }
 .hdr .brand { font-weight: 600; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; } .hdr .brand:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .hdr nav { display: flex; align-items: center; gap: 28px; order: 2; } .hdr .tools { order: 3; }
-.hdr nav a { text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; }
+.hdr nav a { text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
 .hdr nav a:hover, .hdr nav a[aria-current='page'] { border-bottom-color: var(--accent); }
 .hdr nav a[aria-current='page'] { color: var(--accent); }
 .tools { display: flex; gap: 12px; }
 .tool-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--text); background: none; color: inherit; font: 600 14px var(--sans); cursor: pointer; transition: background 0.12s, color 0.12s; } .tool-btn:hover { background: var(--text); color: var(--bg); }
 .tool-btn .i-sun, :root[data-theme='dark'] .tool-btn .i-moon { display: none; }
 :root[data-theme='dark'] .tool-btn .i-sun { display: block; }
+/* Language switch: a link to the same page in the other language. In the header's tools on a wide screen, in the menu on a phone. */
+.lang-sw { text-decoration: none; } .hdr nav .lang-sw { display: none; }
 .menu-btn { display: none; } .menu-btn .i-x, .menu-btn[aria-expanded='true'] .i-menu { display: none; } .menu-btn[aria-expanded='true'] .i-x { display: block; }
 .ftr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 32px; align-items: center; padding: 28px 0 44px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); }
 .ftr .lk { display: flex; flex-wrap: wrap; gap: 6px 22px; }
@@ -485,8 +487,13 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 	.rail small { margin-top: 0; }
 	.same { grid-template-columns: 1fr; gap: 28px; } .sm { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 22px; } .sm > :first-child { grid-row: 1 / span 3; } .sm .ti { margin-top: 0; }
 }
+/* Just above the phone menu the header holds the name, five links, the language switch and the theme button on one line. */
+@media (min-width: 641px) and (max-width: 760px) {
+	.hdr { gap: 12px; } .hdr nav { gap: 12px; font-size: 15px; } .tools { gap: 8px; } .hdr .brand { white-space: nowrap; }
+}
 @media (max-width: 640px) {
 	.hdr { min-height: 72px; position: relative; } .hdr nav { display: none; position: absolute; left: -20px; right: -20px; top: calc(100% + 1px); z-index: 5; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--rule); padding: 8px 20px 16px; }
+	.tools .lang-sw { display: none; } .hdr nav .lang-sw { display: block; }
 	.hdr nav.open { display: flex; box-shadow: var(--shadow); } .hdr nav a { padding: 12px 0; border-bottom: 1px solid var(--rule); } .hdr nav a:last-child { border-bottom: 0; } .hdr nav a:hover { border-bottom-color: var(--rule); } .hdr nav a[aria-current='page'] { border-bottom-color: var(--rule); } .menu-btn { display: inline-flex; width: auto; padding: 0 14px; gap: 8px; }
 	.hero-left { min-height: 0; padding: 24px 0 24px; } .hero .facts { font-size: 17px; gap: 6px 26px; } .hero .lead { font-size: 18px; margin-top: 18px; } .hero .cta { margin-top: 22px; }
 	.cta .btn.primary { flex: 1 1 100%; } .cta .btn:not(.primary) { flex: 1 1 auto; padding: 0 12px; font-size: 15.5px; }

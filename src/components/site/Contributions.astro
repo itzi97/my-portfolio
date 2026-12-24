@@ -1,6 +1,8 @@
 ---
 // The last 20 weeks of the public GitHub contribution calendar, drawn small. Each square is a day.
 import { loadCalendar, GITHUB_USER } from '../../lib/github';
+import { useT } from '../../i18n';
+const { t } = useT(Astro);
 const cal = await loadCalendar();
 const WEEKS = 20;
 // the calendar starts on a Sunday; keep whole weeks, counted back from the newest day
@@ -11,5 +13,5 @@ const days = cal.levels.slice(Math.max(start, 0));
 	<svg viewBox={`0 0 ${WEEKS * 8 - 2} 54`} width={WEEKS * 8 - 2} height="54" aria-hidden="true">
 		{days.map((lv, i) => <rect class={`l${lv}`} x={Math.floor(i / 7) * 8} y={(i % 7) * 8} width="6" height="6" />)}
 	</svg>
-	<span class="cap"><b>{cal.total}</b><span>contributions<span class="sr"> on GitHub</span></span><span>in a year</span></span>
+	<span class="cap"><b>{cal.total}</b><span>{t('contributions')}<span class="sr">{t(' on GitHub')}</span></span><span>{t('in a year')}</span></span>
 </a>

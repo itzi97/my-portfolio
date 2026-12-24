@@ -2,11 +2,17 @@
 import { Icon } from 'astro-icon/components';
 import Ph from './Ph.astro';
 import { GITHUB_URL, LINKEDIN_URL, EMAIL } from '../../consts';
-const updated = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+import { useT } from '../../i18n';
+const { lang, t, L, date } = useT(Astro);
+const updated = date(new Date());
+const newTab = t(' (opens in a new tab)');
+// The CV in the page's own language comes first; the other one is marked with its language.
+const CVS = [{ code: 'en', href: '/itziar-morales-cv.pdf', name: 'English' }, { code: 'es', href: '/itziar-morales-cv-es.pdf', name: 'español' }];
+const cvs = [...CVS.filter((c) => c.code === lang), ...CVS.filter((c) => c.code !== lang)];
 ---
 <footer class="ftr">
 	<div class="promise"><Icon aria-hidden="true" name="lucide:eye-off" /><span><Ph>No trackers. No cookies. Nothing to accept.</Ph></span></div>
-	<div class="lk r"><a href={`mailto:${EMAIL}`}>Email</a><a href={GITHUB_URL} target="_blank" rel="noopener">GitHub<span class="sr"> (opens in a new tab)</span></a><a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a><a href="/itziar-morales-cv.pdf">CV, English</a><a href="/itziar-morales-cv-es.pdf" hreflang="es"><span>CV, <span lang="es">español</span></span></a></div>
-	<div class="lk"><a href="/ai-use">How I use AI on this site</a><a href="/colophon">How this site is built</a><a href="/notes">Notes</a></div>
-	<div class="lk r"><span>Code: MIT</span><span>Text: all rights reserved</span><a href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener">Source<span class="sr"> (opens in a new tab)</span></a><span>Updated {updated}</span></div>
+	<div class="lk r"><a href={`mailto:${EMAIL}`}>{t('Email')}</a><a href={GITHUB_URL} target="_blank" rel="noopener">GitHub<span class="sr">{newTab}</span></a><a href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<span class="sr">{newTab}</span></a>{cvs.map((c) => c.code === lang ? <a href={c.href}>CV, {c.name}</a> : <a href={c.href} hreflang={c.code}><span>CV, <span lang={c.code}>{c.name}</span></span></a>)}</div>
+	<div class="lk"><a href={L('/ai-use')}>{t('How I use AI on this site')}</a><a href={L('/colophon')}>{t('How this site is built')}</a><a href="/notes" hreflang={lang === 'es' ? 'en' : undefined}>{t('Notes')}</a></div>
+	<div class="lk r"><span>{t('Code: MIT')}</span><span>{t('Text: all rights reserved')}</span><a href="https://github.com/itzi97/my-portfolio" target="_blank" rel="noopener">{t('Source')}<span class="sr">{newTab}</span></a><span>{t('Updated')} {updated}</span></div>
 </footer>

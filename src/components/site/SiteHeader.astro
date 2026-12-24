@@ -1,17 +1,25 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { useT, counterpart } from '../../i18n';
 interface Props { current?: string }
 const { current } = Astro.props;
+const { lang, t, L } = useT(Astro);
+// The language switch is a plain link to the same page in the other language (or that language's home page when
+// this page has no version there). Nothing is remembered: the address says which language a page is in.
+const other = counterpart(Astro.url);
+const to = lang === 'es' ? { code: 'en', short: 'EN', name: 'English' } : { code: 'es', short: 'ES', name: 'Español' };
 const NAV = [['Work', '/work'], ['How I work', '/how-i-work'], ['Your data', '/your-data'], ['About', '/about'], ['CV', '/cv']];
 ---
 <header class="hdr">
-	<a class="brand" href="/">Itziar Morales</a>
+	<a class="brand" href={L('/')}>Itziar Morales</a>
 	<div class="tools">
-		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon aria-hidden="true" name="lucide:menu" class="i-menu" /><Icon aria-hidden="true" name="lucide:x" class="i-x" />Menu</button>
-		<button class="tool-btn theme-btn" type="button" aria-label="Dark theme" aria-pressed="false"><Icon aria-hidden="true" name="lucide:moon" class="i-moon" /><Icon aria-hidden="true" name="lucide:sun" class="i-sun" /></button>
+		<button class="tool-btn menu-btn" type="button" aria-controls="site-nav" aria-expanded="false"><Icon aria-hidden="true" name="lucide:menu" class="i-menu" /><Icon aria-hidden="true" name="lucide:x" class="i-x" />{t('Menu')}</button>
+		<a class="tool-btn lang-sw" href={other.href} hreflang={to.code} lang={to.code} aria-label={to.name} title={to.name}>{to.short}</a>
+		<button class="tool-btn theme-btn" type="button" aria-label={t('Dark theme')} aria-pressed="false"><Icon aria-hidden="true" name="lucide:moon" class="i-moon" /><Icon aria-hidden="true" name="lucide:sun" class="i-sun" /></button>
 	</div>
-	<nav id="site-nav" aria-label="Main">
-		{NAV.map(([name, href]) => <a href={href} aria-current={current === name ? 'page' : undefined}>{name}</a>)}
+	<nav id="site-nav" aria-label={t('Main')}>
+		{NAV.map(([name, href]) => <a href={L(href)} aria-current={current === name ? 'page' : undefined}>{t(name)}</a>)}
+		<a class="lang-sw" href={other.href} hreflang={to.code} lang={to.code}>{to.name}</a>
 	</nav>
 </header>
 <script>
