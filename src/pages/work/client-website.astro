@@ -5,6 +5,8 @@ import ProjectTop from '../../components/site/ProjectTop.astro';
 import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
+import { useT } from '../../i18n';
+const { t, L, num } = useT(Astro);
 
 // Saved measurements of the old site and of the rebuild (the rebuild measured as a mock-up on a local machine).
 // The client agreed to be named (24 Dec 2026).
@@ -27,28 +29,28 @@ const SAFEGUARDS = [['lucide:pencil', 'Ask for less'], ['lucide:search', 'Check 
 					{BEFORE_AFTER.map((r, i) => (
 						<div class="ba-row"><span><Ph>{r.label}</Ph></span>
 							<span class="pair">
-								<span class="ln2"><span class="bar" style={`width:100%; --k:${i * 2}`}></span><span>{r.before}{r.unit} before</span></span>
-								<span class="ln2 after"><span class="bar" style={`width:${(r.after / r.before) * 100}%; --k:${i * 2 + 1}`}></span><span>{r.after}{r.unit} after</span></span>
+								<span class="ln2"><span class="bar" style={`width:100%; --k:${i * 2}`}></span><span>{t('{v} before', { v: num(String(r.before)) + r.unit })}</span></span>
+								<span class="ln2 after"><span class="bar" style={`width:${(r.after / r.before) * 100}%; --k:${i * 2 + 1}`}></span><span>{t('{v} after', { v: num(String(r.after)) + r.unit })}</span></span>
 							</span>
 						</div>
 					))}
 				</div>
-				<div class="axis-note">measured 29 Oct 2026 · the rebuild measured as a mock-up</div>
+				<div class="axis-note">{t('measured 29 Oct 2026 · the rebuild measured as a mock-up')}</div>
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="Measured first, then rebuilt.">
-			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></li>)}</ol>
+			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{t(b)}</span></div></li>)}</ol>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Five safeguards on the one form.">
 			<ol class="pipe">{SAFEGUARDS.map(([icon, a]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b></div></li>)}</ol>
-			<p class="body"><Ph>Every message passes all five, in this order. Automated tests for the form are planned, not written yet.</Ph> <a href="/your-data"><Ph>The full account</Ph></a></p>
+			<p class="body"><Ph>Every message passes all five, in this order. Automated tests for the form are planned, not written yet.</Ph> <a href={L('/your-data')}><Ph>The full account</Ph></a></p>
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
 			<p class="body" style="margin-top: 0"><Ph>It is still a mock-up. The “after” figures were measured on my own machine, not on the live site.</Ph></p>
 			{/* TODO(Itziar): anything else these numbers can’t tell you */}
 		</Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href={L('/ai-use')}><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="client-website" />
