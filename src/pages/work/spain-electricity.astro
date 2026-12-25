@@ -27,8 +27,8 @@ const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:data
 			<div class="mono-note"><Ph>scheduled every day for 07:17 UTC on GitHub Actions, which usually starts it some hours later</Ph></div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Before anyone sees it.">
-			{/* One square per test: those that stop the run, then the two that only warn, then the unit test. Which test is which is not drawn; a failed one is shown hollow among the first. */}
-			<div class="ticks" role="img" aria-label={t('{n} data tests and 1 unit test', { n: tests.total })} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i < tests.total - tests.passed, soft: i >= tests.total - WARN }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
+			{/* One square per test: those that stop the run, then the two that only warn, then the unit test. Which test is which is not drawn. A test that did not pass is shown hollow from the end, among those that only warn: a failure of the others stops the run, so nothing new would be published. */}
+			<div class="ticks" role="img" aria-label={t('{n} data tests and 1 unit test', { n: tests.total })} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed, soft: i >= tests.total - WARN }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
 			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total - WARN} stop the run if they fail</Ph></span><span><span class="tick soft"></span><Ph>{WARN} only warn</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
 			<p class="body"><Ph>A failure stops the run before anything is published.</Ph></p>
 			<div class="mono-note">{t('{a} of {b} passed on the last run', { a: tests.passed, b: tests.total })}</div>
