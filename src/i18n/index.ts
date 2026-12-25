@@ -7,8 +7,7 @@ import { ES } from './es';
 
 export type Lang = 'en' | 'es';
 
-// HELD: the Spanish pages are parked as src/pages/_es (the underscore keeps them unbuilt) until Itziar has read them.
-// To publish them: git mv src/pages/_es src/pages/es. Nothing else needs to change; the language switch appears by itself.
+// On this branch the Spanish pages are switched on, for Itziar to read before they go live.
 // Pages that have a Spanish version: every file under src/pages/es/ (not its 404). Links on Spanish pages stay in Spanish
 // only when their target is in this list, and only these pages are paired with a Spanish address for search engines.
 export const ES_PAGES = new Set<string>(
