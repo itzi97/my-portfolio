@@ -7,8 +7,13 @@ import Ph from '../components/site/Ph.astro';
 import Chip from '../components/site/Chip.astro';
 import { EXPERIENCE, EDUCATION, SKILLS } from '../data/cv';
 import { WORK } from '../data/work';
-import { EMAIL } from '../consts';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../consts';
 import FigText from '../components/site/FigText.astro';
+import { useT } from '../i18n';
+const { lang, t, name: show, L, num } = useT(Astro);
+// The CV in the page's own language comes first.
+const PDFS = [{ code: 'en', href: '/itziar-morales-cv.pdf', name: 'English' }, { code: 'es', href: '/itziar-morales-cv-es.pdf', name: 'español' }];
+const pdfs = [...PDFS.filter((p) => p.code === lang), ...PDFS.filter((p) => p.code !== lang)];
 // The experience, education and skills text is copied from the PDF CV, so it is hers and carries no placeholder mark.
 // The skills list also has the languages and the database she added herself on 21 Dec 2026 (see src/data/cv.ts).
 ---
@@ -16,37 +21,38 @@ import FigText from '../components/site/FigText.astro';
 	<PageTop label="CV" title="Itziar Morales Rodríguez" own>
 		<div class="facts">
 			<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Workflow and data modernisation</Ph></span>
-			<span><Icon aria-hidden="true" name="lucide:map-pin" />Madrid, Spain</span>
+			<span><Icon aria-hidden="true" name="lucide:map-pin" />{t('Madrid, Spain')}</span>
 		</div>
+		{/* On paper only, where the buttons are gone: where to write, and the addresses a printed link cannot carry. */}
+		<p class="only-print contact-print">{[EMAIL, new URL(L('/'), Astro.site).host + (lang === 'es' ? '/es' : ''), ...[GITHUB_URL, LINKEDIN_URL].map((u) => u.replace(/^https:\/\/(www\.)?/, ''))].join(' · ')}</p>
 		<div class="cta">
-			<a class="btn primary" href="/itziar-morales-cv.pdf"><Icon aria-hidden="true" name="lucide:download" />PDF, English</a>
-			<a class="btn" href="/itziar-morales-cv-es.pdf" hreflang="es"><Icon aria-hidden="true" name="lucide:download" /><span>PDF, <span lang="es">español</span></span></a>
-			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />Email me</a>
+			{pdfs.map((p, i) => <a class:list={['btn', { primary: i === 0 }]} href={p.href} hreflang={p.code === lang ? undefined : p.code}><Icon aria-hidden="true" name="lucide:download" /><span>PDF, <span lang={p.code === lang ? undefined : p.code}>{p.name}</span></span></a>)}
+			<a class="btn" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{t('Email me')}</a>
 		</div>
 	</PageTop>
 
 	{/* The four figures a reader looks for first. Each one is stated in full further down the page. */}
-	<section class="glance" aria-label="At a glance">
-		<div class="g reveal" style="--i:0"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Experience</Ph></div><div class="n">20+ spreadsheets replaced</div><div class="d"><Ph>one database instead, at MGA Games</Ph></div></div>
-		<div class="g reveal" style="--i:1"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" /><Ph>Grades</Ph></div><div class="n">8.62<small>/10</small></div><div class="d"><Ph>final two years so far · 8.07 overall</Ph></div></div>
+	<section class="glance" aria-label={t('At a glance')}>
+		<div class="g reveal" style="--i:0"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Experience</Ph></div><div class="n">{t('20+ spreadsheets replaced')}</div><div class="d"><Ph>one database instead, at MGA Games</Ph></div></div>
+		<div class="g reveal" style="--i:1"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" /><Ph>Grades</Ph></div><div class="n">{num('8.62')}<small>/10</small></div><div class="d"><Ph>final two years so far · 8.07 overall</Ph></div></div>
 		<div class="g reveal" style="--i:2"><div class="lbl"><Icon aria-hidden="true" name="lucide:award" /><Ph>Honours</Ph></div><div class="n">4 Matrículas de Honor</div><div class="d"><Ph>at most 5% of a class gets one</Ph></div></div>
-		<div class="g reveal" style="--i:3"><div class="lbl"><Icon aria-hidden="true" name="lucide:languages" /><Ph>English</Ph></div><div class="n">C2</div><div class="d">IELTS Academic 8.5 (2026)</div></div>
+		<div class="g reveal" style="--i:3"><div class="lbl"><Icon aria-hidden="true" name="lucide:languages" /><Ph>English</Ph></div><div class="n">C2</div><div class="d">{show('IELTS Academic 8.5 (2026)')}</div></div>
 	</section>
 
 	<section class="band" id="experience">
-		<div class="rail"><h2><b aria-hidden="true">01</b>Experience</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('Experience')}</h2></div>
 		<div class="cvt">
 			{EXPERIENCE.map((e) => (
 				<article class:list={['cvi', { now: e.when.includes('present') }]}>
-					<div class="when"><span class="dt"><Icon aria-hidden="true" name="lucide:calendar" />{e.when}</span>{e.where && <span class="pl"><Icon aria-hidden="true" name="lucide:map-pin" />{e.where}</span>}</div>
+					<div class="when"><span class="dt"><Icon aria-hidden="true" name="lucide:calendar" />{show(e.when)}</span>{e.where && <span class="pl"><Icon aria-hidden="true" name="lucide:map-pin" />{show(e.where)}</span>}</div>
 					<div class="node" aria-hidden="true"><Icon name={e.icon} /></div>
 					<div class="body">
-						<h3>{e.role}</h3>
-						<div class="org">{e.org}</div>
-						<p>{e.intro}</p>
-						{e.points.length > 0 && <ul class="pts">{e.points.map((p, i) => <li><Icon aria-hidden="true" name={e.pointIcons?.[i] ?? 'lucide:dot'} /><span>{p}</span></li>)}</ul>}
-						{e.stack && <ul class="chips mini" aria-label="Tools used">{e.stack.split(', ').map((t) => <Chip name={t} />)}</ul>}
-						{e.href && <a class="more" href={e.href}><Ph>The project</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
+						<h3>{show(e.role)}</h3>
+						<div class="org">{show(e.org)}</div>
+						<p>{t(e.intro)}</p>
+						{e.points.length > 0 && <ul class="pts">{e.points.map((p, i) => <li><Icon aria-hidden="true" name={e.pointIcons?.[i] ?? 'lucide:dot'} /><span>{t(p)}</span></li>)}</ul>}
+						{e.stack && <ul class="chips mini" aria-label={t('Tools used')}>{e.stack.split(', ').map((tool) => <Chip name={tool} />)}</ul>}
+						{e.href && <a class="more" href={L(e.href)}><Ph>The project</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a>}
 					</div>
 				</article>
 			))}
@@ -54,31 +60,31 @@ import FigText from '../components/site/FigText.astro';
 	</section>
 
 	<section class="band" id="education">
-		<div class="rail"><h2><b aria-hidden="true">02</b>Education</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>{t('Education')}</h2></div>
 		<div class="cvt">
 			{EDUCATION.map((e) => (
 				<article class:list={['cvi', { now: e.when.includes('expected') }]}>
-					<div class="when"><span class="dt"><Icon aria-hidden="true" name="lucide:calendar" />{e.when}</span></div>
+					<div class="when"><span class="dt"><Icon aria-hidden="true" name="lucide:calendar" />{show(e.when)}</span></div>
 					<div class="node" aria-hidden="true"><Icon name={e.icon} /></div>
 					<div class="body">
-						<h3>{e.role}</h3>
-						<div class="org">{e.org}</div>
-						{e.intro && <p>{e.intro}</p>}
+						<h3>{show(e.role)}</h3>
+						<div class="org">{show(e.org)}</div>
+						{e.intro && <p>{t(e.intro)}</p>}
 						{e.stats && (
 							<dl class="edu-stats">
 								{e.stats.map((st) => (
 									<div>
-										<dt>{st.v}{st.u && <small>{st.u}</small>}</dt>
-										<dd>{st.l}{st.of && <span class="prog" role="img" aria-label={`${st.done} of ${st.of} credits done`}><i style={`width:${((st.done / st.of) * 100).toFixed(1)}%`}></i></span>}</dd>
+										<dt>{num(st.v)}{st.u && <small>{st.u}</small>}</dt>
+										<dd>{t(st.l)}{st.of && <span class="prog" role="img" aria-label={t('{a} of {b} credits done', { a: st.done, b: st.of })}><i style={`width:${((st.done / st.of) * 100).toFixed(1)}%`}></i></span>}</dd>
 									</div>
 								))}
 							</dl>
 						)}
-						{e.thesis && <p class="thesis"><Icon aria-hidden="true" name="lucide:file-text" /><span>{e.thesis}</span></p>}
+						{e.thesis && <p class="thesis"><Icon aria-hidden="true" name="lucide:file-text" /><span>{t(e.thesis)}</span></p>}
 						{e.done && (
 							<div class="courses">
-								<div><span class="lbl"><Icon aria-hidden="true" name="lucide:check" />Completed</span><ul class="chips mini">{e.done.map((c) => <li>{c}</li>)}</ul></div>
-								<div><span class="lbl"><Icon aria-hidden="true" name="lucide:circle-dashed" />In progress</span><ul class="chips mini doing">{e.doing.map((c) => <li>{c}</li>)}</ul></div>
+								<div><span class="lbl"><Icon aria-hidden="true" name="lucide:check" />{t('Completed')}</span><ul class="chips mini">{e.done.map((c) => <li>{t(c)}</li>)}</ul></div>
+								<div><span class="lbl"><Icon aria-hidden="true" name="lucide:circle-dashed" />{t('In progress')}</span><ul class="chips mini doing">{e.doing.map((c) => <li>{t(c)}</li>)}</ul></div>
 							</div>
 						)}
 					</div>
@@ -88,12 +94,12 @@ import FigText from '../components/site/FigText.astro';
 	</section>
 
 	<section class="band" id="projects">
-		<div class="rail"><h2><b aria-hidden="true">03</b>Projects</h2><a href="/work">All work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>{t('Projects')}</h2><a href={L('/work')}>{t('All work')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cvp">
 			{WORK.map((w) => (
-				<a class="cvp-row" href={`/work/${w.slug}`}>
+				<a class="cvp-row" href={L(`/work/${w.slug}`)}>
 					<span class="val"><FigText text={w.value} /></span>
-					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span></span>
+					<span><span class="ti"><Ph>{w.name}</Ph></span><span class="de"><Ph>{w.fact}</Ph></span><span class="only-print">{new URL(L(`/work/${w.slug}`), Astro.site).href.replace(/^https:\/\//, '')}</span></span>
 					<span class="go" aria-hidden="true"><Icon aria-hidden="true" name="lucide:arrow-right" /></span>
 				</a>
 			))}
@@ -102,16 +108,16 @@ import FigText from '../components/site/FigText.astro';
 	</section>
 
 	<section class="band" id="skills">
-		<div class="rail"><h2><b aria-hidden="true">04</b>Skills</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">04</b>{t('Skills')}</h2></div>
 		<div class="rows" style="--cols: 152px minmax(0, 1fr)">
 			{SKILLS.map((s) => (
-				<div class="row"><div class="k"><Icon aria-hidden="true" name={s.icon} />{s.group}</div><ul class="chips">{s.items.map((i) => <Chip name={i} />)}</ul></div>
+				<div class="row"><div class="k"><Icon aria-hidden="true" name={s.icon} />{t(s.group, undefined, 'skills')}</div><ul class="chips">{s.items.map((i) => <Chip name={i} />)}</ul></div>
 			))}
 		</div>
 	</section>
 
 	<section class="band" id="languages">
-		<div class="rail"><h2><b aria-hidden="true">05</b>Languages</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">05</b>{t('Languages')}</h2></div>
 		<Languages />
 	</section>
 </SiteLayout>

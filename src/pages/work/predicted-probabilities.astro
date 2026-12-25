@@ -5,6 +5,8 @@ import ProjectTop from '../../components/site/ProjectTop.astro';
 import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
+import { useT } from '../../i18n';
+const { lang, t, L, num } = useT(Astro);
 
 // Cross-validated Brier scores as saved in the notebook's results table (mean of 5 folds; lower is better).
 const MODELS = [
@@ -19,41 +21,46 @@ const MODELS = [
 	{ label: 'TabPFN + CatBoost + logistic regression', v: 0.119, cls: 'final' },
 ];
 // Every change was compared fold by fold before it was kept: 20 comparisons in the saved outputs.
+// The same three figures stop 02 prints, as numbers, for its bar.
+const ROWS = { learn: 8693, predict: 4277, gap: 24 };
 const TALLY = [['better', 8, 'better, kept'], ['tie', 7, 'a tie'], ['worse', 5, 'worse, dropped']] as const;
 ---
 <SiteLayout title="Can I trust the probability my model gives?" description="A probabilistic classification project, and the checks behind its score." current="Work" image="/og-predicted-probabilities.png">
-	<ProjectTop kind="Machine learning · coursework" title="Can I trust the probability my model gives?" lead="A model that says 80% should be right about 80% of the time." tools={['scikit-learn', 'LightGBM', 'CatBoost', 'TabPFN']} links={[{ label: 'The notebook', href: 'https://github.com/itzi97/ml1-spaceship' }]} figLabel="Error, lower is better" figure="0.119" caption="against 0.250 for giving everyone the same probability." />
+	<ProjectTop kind="Machine learning · coursework" title="Can I trust the probability my model gives?" lead="A model that says 80% should be right about 80% of the time." tools={['scikit-learn', 'LightGBM', 'CatBoost', 'TabPFN']} links={[{ label: 'The notebook', href: 'https://github.com/itzi97/ml1-spaceship' }]} figLabel="Error, lower is better" figure="0.119" caption="against 0.250 for giving everyone the same probability, and 0.192 for one simple rule." />
 
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Nine of the 23 scores, on one scale.">
 			<div class="frame" data-reveal>
 				<div class="hbars">
 					{MODELS.map((m, i) => (
-						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{m.v.toFixed(4)}</span></div>
+						<div class:list={['hb-row', m.cls]}><span class="l"><Ph>{m.label}</Ph></span><span class="bar" style={`width:${(m.v / 0.2501) * 100}%; --k:${i}`}></span><span class="v">{num(m.v.toFixed(4))}</span></div>
 					))}
 				</div>
-				<div class="axis-note">Brier score, mean of 5 folds · outlined bars are baselines</div>
+				<div class="axis-note">{t('Brier score, mean of 5 folds · outlined bars are baselines')}</div>
 			</div>
 		</Stop>
 		<Stop n={2} title="Where it comes from" sub="A course competition, fictional passengers.">
+			{/* All the rows as one bar, to scale: the rows to learn from (the part with a gap marked), then the rows to predict. */}
+			<div class="rowbar" role="img" aria-label={t('8,693 rows to learn from, 24.0% of them with a gap, then 4,277 rows to predict')}><i style={`flex-grow:${ROWS.learn}`}><i class="rb-gap" style={`width:${ROWS.gap}%`}></i></i><i class="rb-pred" style={`flex-grow:${ROWS.predict}`}></i></div>
 			<div class="stats">
-				<div class="stat"><b>8,693</b><span><Ph>rows to learn from</Ph></span></div>
-				<div class="stat"><b>4,277</b><span><Ph>rows to predict</Ph></span></div>
-				<div class="stat"><b>24.0%</b><span><Ph>of training rows had a gap</Ph></span><div class="prog" role="img" aria-label="24.0% of training rows"><i style="width:24%"></i></div></div>
+				<div class="stat"><b>{num('8,693')}</b><span><i class="rb-k" aria-hidden="true"></i><Ph>rows to learn from</Ph></span></div>
+				<div class="stat"><b>{num('4,277')}</b><span><i class="rb-k rb-pred" aria-hidden="true"></i><Ph>rows to predict</Ph></span></div>
+				<div class="stat"><b>{num('24.0%')}</b><span><i class="rb-k rb-gap" aria-hidden="true"></i><Ph>of training rows had a gap</Ph></span></div>
 			</div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="No change kept on a hunch.">
-			<div class="tally" role="img" aria-label="20 comparisons: 8 better, 7 a tie, 5 worse">
+			<div class="tally" role="img" aria-label={t('20 comparisons: 8 better, 7 a tie, 5 worse')}>
 				{TALLY.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}
 			</div>
-			<p class="body"><Ph>Compared fold by fold. People travelling together stay on one side of each split.</Ph></p>
+			<p class="body"><Ph>The 23 scores come from the results table. The 20 comparisons count something else: each change, compared fold by fold before it was kept. People travelling together stay on one side of each split.</Ph></p>
+			{/* TODO(Itziar): confirm how the 20 comparisons map onto the 23 scored models (for example, whether every comparison is between two rows of the results table) */}
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge.">
 			<ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>A score on the data I trained with, split five ways</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>A leaderboard score</Ph></span></li></ul>
 			{/* TODO(Itziar): anything else this number can’t tell you */}
 		</Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href={L('/ai-use')}><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="predicted-probabilities" />

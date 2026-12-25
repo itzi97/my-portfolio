@@ -5,21 +5,23 @@ import Thumb from './Thumb.astro';
 import Ph from './Ph.astro';
 import { WORK } from '../../data/work';
 import FigText from './FigText.astro';
+import { useT } from '../../i18n';
 interface Props { current: string }
+const { t, L } = useT(Astro);
 const others = WORK.filter((w) => w.slug !== Astro.props.current);
 ---
 <section class="band">
-	<div class="rail"><h2><b aria-hidden="true">06</b><Ph>Other work</Ph></h2><a href="/work">All work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+	<div class="rail"><h2><b aria-hidden="true">06</b><Ph>Other work</Ph></h2><a href={L('/work')}>{t('All work')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 	<div class="same">
 		{others.map((w) => (
-			<a class="sm" href={`/work/${w.slug}`}>
+			<a class="sm" href={L(`/work/${w.slug}`)}>
 				<Thumb kind={w.thumb} />
 				<span class="ti"><Ph>{w.name}</Ph></span>
 				<span class="val"><FigText text={w.value} /></span>
 				<dl>
-					<dt>source</dt><dd>{w.source}</dd>
-					<dt>check</dt><dd><Ph>{w.check}</Ph></dd>
-					<dt>limit</dt><dd><Ph>{w.limit}</Ph></dd>
+					<dt>{t('source')}</dt><dd>{t(w.source ?? '')}</dd>
+					<dt>{t('check')}</dt><dd><Ph>{w.check}</Ph></dd>
+					<dt>{t('limit')}</dt><dd><Ph>{w.limit}</Ph></dd>
 				</dl>
 			</a>
 		))}

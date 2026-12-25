@@ -2,5 +2,9 @@
 // Marks a sentence that was drafted for Itziar and is waiting for her own words.
 // It renders the text as it is; the wrapper only exists so these sentences are easy to find:
 // search src/ for "<Ph>". Open slots with no text yet are code comments: search for "TODO(Itziar)".
+// On a Spanish page (/es/…) it shows the sentence's Spanish from src/i18n/es.ts, where every entry is a draft too.
+import { useT } from '../../i18n';
+const { lang, t } = useT(Astro);
+const es = lang === 'es' ? t(await Astro.slots.render('default')) : '';
 ---
-<slot />
+{lang === 'es' ? <Fragment set:html={es} /> : <slot />}

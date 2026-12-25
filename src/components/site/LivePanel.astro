@@ -3,41 +3,43 @@
 // inputs and the hover read-outs are CSS, so it works with JavaScript off. One small script only adds the status dot.
 import { Icon } from 'astro-icon/components';
 import Ph from './Ph.astro';
-import { loadElectricity, chartGeometry, rangeStats, RANGES, PROJECT_URL, dayLong, pct } from '../../lib/electricity';
+import { loadElectricity, chartGeometry, rangeStats, RANGES, PROJECT_URL, dayLong, monthShort, pct } from '../../lib/electricity';
+import { useT } from '../../i18n';
 
 interface Props { id: string }
 const { id } = Astro.props;
+const { lang, t } = useT(Astro);
 const { series, generatedAt, tests } = await loadElectricity();
 const last = series[series.length - 1];
 const run = new Date(generatedAt);
-const runLabel = `${run.getUTCDate()} ${run.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' })}, ${String(run.getUTCHours()).padStart(2, '0')}:${String(run.getUTCMinutes()).padStart(2, '0')} UTC`;
-const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: rangeStats(series, r.days) }));
+const runLabel = `${run.getUTCDate()} ${monthShort(run.getUTCMonth(), lang)}, ${String(run.getUTCHours()).padStart(2, '0')}:${String(run.getUTCMinutes()).padStart(2, '0')} UTC`;
+// a length to two decimals, without trailing zeros
+const n = (v: number) => String(Number(v.toFixed(2)));
+const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days, lang), s: rangeStats(series, r.days) }));
 ---
 <div class="panel">
 	<div class="ld" data-reveal>
 		{RANGES.map((r) => <input class={`r${r.key}`} type="radio" name={id} id={`${id}${r.key}`} checked={r.key === '90'} />)}
 		<div class="ld-head">
-			<span class="live"><span>Daily</span><span><Ph>Spain’s electricity</Ph></span></span>
-			<span class="tabs" role="group" aria-label="Chart range">{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{r.label}<span class="sr"> ({r.days} days)</span></label>)}</span>
+			<span class="live"><span>{t('Daily')}</span><span><Ph>Spain’s electricity</Ph></span></span>
+			<span class="tabs" role="group" aria-label={t('Chart range')}>{RANGES.map((r) => <label class={`t${r.key}`} for={`${id}${r.key}`}>{t(r.label)}<span class="sr">{t(' ({n} days)', { n: r.days })}</span></label>)}</span>
 		</div>
 		<div class="kpis">
-			<span class="kpi"><span class="kpi-big">{pct(last.share)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day)}</small></span>
-			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{pct(c.s.mean)}%</span>)}</b><small><Ph>average in this range</Ph></small></span>
-			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{c.s.above} of {c.s.n}</span>)}</b><small><Ph>days above half</Ph></small></span>
+			<span class="kpi"><span class="kpi-big">{pct(last.share, lang)}%</span><small><Ph>renewable on</Ph> {dayLong(last.day, lang)}</small></span>
+			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{pct(c.s.mean, lang)}%</span>)}</b><small><Ph>average in this range</Ph></small></span>
+			<span class="kpi"><b>{charts.map((c) => <span class={`v v${c.key}`}>{t('{a} of {b}', { a: c.s.above, b: c.s.n })}</span>)}</b><small><Ph>days above half</Ph></small></span>
 		</div>
 		{charts.map((c) => (
-			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={`Renewable share of Spain's electricity, each of the last ${c.days} days: average ${pct(c.s.mean)}%, above half on ${c.s.above} of ${c.s.n} days, latest ${pct(last.share)}%. Bars are days, the line is the seven-day share, the dashed line is 50%.`}>
-				<text class="def" x="0" y="12">bars: each day · line: 7-day share</text>
+			<svg class={`chart v v${c.key}`} viewBox={`0 0 ${c.g.W} ${c.g.H}`} role="img" aria-label={t('Renewable share of Spain\'s electricity, each of the last {days} days: average {mean}%, above half on {above} of {n} days, latest {last}%. Bars are days, the line is the seven-day share, the dashed line is 50%.', { days: c.days, mean: pct(c.s.mean, lang), above: c.s.above, n: c.s.n, last: pct(last.share, lang) })}>
+				<text class="def" x="0" y="12">{t('bars: each day · line: 7-day share')}</text>
+				{/* the dashed line's key sits above the plot, where no bar reaches, not on top of the bars */}
+				<line class="def" x1={c.g.W - 50} x2={c.g.W - 27} y1="8" y2="8" stroke="var(--muted)" stroke-dasharray="3 4" /><text class="def" x={c.g.W} y="12" text-anchor="end">50%</text>
 				<line x1="0" x2={c.g.W} y1={c.g.BASE} y2={c.g.BASE} stroke="var(--rule)" />
-				{c.g.bars.map((b) => (
-					<g class="dy">
-						<rect x={b.x.toFixed(2)} y={c.g.TOP} width={c.g.step.toFixed(2)} height={c.g.BASE - c.g.TOP} fill="transparent" />
-						<rect class:list={['b', { now: b.last }]} x={b.bx.toFixed(2)} y={b.y.toFixed(1)} width={b.bw.toFixed(2)} height={b.h.toFixed(1)} />
-						<text class="tt" x="0" y="12">{b.label}</text>
-					</g>
-				))}
+				{/* Three elements per day, in this order: a clear column to hover, the bar, the day's read-out. Written as a string and
+				    kept short (no wrapper, no classes, no repeated attributes) because the page holds 485 days; site.css finds them
+				    by element and by that order, so keep the order. */}
+				<Fragment set:html={c.g.bars.map((b) => `<path d="M${n(b.x)} ${c.g.TOP}v${c.g.BASE - c.g.TOP}h${n(c.g.step)}V${c.g.TOP}"/><rect${b.last ? ' class="now"' : ''} x="${n(b.bx)}" y="${b.y.toFixed(1)}" width="${n(b.bw)}" height="${b.h.toFixed(1)}"/><text y="12">${b.label}</text>`).join('')} />
 				<line x1="0" x2={c.g.W} y1={c.g.half.toFixed(1)} y2={c.g.half.toFixed(1)} stroke="var(--muted)" stroke-dasharray="3 4" pointer-events="none" />
-				<text class="half-lbl" x={c.g.W} y={(c.g.half - 5).toFixed(1)} text-anchor="end">50%</text>
 				<polyline class="ln" pathLength="1" points={c.g.line} />
 				<text x="0" y={c.g.H - 4}>{c.g.first}</text>
 				<text x={c.g.W} y={c.g.H - 4} text-anchor="end">{c.g.last}</text>
@@ -51,9 +53,9 @@ const charts = RANGES.map((r) => ({ ...r, g: chartGeometry(series, r.days), s: r
 				<span class="run-state" data-run={generatedAt} data-passed={tests.passed} data-total={tests.total} hidden>
 					<span class="sdot" aria-hidden="true"></span><span class="s-ok"><Ph>On schedule</Ph></span><span class="s-late"><Ph>Behind schedule</Ph></span><span class="s-fail"><Ph>A test failed</Ph></span>
 				</span>
-				<span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{tests.passed} of {tests.total} data tests passed</span><span>last run <time datetime={generatedAt}>{runLabel}</time></span>
+				<span class="ok"><Icon aria-hidden="true" name={tests.passed === tests.total ? 'lucide:circle-check' : 'lucide:circle-alert'} />{t('{a} of {b} data tests passed', { a: tests.passed, b: tests.total })}</span><span>{t('last run')} <time datetime={generatedAt}>{runLabel}</time></span>
 			</span>
-			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">Open the project<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
+			<a class="ext" href={PROJECT_URL} target="_blank" rel="noopener">{t('Open the project')}<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>
 		</div>
 	</div>
 </div>

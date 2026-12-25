@@ -4,16 +4,29 @@ import '../styles/site.css';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { SITE_TITLE, SITE_AUTHOR, GITHUB_URL, LINKEDIN_URL } from '../consts';
+import { existsSync } from 'node:fs';
+import { useT, counterpart } from '../i18n';
 
 interface Props { title: string; description: string; current?: string; image?: string }
-const { title, description, current, image = '/og.png' } = Astro.props;
+const { title: titleEn, description: descriptionEn, current, image = '/og.png' } = Astro.props;
+const { lang, t } = useT(Astro);
+const title = t(titleEn), description = t(descriptionEn);
+// Spanish pages show the Spanish link preview picture when there is one: public/og-es.png for og.png, og-es-<name>.png for og-<name>.png
+// (drawn by scripts/draw-og-es.mjs). Without one, the English picture is used.
+const imageEs = image.replace(/^\/og/, '/og-es');
+const preview = lang === 'es' && imageEs !== image && existsSync(`public${imageEs}`) ? imageEs : image;
 const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
+// The same page in the other language, when there is one: named to search engines, and offered in the header.
+const other = counterpart(Astro.url);
+const otherLang = lang === 'es' ? 'en' : 'es';
+// Addresses named to search engines end in a slash, as the canonical address of every page does.
+const abs = (p: string) => new URL(p.endsWith('/') ? p : `${p}/`, Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Structured data so search engines can tie the site, GitHub and LinkedIn to one person
 const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itziar Morales Rodríguez', url: Astro.site?.toString(), address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' }, sameAs: [GITHUB_URL, LINKEDIN_URL] };
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<!-- Before first paint: the reader's saved theme, else their system setting. A file, not inline, so the CSP can stay strict. -->
@@ -26,20 +39,22 @@ const person = { '@context': 'https://schema.org', '@type': 'Person', name: 'Itz
 		<meta name="description" content={description} />
 		<meta name="author" content={SITE_AUTHOR} />
 		<link rel="canonical" href={canonical} />
+		{other.exact && <><link rel="alternate" hreflang={lang} href={canonical} /><link rel="alternate" hreflang={otherLang} href={abs(other.href)} /><link rel="alternate" hreflang="x-default" href={abs(lang === 'en' ? Astro.url.pathname : other.href)} /></>}
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8" />
 		<link rel="manifest" href="/site.webmanifest" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 		<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
 		<meta property="og:type" content="website" />
+		<meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
 		<meta property="og:url" content={canonical} />
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={new URL(image, Astro.site)} />
+		<meta property="og:image" content={new URL(preview, Astro.site)} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<script type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>
 	<body>
-		<a class="skip" href="#main">Skip to the content</a>
+		<a class="skip" href="#main">{t('Skip to the content')}</a>
 		<div class="wrap">
 			<SiteHeader current={current} />
 			<main id="main" tabindex="-1"><slot /></main>

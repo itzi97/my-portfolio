@@ -4,23 +4,25 @@ import { Icon } from 'astro-icon/components';
 import Mark from './Mark.astro';
 import { LOGOS } from '../../data/logos';
 import Ph from './Ph.astro';
+import { useT } from '../../i18n';
 interface Props { kind: string; title: string; lead: string; tools: string[]; links?: { label: string; href: string }[]; figLabel: string; figure: string; unit?: string; caption: string; pending?: boolean; live?: boolean; small?: boolean }
 const { kind, title, lead, tools, links = [], figLabel, figure, unit, caption, pending, live, small } = Astro.props;
 // A row shows symbols only when every tool in it has one; otherwise the whole row is names.
+const { t, L, num } = useT(Astro);
 const allHaveSymbols = tools.every((n) => n in LOGOS);
 ---
 <div class="top">
 	<div class="reveal">
-		<div class="lbl"><a href="/work">Work</a> / <Ph>{kind}</Ph></div>
+		<div class="lbl"><a href={L('/work')}>{t('Work')}</a> / <Ph>{kind}</Ph></div>
 		<h1><Ph>{title}</Ph></h1>
 		<p class="lead"><Ph>{lead}</Ph></p>
 		<div class={allHaveSymbols ? "tools-row" : "tools-row plain"}>{tools.map((n) => <Mark name={n} label plain={!allHaveSymbols} />)}</div>
-		{links.length > 0 && <div class="contact">{links.map((l) => <a class="ext" href={l.href} target="_blank" rel="noopener"><Ph>{l.label}</Ph><Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>)}</div>}
+		{links.length > 0 && <div class="contact">{links.map((l) => <a class="ext" href={l.href} target="_blank" rel="noopener"><Ph>{l.label}</Ph><Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>)}</div>}
 	</div>
 	<div class="fig reveal" style="--i:2">
 		<div>
 			<div class="lbl">{live && <span class="dot" aria-hidden="true"></span>}<Ph>{figLabel}</Ph></div>
-			<div class:list={['big', { small }]}>{figure}{unit && <small>{unit}</small>}</div>
+			<div class:list={['big', { small }]}>{num(figure)}{unit && <small>{unit}</small>}</div>
 		</div>
 		<div>
 			<p><slot name="caption"><Ph>{caption}</Ph></slot></p>

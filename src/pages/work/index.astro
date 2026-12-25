@@ -4,17 +4,19 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import WorkRow from '../../components/site/WorkRow.astro';
 import Ph from '../../components/site/Ph.astro';
 import { WORK } from '../../data/work';
+import { useT } from '../../i18n';
+const { lang, t, L } = useT(Astro);
 ---
-<SiteLayout title="Work" description="Three projects, each with its number, its source, its checks and its limits." current="Work">
+<SiteLayout title="Work" description="Four projects, each with its number, its source, its checks and its limits." current="Work">
 	<div class="top plain">
 		<div class="reveal">
-			<div class="lbl">Work</div>
-			<h1><Ph>Three projects, each told the same way</Ph></h1>
+			<div class="lbl">{t('Work')}</div>
+			<h1><Ph>Four projects, each told the same way</Ph></h1>
 			<p class="lead"><Ph>A number, where it comes from, what checks it, and what it can’t tell you.</Ph></p>
 		</div>
 	</div>
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">01</b>Projects</h2><a href="/notes">Older write-ups <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('Projects')}</h2><a href={L('/notes')} hreflang={lang === 'es' ? 'en' : undefined}><Ph>Older notes</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>{WORK.map((w) => <WorkRow work={w} full />)}</div>
 	</section>
 </SiteLayout>

@@ -1,5 +1,7 @@
 // @ts-check
 
+import { existsSync } from 'node:fs';
+import { rename, rm } from 'node:fs/promises';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
@@ -25,6 +27,23 @@ function externalLinks() {
   return walk;
 }
 
+// The Spanish "not found" page is built as es/404/index.html; hosts that look for the nearest 404.html
+// (Cloudflare Pages does) need it as es/404.html, so it is moved there once the build is done.
+function spanish404() {
+  return {
+    name: 'spanish-404',
+    hooks: {
+      /** @param {{ dir: URL }} options */
+      'astro:build:done': async ({ dir }) => {
+        const from = new URL('es/404/index.html', dir);
+        if (!existsSync(from)) return;
+        await rename(from, new URL('es/404.html', dir));
+        await rm(new URL('es/404/', dir), { recursive: true });
+      },
+    },
+  };
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://itziar.dev',
@@ -42,7 +61,8 @@ export default defineConfig({
     '/notes/first-game-engine': '/notes',
   },
 
-  integrations: [mdx(), sitemap(), icon()],
+  // The sitemap pairs each page with its Spanish version (the pages under /es/).
+  integrations: [mdx(), sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } }, filter: (page) => !page.includes('/es/404') }), icon(), spanish404()],
 
   // Scripts are emitted as files, never inlined, so the Content-Security-Policy in public/_headers
   // can allow scripts from this site only.

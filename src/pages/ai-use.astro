@@ -3,6 +3,8 @@ import { Icon } from 'astro-icon/components';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageTop from '../components/site/PageTop.astro';
 import Ph from '../components/site/Ph.astro';
+import { useT } from '../i18n';
+const { t, name: show, L } = useT(Astro);
 
 // `tally` draws the counts its row states (four checked: three corrected, one held back), as /work does; the sentence keeps
 // only the total. `chips` lists what AI did, before the sentence, as the colophon's parts do. Labels are drafts.
@@ -22,22 +24,22 @@ const ROWS = [
 ---
 <SiteLayout title="How I use AI on this site" description="What AI did on this site, what Itziar did, and the exceptions." current="">
 	<PageTop label="How I use AI on this site" title="What AI did here, and what I did" lead="I decide, AI helps. Here are the specifics, unfinished parts included.">
-		<p class="stamp"><Icon aria-hidden="true" name="lucide:clock" />Last updated 23 Dec 2026</p>
+		<p class="stamp"><Icon aria-hidden="true" name="lucide:clock" />{t('Last updated 23 Dec 2026')}</p>
 	</PageTop>
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">01</b>Who did what</h2></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('Who did what')}</h2></div>
 		<div class="rows who3" style="--cols: 220px minmax(0, 1fr) minmax(0, 1fr)">
-			<div class="row head"><span>Activity</span><span><Icon aria-hidden="true" name="lucide:bot" />What AI did</span><span><Icon aria-hidden="true" name="lucide:user" />What I did</span></div>
+			<div class="row head"><span>{t('Activity')}</span><span><Icon aria-hidden="true" name="lucide:bot" />{t('What AI did')}</span><span><Icon aria-hidden="true" name="lucide:user" />{t('What I did')}</span></div>
 			{ROWS.map((r) => (
 				<div class="row" data-reveal>
 					<div class="k"><Icon aria-hidden="true" name={r.icon} /><Ph>{r.what}</Ph></div>
-					<div class="m" data-h="AI">
-						{r.tally && <div class="tally row-tally" role="img" aria-label="4 write-ups checked: 3 corrected, 1 held back">{r.tally.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}</div>}
+					<div class="m" data-h={t('AI')}>
+						{r.tally && <div class="tally row-tally" role="img" aria-label={t('4 write-ups checked: 3 corrected, 1 held back')}>{r.tally.map(([cls, n, label]) => <div><span><b>{n}</b> <Ph>{label}</Ph></span><span class="ticks" data-reveal>{Array.from({ length: n }, (_, i) => <span class:list={['tick', cls]} style={`--k:${i}`}></span>)}</span></div>)}</div>}
 						{r.chips && <ul class="chips mini part-chips">{r.chips.map((c) => <li><Ph>{c}</Ph></li>)}</ul>}
 						<Ph>{r.ai}</Ph>
 					</div>
-					<div data-h="Me"><Ph>{r.me}</Ph></div>
+					<div data-h={t('Me')}><Ph>{r.me}</Ph></div>
 				</div>
 			))}
 		</div>

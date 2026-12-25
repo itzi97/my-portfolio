@@ -7,31 +7,35 @@ import Stop from '../../components/site/Stop.astro';
 import OtherWork from '../../components/site/OtherWork.astro';
 import Ph from '../../components/site/Ph.astro';
 import { loadElectricity, PROJECT_URL, REPO_URL, dayLong, pct } from '../../lib/electricity';
+import { useT } from '../../i18n';
+const { lang, t, L } = useT(Astro);
 
 const { series, tests } = await loadElectricity();
 const last = series[series.length - 1];
+const WARN = 2; // of the data tests, the ones that warn without stopping the run
 const PIPE = [['lucide:cloud', 'Open data', 'Red Eléctrica API'], ['lucide:database', 'Stored', 'PostgreSQL'], ['lucide:funnel', 'Shaped', 'dbt models'], ['lucide:circle-check', 'Tested', `${tests.total} data tests`], ['lucide:file-text', 'Published', 'three JSON files']];
 ---
 <SiteLayout title="How much of Spain’s electricity is renewable each day?" description="A daily data pipeline on Spain's electricity, and everything behind its number." current="Work" image="/og-spain-electricity.png">
-	<ProjectTop kind="Data pipeline · personal" title="How much of Spain’s electricity is renewable each day?" lead="One number, and everything behind it." tools={['Python', 'PostgreSQL', 'dbt', 'GitHub Actions']} links={[{ label: 'The live page', href: PROJECT_URL }, { label: 'The code', href: REPO_URL }]} figLabel="The number, latest day" figure={pct(last.share)} unit="%" caption="" live>
-		<Fragment slot="caption"><Ph>of Spain’s electricity was renewable on</Ph> {dayLong(last.day)}.</Fragment>
+	<ProjectTop kind="Data pipeline · personal" title="How much of Spain’s electricity is renewable each day?" lead="One number, and everything behind it." tools={['Python', 'PostgreSQL', 'dbt', 'GitHub Actions']} links={[{ label: 'The live page', href: PROJECT_URL }, { label: 'The code', href: REPO_URL }]} figLabel="The number, latest day" figure={pct(last.share, lang)} unit="%" caption="" live>
+		<Fragment slot="caption"><Ph>of Spain’s electricity was renewable on</Ph> {dayLong(last.day, lang)}.</Fragment>
 	</ProjectTop>
 
 	<div class="trail" id="trail" data-reveal>
 		<Stop n={1} title="The number" sub="Hover a day. Change the range."><LivePanel id="tp" /></Stop>
 		<Stop n={2} title="Where it comes from" sub="Public data, fetched fresh.">
-			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{b}</span></div></li>)}</ol>
+			<ol class="pipe">{PIPE.map(([icon, a, b]) => <li class="pp"><div class="node"><Icon aria-hidden="true" name={icon} /></div><div class="tx"><b><Ph>{a}</Ph></b><span>{t(b)}</span></div></li>)}</ol>
 			<div class="mono-note"><Ph>scheduled every day for 07:17 UTC on GitHub Actions, which usually starts it some hours later</Ph></div>
 		</Stop>
 		<Stop n={3} title="What checks it" sub="Before anyone sees it.">
-			<div class="ticks" role="img" aria-label={`${tests.total} data tests and 1 unit test`} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
-			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total} data tests</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
-			<p class="body"><Ph>A failure stops the run before anything is published. Two of the {tests.total} only warn.</Ph></p>
-			<div class="mono-note">{tests.passed} of {tests.total} passed on the last run</div>
+			{/* One square per test: those that stop the run, then the two that only warn, then the unit test. Which test is which is not drawn. A test that did not pass is shown hollow from the end, among those that only warn: a failure of the others stops the run, so nothing new would be published. */}
+			<div class="ticks" role="img" aria-label={t('{n} data tests and 1 unit test', { n: tests.total })} data-reveal>{Array.from({ length: tests.total }, (_, i) => <span class:list={['tick', { failed: i >= tests.passed, soft: i >= tests.total - WARN }]} style={`--k:${i}`}></span>)}<span class="tick unit"></span></div>
+			<div class="key" aria-hidden="true"><span><span class="tick"></span><Ph>{tests.total - WARN} stop the run if they fail</Ph></span><span><span class="tick soft"></span><Ph>{WARN} only warn</Ph></span><span><span class="tick unit"></span><Ph>1 unit test</Ph></span></div>
+			<p class="body"><Ph>A failure stops the run before anything is published.</Ph></p>
+			<div class="mono-note">{t('{a} of {b} passed on the last run', { a: tests.passed, b: tests.total })}</div>
 		</Stop>
 		<Stop n={4} title="What it can’t tell you" sub="Every number has an edge."><ul class="edge"><li><Icon aria-hidden="true" name="lucide:check" /><span><span class="sr"><Ph>Shows:</Ph> </span><Ph>What was generated in Spain</Ph></span></li><li><Icon aria-hidden="true" name="lucide:x" /><span><span class="sr"><Ph>Does not show:</Ph> </span><Ph>What was used</Ph></span></li><li><Icon aria-hidden="true" name="lucide:history" /><span><Ph>The latest days are provisional</Ph></span></li></ul><p class="note"><Ph>The publisher revises the latest days, and the pipeline picks the revisions up.</Ph></p></Stop>
 		<Stop n={5} title="Who decided" sub="A person signs it off.">
-			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href="/ai-use"><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
+			<div class="who"><Icon aria-hidden="true" name="lucide:user" /><div><b><Ph>I decide, AI helps</Ph></b>{/* TODO(Itziar): what AI did here and what you checked yourself */}<a href={L('/ai-use')}><Ph>How I use AI</Ph> <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div></div>
 		</Stop>
 	</div>
 	<OtherWork current="spain-electricity" />

@@ -8,6 +8,8 @@ import Mark from '../components/site/Mark.astro';
 import Contributions from '../components/site/Contributions.astro';
 import Ph from '../components/site/Ph.astro';
 import { SITE_TITLE, GITHUB_URL, LINKEDIN_URL, EMAIL } from '../consts';
+import { useT } from '../i18n';
+const { t, L } = useT(Astro);
 
 // Every sentence wrapped in <Ph> was drafted for Itziar and is waiting for her own words; open slots are TODO(Itziar) comments.
 const PRINCIPLES = [
@@ -15,13 +17,6 @@ const PRINCIPLES = [
 	{ icon: 'lucide:lock', title: 'Your data stays yours', line: 'I ask for little and track no one.', href: '/how-i-work#data' },
 	{ icon: 'lucide:user', title: 'I decide, AI helps', line: 'It drafts and checks. I choose.', href: '/how-i-work#ai' },
 	{ icon: 'lucide:chart-column', title: 'Numbers come with receipts', line: 'A source, a check and a limit.', href: '/how-i-work#analysis' },
-];
-const SAFEGUARDS = [
-	{ icon: 'lucide:pencil', title: 'Ask for less', line: 'Only what’s needed to reply.' },
-	{ icon: 'lucide:search', title: 'Check for bots', line: 'Hidden trap, robot test.' },
-	{ icon: 'lucide:funnel', title: 'Clean and limit', line: 'Odd characters out, lengths capped.' },
-	{ icon: 'lucide:circle-check', title: 'Confirm consent', line: 'Ticked on the form, rechecked on the server.' },
-	{ icon: 'lucide:eye-off', title: 'Keep no copy', line: 'Emailed on. The website saves nothing.' },
 ];
 const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['lucide:book-open', 'Always a course'], ['lucide:languages', 'Three languages']];
 ---
@@ -32,67 +27,55 @@ const ABOUT = [['lucide:piano', 'Piano'], ['lucide:server', 'My own server'], ['
 			{/* TODO(Itziar): status line, or none */}
 			<h1 class="reveal" style="--i:1">Itziar Morales</h1>
 			<div class="facts reveal" style="--i:2">
+				<span><Icon aria-hidden="true" name="lucide:database" /><Ph>Data engineering</Ph></span>
 				<span><Icon aria-hidden="true" name="lucide:briefcase" /><Ph>Workflow and data modernisation</Ph></span>
-				<span><Icon aria-hidden="true" name="lucide:map-pin" />Madrid, Spain</span>
+				<span><Icon aria-hidden="true" name="lucide:map-pin" />{t('Madrid, Spain')}</span>
 			</div>
 			<p class="lead reveal" style="--i:3"><Ph>I help businesses move old workflows onto modern data systems, and I’m <em>careful</em> with their data.</Ph></p>
 			<div class="cta reveal" style="--i:4">
-				<a class="btn primary" href="#work">See my work</a>
-				<a class="btn" href="/cv"><Icon aria-hidden="true" name="lucide:file-user" />My CV</a>
-				<a class="btn" href="/your-data"><Icon aria-hidden="true" name="lucide:lock" />Your data</a>
+				<a class="btn primary" href="#work">{t('See my work')}</a>
+				<a class="btn" href={L('/cv')}><Icon aria-hidden="true" name="lucide:file-user" />{t('My CV')}</a>
+				<a class="btn" href={L('/your-data')}><Icon aria-hidden="true" name="lucide:lock" />{t('Your data')}</a>
 			</div>
 			<div class="contact reveal" style="--i:5">
-				<a class="ext" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
-				<a class="ext" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr"> (opens in a new tab)</span></a>
+				<a class="ext" href={GITHUB_URL} target="_blank" rel="noopener">GitHub<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>
+				<a class="ext" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn<Icon aria-hidden="true" name="lucide:external-link" /><span class="sr">{t(' (opens in a new tab)')}</span></a>
 				<a class="ext" href={`mailto:${EMAIL}`}><Icon aria-hidden="true" name="lucide:mail" />{EMAIL}</a>
 			</div>
 		</div>
 		<div class="hero-right reveal" style="--i:2">
 			<div class="fig-title">
-				<a href="/work/spain-electricity"><span class="lbl"><Ph>Running every day</Ph></span><strong><Ph>A data system I built</Ph></strong></a>
+				<a href={L('/work/spain-electricity')}><span class="lbl"><Ph>Running every day</Ph></span><strong><Ph>A data system I built</Ph></strong></a>
 				<span class="marks">{['Python', 'PostgreSQL', 'dbt', 'GitHub Actions'].map((n) => <Mark name={n} />)}</span>
 			</div>
 			<LivePanel id="hp" />
 		</div>
-		<section class="cells" aria-label="Experience">
-			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />Experience</div><div class="n">20+ spreadsheets replaced</div><div class="d">Intern at MGA, Jul–Dec 2026</div></div>
-			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />Studying</div><div class="n">Software Engineering</div><div class="d">U‑tad, Madrid, to June 2027</div></div>
-			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />Client work</div><div class="n">Freelance Web Developer</div><div class="d">since Nov 2026</div></div>
-			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />On GitHub</div><Contributions /></div>
+		<section class="cells" aria-label={t('Experience')}>
+			<div class="cell reveal" style="--i:5"><div class="lbl"><Icon aria-hidden="true" name="lucide:briefcase" />{t('Experience', undefined, 'home cell')}</div><div class="n">{t('20+ spreadsheets replaced')}</div><div class="d">{t('Intern at MGA, Jul–Dec 2026')}</div></div>
+			<div class="cell reveal" style="--i:6"><div class="lbl"><Icon aria-hidden="true" name="lucide:graduation-cap" />{t('Studying')}</div><div class="n">{t('Software Engineering')}</div><div class="d">{t('U‑tad, Madrid, to June 2027')}</div></div>
+			<div class="cell reveal" style="--i:7"><div class="lbl"><Icon aria-hidden="true" name="lucide:globe" />{t('Client work')}</div><div class="n">{t('Freelance Web Developer', undefined, 'home cell')}</div><div class="d">{t('since Nov 2026')}</div></div>
+			<div class="cell reveal" style="--i:8"><div class="lbl"><Icon aria-hidden="true" name="lucide:git-branch" />{t('On GitHub')}</div><Contributions /></div>
 		</section>
 	</div>
 
 	<section class="band" id="work">
-		<div class="rail"><h2><b aria-hidden="true">01</b>Work</h2><a href="/work">All work <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">01</b>{t('Work')}</h2><a href={L('/work')}>{t('All work')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div>
 			{WORK.map((w) => <WorkRow work={w} />)}
 		</div>
 	</section>
 
 	<section class="band">
-		<div class="rail"><h2><b aria-hidden="true">02</b>How I work</h2><a href="/how-i-work">In detail <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">02</b>{t('How I work')}</h2><a href={L('/how-i-work')}>{t('In detail')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols4x">
 			{PRINCIPLES.map((p, i) => (
-				<a class="pr reveal" style={`--i:${i}`} href={p.href}><Icon aria-hidden="true" name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
+				<a class="pr reveal" style={`--i:${i}`} href={L(p.href)}><Icon aria-hidden="true" name={p.icon} /><span class="ti"><Ph>{p.title}</Ph></span><span class="de"><Ph>{p.line}</Ph></span></a>
 			))}
 		</div>
 	</section>
 
-	<section class="band" id="data">
-		<div class="rail"><h2><b aria-hidden="true">03</b>Your data</h2><a href="/your-data">The full account <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
-		<div>
-			<p class="lead-line"><strong><Ph>One check is never enough for private data.</Ph></strong> <span><Ph>A contact form I’m building has five, in this order.</Ph></span></p>
-			<ol class="steps" data-loop>
-				{SAFEGUARDS.map((s) => (
-					<li class="step"><div class="node"><Icon aria-hidden="true" name={s.icon} /></div><div class="tx"><div class="ti"><Ph>{s.title}</Ph></div><div class="de"><Ph>{s.line}</Ph></div></div></li>
-				))}
-			</ol>
-			<p class="note"><Ph>A mock-up, not yet reviewed by anyone else.</Ph></p>
-		</div>
-	</section>
-
 	<section class="band" id="about">
-		<div class="rail"><h2><b aria-hidden="true">04</b>About</h2><a href="/about">More about me <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
+		<div class="rail"><h2><b aria-hidden="true">03</b>{t('About')}</h2><a href={L('/about')}>{t('More about me')} <Icon aria-hidden="true" name="lucide:arrow-right" /></a></div>
 		<div class="cols4">{ABOUT.map(([icon, label]) => <div><Icon aria-hidden="true" name={icon} /><span><Ph>{label}</Ph></span></div>)}</div>
 	</section>
 </SiteLayout>

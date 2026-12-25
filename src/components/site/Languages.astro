@@ -1,6 +1,8 @@
 ---
 // The one place a level is shown: the six CEFR steps mean the same thing to everyone.
 import { LANGS, CEFR } from '../../data/cv';
+import { useT } from '../../i18n';
+const { name: show } = useT(Astro);
 ---
 <div class="langs" data-reveal>
 	<div class="lang head" aria-hidden="true"><span></span><div class="scale">{CEFR.map((c) => <i>{c}</i>)}</div><span></span></div>
@@ -8,7 +10,7 @@ import { LANGS, CEFR } from '../../data/cv';
 		<div class="lang" style={`--n:${n}`}>
 			<b lang={l.en === 'Spanish' ? 'es' : l.en === 'French' ? 'fr' : 'en'}>{l.name}</b>
 			<div class="scale" aria-hidden="true">{CEFR.map((_, i) => <i class={i < l.steps ? 'on' : ''} style={`--k:${i}`}></i>)}</div>
-			<span class="ev"><strong>{l.level}</strong>{l.proof.length > 0 && <> · {l.proof.join(' · ')}</>}</span>
+			<span class="ev"><strong>{show(l.level)}</strong>{l.proof.length > 0 && <> · {l.proof.map(show).join(' · ')}</>}</span>
 		</div>
 	))}
 </div>
