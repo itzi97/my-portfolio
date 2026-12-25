@@ -223,7 +223,7 @@ export const ES: Record<string, string> = {
 	'One place to ask': 'Un solo sitio',
 	'6 containers: one Spark master, two workers, three stores': '6 contenedores: un nodo maestro de Spark, dos workers, tres almacenes de datos',
 	'6 containers': '6 contenedores',
-	'Spark master': 'Maestro de Spark',
+	'Spark master': 'maestro de Spark',
 	'workers': 'workers',
 	'stores': 'almacenes',
 	'Done by hand, every time.': 'A mano, cada vez.',
